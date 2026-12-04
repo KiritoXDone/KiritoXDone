@@ -17,27 +17,29 @@
 <p align="center">
   <a href="https://ghfind.com/u/kiritoxdone?ref=badge">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended-backend-sigma.vercel.app/api/ghfind?username=KiritoXDone&amp;layout=wide&amp;locale=en&amp;custom_title=GitHub%20Score&amp;bg_color=11161f&amp;border_color=212936&amp;title_color=f3f5f8&amp;icon_color=ff5226&amp;text_color=9aa4b4&amp;ring_color=ff5226&amp;border_radius=12&amp;hide_border=false">
-      <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended-backend-sigma.vercel.app/api/ghfind?username=KiritoXDone&amp;layout=wide&amp;locale=en&amp;custom_title=GitHub%20Score&amp;bg_color=fafbfc&amp;border_color=dfe4ec&amp;title_color=0d1117&amp;icon_color=e03b0d&amp;text_color=4b5565&amp;ring_color=e03b0d&amp;border_radius=12&amp;hide_border=false">
-      <img width="100%" alt="GitHub Score — ghfind.com" src="https://github-stats-extended-backend-sigma.vercel.app/api/ghfind?username=KiritoXDone&amp;layout=wide&amp;locale=en&amp;custom_title=GitHub%20Score&amp;bg_color=fafbfc&amp;border_color=dfe4ec&amp;title_color=0d1117&amp;icon_color=e03b0d&amp;text_color=4b5565&amp;ring_color=e03b0d&amp;border_radius=12&amp;hide_border=false">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-ghfind-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-ghfind-light.svg">
+      <img width="100%" alt="GitHub Score — ghfind.com" src="./assets/card-ghfind-light.svg">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended-backend-sigma.vercel.app/api/overview?username=KiritoXDone&amp;include_all_commits=true&amp;role=OWNER%2CORGANIZATION_MEMBER%2CCOLLABORATOR&amp;custom_title=GitHub%20Overview&amp;bg_color=11161f&amp;border_color=212936&amp;title_color=f3f5f8&amp;icon_color=ff5226&amp;text_color=9aa4b4&amp;ring_color=ff5226&amp;border_radius=12&amp;hide_border=false">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended-backend-sigma.vercel.app/api/overview?username=KiritoXDone&amp;include_all_commits=true&amp;role=OWNER%2CORGANIZATION_MEMBER%2CCOLLABORATOR&amp;custom_title=GitHub%20Overview&amp;bg_color=fafbfc&amp;border_color=dfe4ec&amp;title_color=0d1117&amp;icon_color=e03b0d&amp;text_color=4b5565&amp;ring_color=e03b0d&amp;border_radius=12&amp;hide_border=false">
-    <img width="100%" alt="GitHub Overview — Stats &amp; Top Languages" src="https://github-stats-extended-backend-sigma.vercel.app/api/overview?username=KiritoXDone&amp;include_all_commits=true&amp;role=OWNER%2CORGANIZATION_MEMBER%2CCOLLABORATOR&amp;custom_title=GitHub%20Overview&amp;bg_color=fafbfc&amp;border_color=dfe4ec&amp;title_color=0d1117&amp;icon_color=e03b0d&amp;text_color=4b5565&amp;ring_color=e03b0d&amp;border_radius=12&amp;hide_border=false">
-  </picture>
+  <a href="https://github.com/KiritoXDone">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-overview-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-overview-light.svg">
+      <img width="100%" alt="GitHub Overview — Stats &amp; Top Languages" src="./assets/card-overview-light.svg">
+    </picture>
+  </a>
 </p>
 
 <p align="center">
   <a href="https://tokens.ci/u/KiritoXDone">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended-backend-sigma.vercel.app/api/tokens?username=KiritoXDone&amp;layout=wide&amp;hide_cost=false&amp;custom_title=AI%20Token%20Usage&amp;bg_color=11161f&amp;border_color=212936&amp;title_color=f3f5f8&amp;icon_color=ff5226&amp;text_color=9aa4b4&amp;ring_color=ff5226&amp;border_radius=12&amp;hide_border=false">
-      <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended-backend-sigma.vercel.app/api/tokens?username=KiritoXDone&amp;layout=wide&amp;hide_cost=false&amp;custom_title=AI%20Token%20Usage&amp;bg_color=fafbfc&amp;border_color=dfe4ec&amp;title_color=0d1117&amp;icon_color=e03b0d&amp;text_color=4b5565&amp;ring_color=e03b0d&amp;border_radius=12&amp;hide_border=false">
-      <img width="100%" alt="AI Token Usage — tokens.ci" src="https://github-stats-extended-backend-sigma.vercel.app/api/tokens?username=KiritoXDone&amp;layout=wide&amp;hide_cost=false&amp;custom_title=AI%20Token%20Usage&amp;bg_color=fafbfc&amp;border_color=dfe4ec&amp;title_color=0d1117&amp;icon_color=e03b0d&amp;text_color=4b5565&amp;ring_color=e03b0d&amp;border_radius=12&amp;hide_border=false">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-tokens-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-tokens-light.svg">
+      <img width="100%" alt="AI Token Compute — tokens.ci" src="./assets/card-tokens-light.svg">
     </picture>
   </a>
 </p>

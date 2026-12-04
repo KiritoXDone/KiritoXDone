@@ -1,0 +1,64 @@
+{
+  "syncedAt": "2026-12-04T19:30:00.000Z",
+  "source": "https://github-stats-extended-backend-sigma.vercel.app",
+  "ghfind": {
+    "score": "Lv.84",
+    "weeklyDelta": "+2.4",
+    "tier": "A+ Tier",
+    "rankLine": "@KiritoXDone · Open-Source Developer",
+    "dimensions": [
+      { "key": "account_maturity", "label": "Maturity", "filled": 5, "total": 6 },
+      { "key": "original_project_quality", "label": "Original", "filled": 5, "total": 6 },
+      { "key": "contribution_quality", "label": "Contribs", "filled": 6, "total": 6 },
+      { "key": "ecosystem_impact", "label": "Ecosystem", "filled": 4, "total": 6 },
+      { "key": "community_influence", "label": "Community", "filled": 4, "total": 6 },
+      { "key": "activity_authenticity", "label": "Authentic", "filled": 6, "total": 6 }
+    ],
+    "prCount": "151",
+    "prSummary": "Merged across open-source coding agent repos",
+    "prRepos": [
+      { "name": "pingdotgg/t3code", "stars": "9 PRs" },
+      { "name": "getpaseo/paseo", "stars": "11 PRs" },
+      { "name": "goodidea-ggn/growie", "stars": "16 PRs" },
+      { "name": "goodidea-ggn/ggn-mcp-hub", "stars": "10 PRs" }
+    ],
+    "fallbackRight": ""
+  },
+  "overview": {
+    "stats": [
+      { "id": "stars", "label": "Total Stars", "value": "542" },
+      { "id": "commits", "label": "Total Commits", "value": "2.0k" },
+      { "id": "prs", "label": "Total PRs", "value": "151" },
+      { "id": "issues", "label": "Total Issues", "value": "31" },
+      { "id": "contribs", "label": "Contributed To", "value": "24" }
+    ],
+    "rankLevel": "A+",
+    "rankProgress": 0.84,
+    "languages": [
+      { "name": "Kotlin", "pctText": "44.2%", "pct": 44.2, "color": "#A97BFF" },
+      { "name": "TypeScript", "pctText": "26.8%", "pct": 26.8, "color": "#3178c6" },
+      { "name": "JavaScript", "pctText": "16.5%", "pct": 16.5, "color": "#f1e05a" },
+      { "name": "Shell", "pctText": "7.1%", "pct": 7.1, "color": "#89e051" },
+      { "name": "Python", "pctText": "5.4%", "pct": 5.4, "color": "#3572A5" }
+    ]
+  },
+  "tokens": {
+    "total": "17.71B",
+    "rank": "#367",
+    "cost": "$15,878.28",
+    "meta": "109d active · 3.9K sessions",
+    "breakdown": {
+      "input": "396.6M",
+      "output": "27.8M",
+      "cacheRead": "17.27B"
+    },
+    "clients": "codex · antigravity-cli",
+    "models": [
+      { "name": "gpt-6-astra", "pctText": "38.6%", "pct": 38.6, "color": "#a78bfa" },
+      { "name": "gpt-6.2-sol", "pctText": "20.0%", "pct": 20.0, "color": "#60a5fa" },
+      { "name": "gpt-5.6-sol", "pctText": "17.2%", "pct": 17.2, "color": "#34d399" },
+      { "name": "gpt-6.1-terra", "pctText": "14.8%", "pct": 14.8, "color": "#fbbf24" }
+    ],
+    "updated": "Updated Dec 4, 2026"
+  }
+}
