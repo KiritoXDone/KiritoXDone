@@ -3,8 +3,8 @@
 <p align="center">
   <a href="https://ghfind.com/u/kiritoxdone?ref=badge">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended-backend-sigma.vercel.app/api/ghfind?username=KiritoXDone&amp;layout=wide&amp;locale=zh&amp;custom_title=KiritoXD%27s%20GitHub%20Score&amp;theme=tokyonight&amp;hide_border=true">
-      <img width="762" alt="KiritoXDone GitHub Score" src="https://github-stats-extended-backend-sigma.vercel.app/api/ghfind?username=KiritoXDone&amp;layout=wide&amp;locale=zh&amp;custom_title=KiritoXD%27s%20GitHub%20Score&amp;theme=light_github&amp;hide_border=false">
+      <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended-backend-sigma.vercel.app/api/ghfind?username=KiritoXDone&amp;layout=wide&amp;locale=en&amp;theme=tokyonight&amp;hide_border=true">
+      <img width="762" alt="KiritoXDone GitHub Score" src="https://github-stats-extended-backend-sigma.vercel.app/api/ghfind?username=KiritoXDone&amp;layout=wide&amp;locale=en&amp;theme=light_github&amp;hide_border=false">
     </picture>
   </a><br>
   <picture>
