@@ -26,6 +26,6 @@
   <line x1="251" y1="8" x2="511" y2="8" stroke="url(#accent-line-light)" stroke-width="1" />
   <text x="381" y="28" text-anchor="middle" class="eyebrow">LINK START</text>
   <text x="381" y="63" text-anchor="middle" class="name">KiritoXD</text>
-  <text x="381" y="89" text-anchor="middle" class="bio">Android &amp; AI agent enthusiast — crafting native Jetpack Compose experiences</text>
+  <text x="381" y="89" text-anchor="middle" class="bio">Android &amp; AI agent enthusiast — building Android software</text>
   <text x="381" y="109" text-anchor="middle" class="bio">and contributing to open-source coding agent tooling.</text>
 </svg>
