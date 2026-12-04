@@ -89,34 +89,74 @@ export function renderGhfindCard(g, t) {
     });
 
     const repos = (g.prRepos || []).slice(0, 6);
-    const chipW = 174;
-    const chipH = 25;
-    const chipGapX = 12;
-    const chipGapY = 8;
+    let chipsSvg = '';
 
-    const chipsSvg = repos
-      .map((repo, idx) => {
-        const col = idx % 2;
-        const row = Math.floor(idx / 2);
-        const cx = rx + col * (chipW + chipGapX);
-        const cy = 128 + row * (chipH + chipGapY);
-        const idxLabel = String(idx + 1).padStart(2, '0');
-        const starsStr = repo.stars || '';
-        const starsW = starsStr ? measureText(starsStr, { font: 'mono', size: 8.5, tracking: 0.4 }) : 0;
-        const maxRepoW = chipW - 34 - (starsW ? starsW + 10 : 8);
-        const shortName = fitText(repo.name.includes('/') ? repo.name.split('/').pop() : repo.name, maxRepoW, {
-          font: 'sansMedium',
-          size: 10.5,
-        });
+    if (repos.length <= 3) {
+      // Full-width architectural spec rows — zero orphan half-row, shows full owner/repo
+      const rowH = 24;
+      const rowGap = 6;
+      chipsSvg = repos
+        .map((repo, idx) => {
+          const cy = 128 + idx * (rowH + rowGap);
+          const idxLabel = String(idx + 1).padStart(2, '0');
+          const starsStr = repo.stars || '';
+          const starsW = starsStr ? measureText(starsStr, { font: 'monoMedium', size: 9, tracking: 0.4 }) : 0;
+          const starGap = starsStr ? 12 : 0;
+          const maxRepoW = rightW - 44 - (starsW ? starsW + starGap + 14 : 8);
+          const fullName = fitText(repo.name, maxRepoW, { font: 'sansMedium', size: 11 });
+          const nameW = measureText(fullName, { font: 'sansMedium', size: 11 });
+          const dotStart = rx + 34 + nameW + 10;
+          const starCx = rx + rightW - 10 - starsW - 7;
+          const starCy = cy + 12;
+          const dotEnd = starCx - 10;
+          const leader =
+            starsStr && dotEnd > dotStart + 10
+              ? `<line x1="${dotStart.toFixed(1)}" y1="${cy + 12}" x2="${dotEnd.toFixed(1)}" y2="${cy + 12}" stroke="${t.inkFaint}" stroke-width="0.75" stroke-dasharray="1 3.5" stroke-opacity="0.65"/>`
+              : '';
+          const starIcon = starsStr
+            ? `<path d="M${starCx.toFixed(1)} ${(starCy - 3.6).toFixed(1)} L${(starCx + 1.1).toFixed(1)} ${(starCy - 1.1).toFixed(1)} L${(starCx + 3.6).toFixed(1)} ${starCy.toFixed(1)} L${(starCx + 1.1).toFixed(1)} ${(starCy + 1.1).toFixed(1)} L${starCx.toFixed(1)} ${(starCy + 3.6).toFixed(1)} L${(starCx - 1.1).toFixed(1)} ${(starCy + 1.1).toFixed(1)} L${(starCx - 3.6).toFixed(1)} ${starCy.toFixed(1)} L${(starCx - 1.1).toFixed(1)} ${(starCy - 1.1).toFixed(1)} Z" fill="${idx === 0 ? t.accent : t.inkMuted}"/>`
+            : '';
 
-        return `
-          <rect x="${cx}" y="${cy}" width="${chipW}" height="${chipH}" rx="5" fill="${t.surfaceSubtle}" fill-opacity="0.7" stroke="${t.hairline}" stroke-width="0.9"/>
-          ${textPath(idxLabel, { x: cx + 9, y: cy + 15.5, font: 'monoSemi', size: 8, fill: idx === 0 ? t.accent : t.inkMuted, tracking: 0.8 })}
-          ${textPath(shortName, { x: cx + 27, y: cy + 16, font: 'sansMedium', size: 10.5, fill: t.inkPrimary })}
-          ${starsStr ? textPath(starsStr, { x: cx + chipW - 9, y: cy + 15.5, font: 'mono', size: 8.5, fill: t.inkMuted, tracking: 0.3, align: 'right' }) : ''}
-        `;
-      })
-      .join('');
+          return `
+            <rect x="${rx}" y="${cy}" width="${rightW}" height="${rowH}" rx="5" fill="${t.surfaceSubtle}" fill-opacity="0.65" stroke="${t.hairline}" stroke-width="0.85"/>
+            ${textPath(idxLabel, { x: rx + 10, y: cy + 15, font: 'monoSemi', size: 8.5, fill: idx === 0 ? t.accent : t.inkMuted, tracking: 0.8 })}
+            ${textPath(fullName, { x: rx + 32, y: cy + 15.5, font: 'sansMedium', size: 11, fill: t.inkPrimary })}
+            ${leader}
+            ${starIcon}
+            ${starsStr ? textPath(starsStr, { x: rx + rightW - 10, y: cy + 15, font: 'monoMedium', size: 9, fill: idx === 0 ? t.accent : t.inkSecondary, tracking: 0.4, align: 'right' }) : ''}
+          `;
+        })
+        .join('');
+    } else {
+      const chipW = 174;
+      const chipH = 25;
+      const chipGapX = 12;
+      const chipGapY = 8;
+
+      chipsSvg = repos
+        .map((repo, idx) => {
+          const col = idx % 2;
+          const row = Math.floor(idx / 2);
+          const cx = rx + col * (chipW + chipGapX);
+          const cy = 128 + row * (chipH + chipGapY);
+          const idxLabel = String(idx + 1).padStart(2, '0');
+          const starsStr = repo.stars || '';
+          const starsW = starsStr ? measureText(starsStr, { font: 'mono', size: 8.5, tracking: 0.4 }) : 0;
+          const maxRepoW = chipW - 34 - (starsW ? starsW + 10 : 8);
+          const shortName = fitText(repo.name.includes('/') ? repo.name.split('/').pop() : repo.name, maxRepoW, {
+            font: 'sansMedium',
+            size: 10.5,
+          });
+
+          return `
+            <rect x="${cx}" y="${cy}" width="${chipW}" height="${chipH}" rx="5" fill="${t.surfaceSubtle}" fill-opacity="0.7" stroke="${t.hairline}" stroke-width="0.9"/>
+            ${textPath(idxLabel, { x: cx + 9, y: cy + 15.5, font: 'monoSemi', size: 8, fill: idx === 0 ? t.accent : t.inkMuted, tracking: 0.8 })}
+            ${textPath(shortName, { x: cx + 27, y: cy + 16, font: 'sansMedium', size: 10.5, fill: t.inkPrimary })}
+            ${starsStr ? textPath(starsStr, { x: cx + chipW - 9, y: cy + 15.5, font: 'mono', size: 8.5, fill: t.inkMuted, tracking: 0.3, align: 'right' }) : ''}
+          `;
+        })
+        .join('');
+    }
 
     rightPaneSvg = `
       ${textPath('OPEN-SOURCE PR IMPACT', { x: rx, y: 60, font: 'monoMedium', size: 8.5, fill: t.inkMuted, tracking: 1.6 })}
@@ -364,7 +404,9 @@ export function renderTokensCard(tk, t) {
   // Right pane: Top Models tonal spectrum (Signal Vermilion + architectural monochrome scale)
   const rx = spine + 22; // 454
   const rightW = W - 26 - rx; // 360
-  const models = (tk.models || []).slice(0, 6);
+  const models = [...(tk.models || [])]
+    .sort((a, b) => (b.pct || 0) - (a.pct || 0))
+    .slice(0, 6);
   const sumPct = models.reduce((s, m) => s + (m.pct || 0), 0);
   const remPct = Math.max(0, 100 - sumPct);
 
