@@ -36,6 +36,8 @@ jobs:
 
       - name: Fetch extended stats and render custom Monolith SVGs
         working-directory: scripts
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
         run: node generate.mjs
 
       - name: Commit updated telemetry SVGs

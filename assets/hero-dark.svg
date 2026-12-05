@@ -23,31 +23,38 @@
       to { transform: rotate(0deg); }
     }
     @keyframes pulseBeacon {
-      0%, 100% { opacity: 0.9; transform: scale(1); }
-      50% { opacity: 0.25; transform: scale(1.65); }
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 0.25; transform: scale(1.6); }
+    }
+    @keyframes glowBreath {
+      0%, 100% { opacity: 0.32; }
+      50% { opacity: 0.08; }
     }
     .spin-slow {
+      transform-box: view-box;
       transform-origin: 706px 136px;
       animation: spinCW 88s linear infinite;
     }
     .spin-med {
+      transform-box: view-box;
       transform-origin: 706px 136px;
       animation: spinCW 42s linear infinite;
     }
     .spin-rev {
+      transform-box: view-box;
       transform-origin: 706px 136px;
       animation: spinCCW 58s linear infinite;
     }
     .live-pulse {
+      transform-box: view-box;
       transform-origin: 29px 20px;
       animation: pulseBeacon 2.8s ease-in-out infinite;
     }
-    .pulse-halo {
-      transform-origin: 643.82px 94.06px;
-      animation: pulseBeacon 3.4s ease-in-out infinite;
+    .beacon-glow {
+      animation: glowBreath 3s ease-in-out infinite;
     }
     @media (prefers-reduced-motion: reduce) {
-      .spin-slow, .spin-med, .spin-rev, .live-pulse, .pulse-halo { animation: none; }
+      .spin-slow, .spin-med, .spin-rev, .live-pulse, .beacon-glow { animation: none; }
     }
   </style>
 
@@ -82,15 +89,17 @@
   <g class="astrolabe" aria-hidden="true">
     <circle cx="706" cy="136" r="86" fill="url(#hero-orb-glow)"/>
 
-    <!-- Precision outer dashed telemetry ring (slow CW) -->
+    <!-- Outer continuous precision bezel ring + twin opposite calibration nodes (slow CW) -->
     <g class="spin-slow">
-      <circle cx="706" cy="136" r="89" stroke="#3a4354" stroke-width="0.75" stroke-dasharray="2 6.5" stroke-opacity="0.72"/>
-      <circle cx="795" cy="136" r="1.9" fill="#636e80"/>
-      <circle cx="617" cy="136" r="1.9" fill="#636e80"/>
+      <circle cx="706" cy="136" r="88" stroke="#1c2330" stroke-width="0.85"/>
+      <circle cx="794" cy="136" r="2" fill="#636e80"/>
+      <circle cx="618" cy="136" r="2" fill="#636e80"/>
+      <circle cx="706" cy="48" r="1.4" fill="#3a4354"/>
+      <circle cx="706" cy="224" r="1.4" fill="#3a4354"/>
     </g>
 
-    <!-- Chronograph degree ticks -->
-    <circle cx="706" cy="136" r="80" stroke="#1c2330" stroke-width="0.75"/>
+    <!-- Chronograph degree ring & ticks (fully joined) -->
+    <circle cx="706" cy="136" r="80" stroke="#212936" stroke-width="0.8"/>
     <line x1="776.00" y1="136.00" x2="786.00" y2="136.00" stroke="#9aa4b4" stroke-width="1.05" stroke-opacity="0.78"/>
     <line x1="782.08" y1="144.00" x2="785.56" y2="144.36" stroke="#3a4354" stroke-width="0.55" stroke-opacity="0.45"/>
     <line x1="780.83" y1="151.91" x2="784.25" y2="152.63" stroke="#3a4354" stroke-width="0.55" stroke-opacity="0.45"/>
@@ -152,32 +161,32 @@
     <line x1="780.83" y1="120.09" x2="784.25" y2="119.37" stroke="#3a4354" stroke-width="0.55" stroke-opacity="0.45"/>
     <line x1="782.08" y1="128.00" x2="785.56" y2="127.64" stroke="#3a4354" stroke-width="0.55" stroke-opacity="0.45"/>
 
-    <!-- Cardinal optical crosshairs -->
-    <line x1="612" y1="136" x2="679" y2="136" stroke="#1c2330" stroke-width="0.75"/>
-    <line x1="733" y1="136" x2="800" y2="136" stroke="#1c2330" stroke-width="0.75"/>
-    <line x1="706" y1="48" x2="706" y2="109" stroke="#1c2330" stroke-width="0.75"/>
-    <line x1="706" y1="163" x2="706" y2="224" stroke="#1c2330" stroke-width="0.75"/>
+    <!-- Cardinal optical crosshairs locked flush between core aperture (r=22) and outer bezel (r=88) -->
+    <line x1="618" y1="136" x2="684" y2="136" stroke="#1c2330" stroke-width="0.75"/>
+    <line x1="728" y1="136" x2="794" y2="136" stroke="#1c2330" stroke-width="0.75"/>
+    <line x1="706" y1="48" x2="706" y2="114" stroke="#1c2330" stroke-width="0.75"/>
+    <line x1="706" y1="158" x2="706" y2="224" stroke="#1c2330" stroke-width="0.75"/>
 
-    <!-- Orbital meridian 1 -->
+    <!-- Inner continuous calibration ring -->
+    <circle cx="706" cy="136" r="50" stroke="#1c2330" stroke-width="0.75" stroke-opacity="0.9"/>
+
+    <!-- Orbital meridian 1 (continuous closed ellipse, calm CW rotation) -->
     <g class="spin-med">
-      <ellipse cx="706" cy="136" rx="77" ry="27" transform="rotate(-28 706 136)" stroke="#8b96a8" stroke-width="0.85" stroke-opacity="0.42"/>
-      <circle cx="773.99" cy="99.85" r="2.3" fill="#f3f5f8" fill-opacity="0.85"/>
+      <ellipse cx="706" cy="136" rx="76" ry="27" transform="rotate(-28 706 136)" stroke="#8b96a8" stroke-width="0.9" stroke-opacity="0.42"/>
+      <circle cx="773.10" cy="100.32" r="2.5" fill="#f3f5f8" fill-opacity="0.9"/>
     </g>
 
-    <!-- Orbital meridian 2 with vermilion beacon -->
+    <!-- Orbital meridian 2 (continuous closed ellipse, calm CCW rotation with Signal Vermilion node) -->
     <g class="spin-rev">
-      <ellipse cx="706" cy="136" rx="75" ry="31" transform="rotate(34 706 136)" stroke="#8b96a8" stroke-width="0.8" stroke-dasharray="148 16 10 16" stroke-opacity="0.42"/>
-      <circle cx="643.82" cy="94.06" r="6.2" fill="#ff5226" fill-opacity="0.2" class="pulse-halo"/>
-      <circle cx="643.82" cy="94.06" r="2.8" fill="#ff5226"/>
+      <ellipse cx="706" cy="136" rx="76" ry="30" transform="rotate(34 706 136)" stroke="#8b96a8" stroke-width="0.9" stroke-opacity="0.42"/>
+      <circle cx="642.99" cy="93.50" r="6.5" fill="#ff5226" fill-opacity="0.22" class="beacon-glow"/>
+      <circle cx="642.99" cy="93.50" r="2.8" fill="#ff5226"/>
     </g>
-
-    <!-- Inner calibration ring -->
-    <circle cx="706" cy="136" r="49" stroke="#3a4354" stroke-width="0.7" stroke-dasharray="1 4" stroke-opacity="0.75"/>
 
     <!-- Core aperture -->
-    <circle cx="706" cy="136" r="22" fill="#0d1117" fill-opacity="0.75" stroke="#2e3849" stroke-width="0.9"/>
-    <circle cx="706" cy="136" r="16.5" stroke="#1c2330" stroke-width="0.65"/>
-    <path d="M706 126 L708.1 133.9 L716 136 L708.1 138.1 L706 146 L703.9 138.1 L696 136 L703.9 133.9 Z" fill="#f3f5f8" fill-opacity="0.92"/>
+    <circle cx="706" cy="136" r="22" fill="#0d1117" fill-opacity="0.82" stroke="#2e3849" stroke-width="0.95"/>
+    <circle cx="706" cy="136" r="16.5" stroke="#1c2330" stroke-width="0.7"/>
+    <path d="M706 126 L708.1 133.9 L716 136 L708.1 138.1 L706 146 L703.9 138.1 L696 136 L703.9 133.9 Z" fill="#f3f5f8" fill-opacity="0.94"/>
     <circle cx="706" cy="136" r="1.9" fill="#ff5226"/>
   </g>
   

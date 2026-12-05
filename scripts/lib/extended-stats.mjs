@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +16,22 @@ export const ENDPOINTS = {
   overview: `${BASE_URL}/api/overview?username=${USERNAME}&include_all_commits=true&role=OWNER%2CORGANIZATION_MEMBER%2CCOLLABORATOR`,
   tokens: `${BASE_URL}/api/tokens?username=${USERNAME}&layout=wide&hide_cost=false`,
 };
+
+const CONTRIB_CALENDAR_QUERY = `
+query($login: String!) {
+  user(login: $login) {
+    contributionsCollection {
+      contributionCalendar {
+        weeks {
+          contributionDays {
+            contributionCount
+            date
+          }
+        }
+      }
+    }
+  }
+}`;
 
 function decodeXml(str = '') {
   return String(str)
@@ -162,11 +179,9 @@ export function parseOverviewSvg(svg) {
 
   const rankLevel = extractByTestIdText(svg, 'overview-rank') || 'A+';
   let rankProgress = 0.82;
-  const ringMatch = svg.match(
-    /class="[^"]*\bov-ring-progress\b[^"]*"[^>]*stroke-dasharray="([\d.]+)\s+([\d.]+)"/i
-  ) || svg.match(
-    /stroke-dasharray="([\d.]+)\s+([\d.]+)"[^>]*class="[^"]*\bov-ring-progress\b[^"]*"/i
-  );
+  const ringMatch =
+    svg.match(/class="[^"]*\bov-ring-progress\b[^"]*"[^>]*stroke-dasharray="([\d.]+)\s+([\d.]+)"/i) ||
+    svg.match(/stroke-dasharray="([\d.]+)\s+([\d.]+)"[^>]*class="[^"]*\bov-ring-progress\b[^"]*"/i);
   if (ringMatch) {
     const filled = Number(ringMatch[1]);
     const circ = Number(ringMatch[2]);
@@ -211,9 +226,9 @@ export function parseTokensSvg(svg) {
   const meta = metaRaw.replace(/^·\s*/, '').trim();
 
   const breakdownGroup = extractGroupByTestId(svg, 'tokens-breakdown');
-  const breakdownVals = [...breakdownGroup.matchAll(/<text\b[^>]*class="[^"]*\btok-stat-val\b[^"]*"[^>]*>([\s\S]*?)<\/text>/gi)].map(
-    (m) => decodeXml(m[1])
-  );
+  const breakdownVals = [
+    ...breakdownGroup.matchAll(/<text\b[^>]*class="[^"]*\btok-stat-val\b[^"]*"[^>]*>([\s\S]*?)<\/text>/gi),
+  ].map((m) => decodeXml(m[1]));
   const breakdown = {
     input: breakdownVals[0] || '—',
     output: breakdownVals[1] || '—',
@@ -241,11 +256,10 @@ export function parseTokensSvg(svg) {
     }
   }
 
-  // Extract footer "Updated Dec 4, 2026" inside tokens-models-section
   const modelsGroup = extractGroupByTestId(svg, 'tokens-models-section');
-  const subMatches = [...modelsGroup.matchAll(/<text\b[^>]*class="[^"]*\btok-sub\b[^"]*"[^>]*>([\s\S]*?)<\/text>/gi)].map(
-    (m) => decodeXml(m[1])
-  );
+  const subMatches = [
+    ...modelsGroup.matchAll(/<text\b[^>]*class="[^"]*\btok-sub\b[^"]*"[^>]*>([\s\S]*?)<\/text>/gi),
+  ].map((m) => decodeXml(m[1]));
   const updated = subMatches.find((s) => s.startsWith('Updated ')) || '';
 
   return { total, rank, cost, meta, breakdown, clients, models, updated };
@@ -260,7 +274,80 @@ async function fetchSvg(url, timeoutMs = 15000) {
   return await res.text();
 }
 
-export async function loadExtendedStatsData({ offline = false } = {}) {
+async function runGitHubGraphQL(query, variables = {}) {
+  const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+  let json;
+  if (token) {
+    const res = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        'User-Agent': 'KiritoXDone-Profile-Monolith/1.0',
+      },
+      body: JSON.stringify({ query, variables }),
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!res.ok) throw new Error(`GraphQL HTTP ${res.status}`);
+    json = await res.json();
+  } else {
+    const args = ['api', 'graphql', '-f', `query=${query}`];
+    for (const [k, v] of Object.entries(variables)) {
+      args.push('-F', `${k}=${v}`);
+    }
+    const out = execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 5 * 1024 * 1024 });
+    json = JSON.parse(out);
+  }
+  if (json.errors) throw new Error(JSON.stringify(json.errors));
+  return json.data;
+}
+
+/**
+ * Fetches 90-day daily contribution series for the Overview oscilloscope line chart.
+ */
+async function fetchGitHubDailySeries() {
+  const data = await runGitHubGraphQL(CONTRIB_CALENDAR_QUERY, { login: USERNAME });
+  const weeks = data?.user?.contributionsCollection?.contributionCalendar?.weeks || [];
+  const days = weeks.flatMap((w) => w.contributionDays || []);
+  return days.slice(-90).map((d) => ({ date: d.date, count: d.contributionCount }));
+}
+
+/**
+ * Fetches exact all-time merged PR counts by USERNAME for each impact repo in one GraphQL call.
+ */
+async function fetchRepoPrCounts(repoNames) {
+  const valid = (repoNames || []).filter((n) => /^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(n));
+  if (valid.length === 0) return {};
+  const fields = valid
+    .map(
+      (repo, i) =>
+        `r${i}: search(query: "type:pr author:${USERNAME} is:merged repo:${repo}", type: ISSUE) { issueCount }`
+    )
+    .join('\n  ');
+  const data = await runGitHubGraphQL(`{\n  ${fields}\n}`);
+  const counts = {};
+  valid.forEach((repo, i) => {
+    const c = data?.[`r${i}`]?.issueCount;
+    if (typeof c === 'number' && c > 0) counts[repo] = c;
+  });
+  return counts;
+}
+
+/**
+ * Fetches last 32 active days of token burn from public tokens.ci JSON API for the bar spectrum.
+ */
+async function fetchTokensDailySeries() {
+  const res = await fetch(`https://tokens.ci/api/users/${USERNAME}`, {
+    headers: { 'User-Agent': 'KiritoXDone-Profile-Monolith/1.0' },
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!res.ok) throw new Error(`tokens.ci HTTP ${res.status}`);
+  const json = await res.json();
+  const list = (json.contributions || []).slice(-32);
+  return list.map((c) => ({ date: c.date, tokens: c?.totals?.tokens || 0 }));
+}
+
+export async function loadExtendedStatsData({ offline = false, seriesOnly = false } = {}) {
   let snapshot = null;
   if (fs.existsSync(SNAPSHOT_PATH)) {
     try {
@@ -276,33 +363,92 @@ export async function loadExtendedStatsData({ offline = false } = {}) {
     ghfind: snapshot?.ghfind || null,
     overview: snapshot?.overview || null,
     tokens: snapshot?.tokens || null,
+    series: {
+      githubDaily: snapshot?.series?.githubDaily || [],
+      tokensDaily: snapshot?.series?.tokensDaily || [],
+    },
   };
 
   if (!offline) {
-    const tasks = [
-      ['ghfind', ENDPOINTS.ghfind, parseGhfindSvg],
-      ['overview', ENDPOINTS.overview, parseOverviewSvg],
-      ['tokens', ENDPOINTS.tokens, parseTokensSvg],
-    ];
-
     let liveHits = 0;
-    await Promise.all(
-      tasks.map(async ([key, url, parser]) => {
-        try {
-          const svg = await fetchSvg(url);
-          const parsed = parser(svg);
-          if (parsed) {
-            result[key] = parsed;
+
+    const jobs = [];
+    if (!seriesOnly) {
+      for (const [key, url, parser] of [
+        ['ghfind', ENDPOINTS.ghfind, parseGhfindSvg],
+        ['overview', ENDPOINTS.overview, parseOverviewSvg],
+        ['tokens', ENDPOINTS.tokens, parseTokensSvg],
+      ]) {
+        jobs.push(
+          fetchSvg(url)
+            .then((svg) => {
+              const parsed = parser(svg);
+              if (parsed) {
+                result[key] = parsed;
+                liveHits++;
+                console.log(`[extended-stats] synced live ${key}`);
+              } else {
+                console.warn(`[extended-stats] ${key} returned non-data SVG, keeping snapshot`);
+              }
+            })
+            .catch((err) => {
+              console.warn(`[extended-stats] ${key} fetch failed (${err.message}), keeping snapshot`);
+            })
+        );
+      }
+    }
+
+    jobs.push(
+      fetchGitHubDailySeries()
+        .then((daily) => {
+          if (daily.length > 0) {
+            result.series.githubDaily = daily;
             liveHits++;
-            console.log(`[extended-stats] synced live ${key}`);
-          } else {
-            console.warn(`[extended-stats] ${key} returned non-data SVG, keeping cached snapshot`);
+            console.log(`[series] synced ${daily.length}d GitHub contribution curve`);
           }
-        } catch (err) {
-          console.warn(`[extended-stats] ${key} fetch failed (${err.message}), keeping cached snapshot`);
-        }
-      })
+        })
+        .catch((err) => {
+          console.warn(`[series] GitHub daily curve failed (${err.message}), keeping snapshot`);
+        })
     );
+
+    jobs.push(
+      fetchTokensDailySeries()
+        .then((daily) => {
+          if (daily.length > 0) {
+            result.series.tokensDaily = daily;
+            liveHits++;
+            console.log(`[series] synced ${daily.length}d tokens.ci burn spectrum`);
+          }
+        })
+        .catch((err) => {
+          console.warn(`[series] tokens.ci daily burn failed (${err.message}), keeping snapshot`);
+        })
+    );
+
+    await Promise.all(jobs);
+
+    // Enrich ghfind.prRepos with exact merged PR counts per repo from GitHub GraphQL
+    if (result.ghfind?.prRepos?.length > 0) {
+      try {
+        const prevCounts = Object.fromEntries(
+          (snapshot?.ghfind?.prRepos || [])
+            .filter((r) => typeof r.prs === 'number')
+            .map((r) => [r.name, r.prs])
+        );
+        const liveCounts = await fetchRepoPrCounts(result.ghfind.prRepos.map((r) => r.name));
+        result.ghfind.prRepos = result.ghfind.prRepos.map((r) => ({
+          ...r,
+          prs: liveCounts[r.name] ?? r.prs ?? prevCounts[r.name] ?? null,
+        }));
+        if (Object.keys(liveCounts).length > 0) {
+          liveHits++;
+          console.log(`[series] synced exact merged PR counts:`, liveCounts);
+        }
+      } catch (err) {
+        console.warn(`[series] repo PR counts failed (${err.message}), keeping snapshot`);
+      }
+    }
 
     if (liveHits > 0) {
       result.syncedAt = new Date().toISOString();

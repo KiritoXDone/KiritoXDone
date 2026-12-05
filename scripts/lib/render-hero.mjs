@@ -2,17 +2,20 @@ import { textPath, textRuns, measureText } from './typography.mjs';
 import { CANVAS_WIDTH, BENTO_SPINE_X, crosshair, escapeXml } from './theme.mjs';
 
 function buildAstrolabe(cx, cy, t) {
+  const rTicksOuter = 80;
+  const rOuterRing = 88;
+  const rCore = 22;
+
   const ticks = [];
   for (let i = 0; i < 60; i++) {
     const angle = (i * 6 * Math.PI) / 180;
     const isMajor = i % 5 === 0;
     const isCardinal = i % 15 === 0;
-    const rOuter = 80;
     const rInner = isCardinal ? 70 : isMajor ? 73.5 : 76.5;
     const x1 = (cx + Math.cos(angle) * rInner).toFixed(2);
     const y1 = (cy + Math.sin(angle) * rInner).toFixed(2);
-    const x2 = (cx + Math.cos(angle) * rOuter).toFixed(2);
-    const y2 = (cy + Math.sin(angle) * rOuter).toFixed(2);
+    const x2 = (cx + Math.cos(angle) * rTicksOuter).toFixed(2);
+    const y2 = (cy + Math.sin(angle) * rTicksOuter).toFixed(2);
     const sw = isCardinal ? 1.05 : isMajor ? 0.8 : 0.55;
     const stroke = isCardinal ? t.inkSecondary : isMajor ? t.inkMuted : t.inkFaint;
     const op = isCardinal ? 0.78 : isMajor ? 0.55 : 0.45;
@@ -21,49 +24,62 @@ function buildAstrolabe(cx, cy, t) {
     );
   }
 
+  // Exact vertex coordinates on the two continuous tilted orbital ellipses:
+  // Meridian 1: rx=76, ry=27, rotated -28deg -> right vertex (+76, 0) rotated by -28deg
+  const rad1 = (-28 * Math.PI) / 180;
+  const m1x = (cx + 76 * Math.cos(rad1)).toFixed(2);
+  const m1y = (cy + 76 * Math.sin(rad1)).toFixed(2);
+
+  // Meridian 2: rx=76, ry=30, rotated +34deg -> left vertex (-76, 0) rotated by +34deg
+  const rad2 = (34 * Math.PI) / 180;
+  const m2x = (cx - 76 * Math.cos(rad2)).toFixed(2);
+  const m2y = (cy - 76 * Math.sin(rad2)).toFixed(2);
+
   const star = `M${cx} ${cy - 10} L${cx + 2.1} ${cy - 2.1} L${cx + 10} ${cy} L${cx + 2.1} ${cy + 2.1} L${cx} ${cy + 10} L${cx - 2.1} ${cy + 2.1} L${cx - 10} ${cy} L${cx - 2.1} ${cy - 2.1} Z`;
 
   return `
   <g class="astrolabe" aria-hidden="true">
     <circle cx="${cx}" cy="${cy}" r="86" fill="url(#hero-orb-glow)"/>
 
-    <!-- Precision outer dashed telemetry ring (slow CW) -->
+    <!-- Outer continuous precision bezel ring + twin opposite calibration nodes (slow CW) -->
     <g class="spin-slow">
-      <circle cx="${cx}" cy="${cy}" r="89" stroke="${t.inkFaint}" stroke-width="0.75" stroke-dasharray="2 6.5" stroke-opacity="0.72"/>
-      <circle cx="${cx + 89}" cy="${cy}" r="1.9" fill="${t.inkMuted}"/>
-      <circle cx="${cx - 89}" cy="${cy}" r="1.9" fill="${t.inkMuted}"/>
+      <circle cx="${cx}" cy="${cy}" r="${rOuterRing}" stroke="${t.hairline}" stroke-width="0.85"/>
+      <circle cx="${cx + rOuterRing}" cy="${cy}" r="2" fill="${t.inkMuted}"/>
+      <circle cx="${cx - rOuterRing}" cy="${cy}" r="2" fill="${t.inkMuted}"/>
+      <circle cx="${cx}" cy="${cy - rOuterRing}" r="1.4" fill="${t.inkFaint}"/>
+      <circle cx="${cx}" cy="${cy + rOuterRing}" r="1.4" fill="${t.inkFaint}"/>
     </g>
 
-    <!-- Chronograph degree ticks -->
-    <circle cx="${cx}" cy="${cy}" r="80" stroke="${t.hairline}" stroke-width="0.75"/>
+    <!-- Chronograph degree ring & ticks (fully joined) -->
+    <circle cx="${cx}" cy="${cy}" r="${rTicksOuter}" stroke="${t.border}" stroke-width="0.8"/>
     ${ticks.join('\n    ')}
 
-    <!-- Cardinal optical crosshairs -->
-    <line x1="${cx - 94}" y1="${cy}" x2="${cx - 27}" y2="${cy}" stroke="${t.hairline}" stroke-width="0.75"/>
-    <line x1="${cx + 27}" y1="${cy}" x2="${cx + 94}" y2="${cy}" stroke="${t.hairline}" stroke-width="0.75"/>
-    <line x1="${cx}" y1="${cy - 88}" x2="${cx}" y2="${cy - 27}" stroke="${t.hairline}" stroke-width="0.75"/>
-    <line x1="${cx}" y1="${cy + 27}" x2="${cx}" y2="${cy + 88}" stroke="${t.hairline}" stroke-width="0.75"/>
+    <!-- Cardinal optical crosshairs locked flush between core aperture (r=22) and outer bezel (r=88) -->
+    <line x1="${cx - rOuterRing}" y1="${cy}" x2="${cx - rCore}" y2="${cy}" stroke="${t.hairline}" stroke-width="0.75"/>
+    <line x1="${cx + rCore}" y1="${cy}" x2="${cx + rOuterRing}" y2="${cy}" stroke="${t.hairline}" stroke-width="0.75"/>
+    <line x1="${cx}" y1="${cy - rOuterRing}" x2="${cx}" y2="${cy - rCore}" stroke="${t.hairline}" stroke-width="0.75"/>
+    <line x1="${cx}" y1="${cy + rCore}" x2="${cx}" y2="${cy + rOuterRing}" stroke="${t.hairline}" stroke-width="0.75"/>
 
-    <!-- Orbital meridian 1 -->
+    <!-- Inner continuous calibration ring -->
+    <circle cx="${cx}" cy="${cy}" r="50" stroke="${t.hairline}" stroke-width="0.75" stroke-opacity="0.9"/>
+
+    <!-- Orbital meridian 1 (continuous closed ellipse, calm CW rotation) -->
     <g class="spin-med">
-      <ellipse cx="${cx}" cy="${cy}" rx="77" ry="27" transform="rotate(-28 ${cx} ${cy})" stroke="${t.wireframe}" stroke-width="0.85" stroke-opacity="${t.wireframeStrong}"/>
-      <circle cx="${(cx + 67.99).toFixed(2)}" cy="${(cy - 36.15).toFixed(2)}" r="2.3" fill="${t.inkPrimary}" fill-opacity="0.85"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="76" ry="27" transform="rotate(-28 ${cx} ${cy})" stroke="${t.wireframe}" stroke-width="0.9" stroke-opacity="${t.wireframeStrong}"/>
+      <circle cx="${m1x}" cy="${m1y}" r="2.5" fill="${t.inkPrimary}" fill-opacity="0.9"/>
     </g>
 
-    <!-- Orbital meridian 2 with vermilion beacon -->
+    <!-- Orbital meridian 2 (continuous closed ellipse, calm CCW rotation with Signal Vermilion node) -->
     <g class="spin-rev">
-      <ellipse cx="${cx}" cy="${cy}" rx="75" ry="31" transform="rotate(34 ${cx} ${cy})" stroke="${t.wireframe}" stroke-width="0.8" stroke-dasharray="148 16 10 16" stroke-opacity="${t.wireframeStrong}"/>
-      <circle cx="${(cx - 62.18).toFixed(2)}" cy="${(cy - 41.94).toFixed(2)}" r="6.2" fill="${t.accent}" fill-opacity="0.2" class="pulse-halo"/>
-      <circle cx="${(cx - 62.18).toFixed(2)}" cy="${(cy - 41.94).toFixed(2)}" r="2.8" fill="${t.accent}"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="76" ry="30" transform="rotate(34 ${cx} ${cy})" stroke="${t.wireframe}" stroke-width="0.9" stroke-opacity="${t.wireframeStrong}"/>
+      <circle cx="${m2x}" cy="${m2y}" r="6.5" fill="${t.accent}" fill-opacity="0.22" class="beacon-glow"/>
+      <circle cx="${m2x}" cy="${m2y}" r="2.8" fill="${t.accent}"/>
     </g>
-
-    <!-- Inner calibration ring -->
-    <circle cx="${cx}" cy="${cy}" r="49" stroke="${t.inkFaint}" stroke-width="0.7" stroke-dasharray="1 4" stroke-opacity="0.75"/>
 
     <!-- Core aperture -->
-    <circle cx="${cx}" cy="${cy}" r="22" fill="${t.canvas}" fill-opacity="0.75" stroke="${t.borderStrong}" stroke-width="0.9"/>
-    <circle cx="${cx}" cy="${cy}" r="16.5" stroke="${t.hairline}" stroke-width="0.65"/>
-    <path d="${star}" fill="${t.inkPrimary}" fill-opacity="0.92"/>
+    <circle cx="${cx}" cy="${cy}" r="${rCore}" fill="${t.canvas}" fill-opacity="0.82" stroke="${t.borderStrong}" stroke-width="0.95"/>
+    <circle cx="${cx}" cy="${cy}" r="16.5" stroke="${t.hairline}" stroke-width="0.7"/>
+    <path d="${star}" fill="${t.inkPrimary}" fill-opacity="0.94"/>
     <circle cx="${cx}" cy="${cy}" r="1.9" fill="${t.accent}"/>
   </g>
   `;
@@ -209,31 +225,38 @@ export function renderHero(data, t) {
       to { transform: rotate(0deg); }
     }
     @keyframes pulseBeacon {
-      0%, 100% { opacity: 0.9; transform: scale(1); }
-      50% { opacity: 0.25; transform: scale(1.65); }
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 0.25; transform: scale(1.6); }
+    }
+    @keyframes glowBreath {
+      0%, 100% { opacity: 0.32; }
+      50% { opacity: 0.08; }
     }
     .spin-slow {
+      transform-box: view-box;
       transform-origin: ${orbCx}px ${orbCy}px;
       animation: spinCW 88s linear infinite;
     }
     .spin-med {
+      transform-box: view-box;
       transform-origin: ${orbCx}px ${orbCy}px;
       animation: spinCW 42s linear infinite;
     }
     .spin-rev {
+      transform-box: view-box;
       transform-origin: ${orbCx}px ${orbCy}px;
       animation: spinCCW 58s linear infinite;
     }
     .live-pulse {
+      transform-box: view-box;
       transform-origin: 29px 20px;
       animation: pulseBeacon 2.8s ease-in-out infinite;
     }
-    .pulse-halo {
-      transform-origin: ${(orbCx - 62.18).toFixed(2)}px ${(orbCy - 41.94).toFixed(2)}px;
-      animation: pulseBeacon 3.4s ease-in-out infinite;
+    .beacon-glow {
+      animation: glowBreath 3s ease-in-out infinite;
     }
     @media (prefers-reduced-motion: reduce) {
-      .spin-slow, .spin-med, .spin-rev, .live-pulse, .pulse-halo { animation: none; }
+      .spin-slow, .spin-med, .spin-rev, .live-pulse, .beacon-glow { animation: none; }
     }
   </style>
 

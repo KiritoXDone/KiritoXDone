@@ -1,6 +1,8 @@
 import { textPath, measureText } from './typography.mjs';
 import { CANVAS_WIDTH, BENTO_SPINE_X, cardSurfaceDefs, cardFrame, escapeXml } from './theme.mjs';
 
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
 function fitText(text, maxWidth, style) {
   let str = String(text ?? '');
   if (!str) return '';
@@ -15,9 +17,62 @@ function launchArrow(xRight, yTop, color) {
   return `<path d="M${xRight - 6.5} ${yTop + 6.5} L${xRight} ${yTop} M${xRight - 5} ${yTop} H${xRight} V${yTop + 5}" stroke="${color}" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 
+function formatCompactNum(num) {
+  if (num >= 1e9) return `${(num / 1e9).toFixed(2)}B`;
+  if (num >= 1e6) return `${(num / 1e6).toFixed(1)}M`;
+  if (num >= 1e3) return `${(num / 1e3).toFixed(1)}K`;
+  return String(Math.round(num));
+}
+
+function compactMoney(costStr) {
+  if (!costStr) return '';
+  const n = parseFloat(String(costStr).replace(/[^0-9.]/g, ''));
+  if (!Number.isFinite(n)) return costStr;
+  if (n >= 1000) return `$${(n / 1000).toFixed(1)}K`;
+  return `$${Math.round(n)}`;
+}
+
+function parseMetaParts(meta = '') {
+  const activeMatch = meta.match(/(\d+d)\s*active/i);
+  const sessMatch = meta.match(/([\d.,]+[KMB]?)\s*sessions/i);
+  return {
+    activeDays: activeMatch ? `${activeMatch[1].toUpperCase()} ACTIVE` : 'LIVE',
+    sessions: sessMatch ? sessMatch[1].toUpperCase() : '—',
+  };
+}
+
+function movingAverage(arr, radius = 2) {
+  return arr.map((_, i) => {
+    let sum = 0;
+    let count = 0;
+    for (let j = Math.max(0, i - radius); j <= Math.min(arr.length - 1, i + radius); j++) {
+      sum += arr[j];
+      count++;
+    }
+    return sum / count;
+  });
+}
+
+function catmullRomPath(points) {
+  if (points.length < 2) return '';
+  let d = `M${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[Math.max(0, i - 1)];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[Math.min(points.length - 1, i + 2)];
+    const cp1x = p1.x + (p2.x - p0.x) / 6;
+    const cp1y = p1.y + (p2.y - p0.y) / 6;
+    const cp2x = p2.x - (p3.x - p1.x) / 6;
+    const cp2y = p2.y - (p3.y - p1.y) / 6;
+    d += ` C${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  }
+  return d;
+}
+
 /**
  * DECK 01 — GitHub Score (Data sourced live from extended stats /api/ghfind)
- * 840 x 218 · 100% Path-Outlined Instrument Serif + Inter + JetBrains Mono
+ * Archetype: Sculptural Level + 6-Dim Braun LED Gauges + Architectural PR Impact Index
  */
 export function renderGhfindCard(g, t) {
   const W = CANVAS_WIDTH; // 840
@@ -29,7 +84,6 @@ export function renderGhfindCard(g, t) {
   const scoreW = measureText(scoreStr, { font: 'serif', size: 52, tracking: -0.6 });
   const deltaX = 26 + scoreW + 10;
 
-  // Architectural tier badge right-aligned against spine - 20
   let tierSvg = '';
   if (g.tier) {
     const tierTxt = g.tier.toUpperCase();
@@ -43,7 +97,7 @@ export function renderGhfindCard(g, t) {
 
   const rankText = fitText(g.rankLine || '@KiritoXDone', spine - 50, { font: 'sans', size: 11.5 });
 
-  // 6 Braun / Teenage Engineering Precision Gauges (2 cols x 3 rows)
+  // 6 Braun / Teenage Engineering Precision Gauges
   const dims = (g.dimensions || []).slice(0, 6);
   const gaugesSvg = dims
     .map((dim, idx) => {
@@ -92,38 +146,80 @@ export function renderGhfindCard(g, t) {
     let chipsSvg = '';
 
     if (repos.length <= 3) {
-      // Full-width architectural spec rows — zero orphan half-row, shows full owner/repo
       const rowH = 24;
       const rowGap = 6;
+      const hasAnyPrs = repos.some((r) => typeof r.prs === 'number' && r.prs > 0);
+      // Fixed tabular right-rail alignment across all rows:
+      // [PR count right-aligned at prRightX]  |  [✦ star right-aligned at starRightX]
+      const starRightX = rx + rightW - 10; // 804
+      const dividerX = starRightX - 49; // 755
+      const prRightX = dividerX - 9; // 746
+
       chipsSvg = repos
         .map((repo, idx) => {
           const cy = 128 + idx * (rowH + rowGap);
           const idxLabel = String(idx + 1).padStart(2, '0');
           const starsStr = repo.stars || '';
-          const starsW = starsStr ? measureText(starsStr, { font: 'monoMedium', size: 9, tracking: 0.4 }) : 0;
-          const starGap = starsStr ? 12 : 0;
-          const maxRepoW = rightW - 44 - (starsW ? starsW + starGap + 14 : 8);
-          const fullName = fitText(repo.name, maxRepoW, { font: 'sansMedium', size: 11 });
-          const nameW = measureText(fullName, { font: 'sansMedium', size: 11 });
-          const dotStart = rx + 34 + nameW + 10;
-          const starCx = rx + rightW - 10 - starsW - 7;
-          const starCy = cy + 12;
-          const dotEnd = starCx - 10;
+          const starsW = starsStr ? measureText(starsStr, { font: 'monoMedium', size: 8.8, tracking: 0.3 }) : 0;
+          const prStr = typeof repo.prs === 'number' && repo.prs > 0 ? `${repo.prs} PR${repo.prs === 1 ? '' : 's'}` : '';
+          const prW = prStr ? measureText(prStr, { font: 'monoSemi', size: 8.8, tracking: 0.3 }) : 0;
+
+          const rightBlockStart = hasAnyPrs
+            ? prStr
+              ? prRightX - prW
+              : dividerX
+            : starsStr
+              ? starRightX - starsW - 14
+              : starRightX;
+
+          const maxRepoW = rightBlockStart - 16 - (rx + 32);
+          const fullName = fitText(repo.name, maxRepoW, { font: 'sansMedium', size: 10.8 });
+          const hasSlash = fullName.includes('/');
+          let repoTextSvg = '';
+          let nameW = 0;
+          if (hasSlash) {
+            const slashIdx = fullName.lastIndexOf('/');
+            const ownerPart = fullName.slice(0, slashIdx + 1);
+            const repoPart = fullName.slice(slashIdx + 1);
+            const ownerW = measureText(ownerPart, { font: 'sans', size: 10.2 });
+            const repoW = measureText(repoPart, { font: 'sansSemi', size: 10.8 });
+            repoTextSvg = `
+              ${textPath(ownerPart, { x: rx + 32, y: cy + 15.5, font: 'sans', size: 10.2, fill: t.inkMuted })}
+              ${textPath(repoPart, { x: rx + 32 + ownerW + 0.8, y: cy + 15.5, font: 'sansSemi', size: 10.8, fill: t.inkPrimary })}
+            `;
+            nameW = ownerW + repoW + 1;
+          } else {
+            repoTextSvg = textPath(fullName, { x: rx + 32, y: cy + 15.5, font: 'sansSemi', size: 10.8, fill: t.inkPrimary });
+            nameW = measureText(fullName, { font: 'sansSemi', size: 10.8 });
+          }
+
+          const dotStart = rx + 34 + nameW + 9;
+          const dotEnd = rightBlockStart - 9;
           const leader =
-            starsStr && dotEnd > dotStart + 10
-              ? `<line x1="${dotStart.toFixed(1)}" y1="${cy + 12}" x2="${dotEnd.toFixed(1)}" y2="${cy + 12}" stroke="${t.inkFaint}" stroke-width="0.75" stroke-dasharray="1 3.5" stroke-opacity="0.65"/>`
+            dotEnd > dotStart + 8
+              ? `<line x1="${dotStart.toFixed(1)}" y1="${cy + 12}" x2="${dotEnd.toFixed(1)}" y2="${cy + 12}" stroke="${t.inkFaint}" stroke-width="0.75" stroke-dasharray="1 3.5" stroke-opacity="0.62"/>`
               : '';
+
+          const starCx = starRightX - starsW - 7;
+          const starCy = cy + 12;
           const starIcon = starsStr
-            ? `<path d="M${starCx.toFixed(1)} ${(starCy - 3.6).toFixed(1)} L${(starCx + 1.1).toFixed(1)} ${(starCy - 1.1).toFixed(1)} L${(starCx + 3.6).toFixed(1)} ${starCy.toFixed(1)} L${(starCx + 1.1).toFixed(1)} ${(starCy + 1.1).toFixed(1)} L${starCx.toFixed(1)} ${(starCy + 3.6).toFixed(1)} L${(starCx - 1.1).toFixed(1)} ${(starCy + 1.1).toFixed(1)} L${(starCx - 3.6).toFixed(1)} ${starCy.toFixed(1)} L${(starCx - 1.1).toFixed(1)} ${(starCy - 1.1).toFixed(1)} Z" fill="${idx === 0 ? t.accent : t.inkMuted}"/>`
+            ? `<path d="M${starCx.toFixed(1)} ${(starCy - 3.4).toFixed(1)} L${(starCx + 1.0).toFixed(1)} ${(starCy - 1.0).toFixed(1)} L${(starCx + 3.4).toFixed(1)} ${starCy.toFixed(1)} L${(starCx + 1.0).toFixed(1)} ${(starCy + 1.0).toFixed(1)} L${starCx.toFixed(1)} ${(starCy + 3.4).toFixed(1)} L${(starCx - 1.0).toFixed(1)} ${(starCy + 1.0).toFixed(1)} L${(starCx - 3.4).toFixed(1)} ${starCy.toFixed(1)} L${(starCx - 1.0).toFixed(1)} ${(starCy - 1.0).toFixed(1)} Z" fill="${idx === 0 ? t.accent : t.inkMuted}"/>`
             : '';
+
+          const prDivider =
+            prStr && starsStr
+              ? `<line x1="${dividerX}" y1="${cy + 6.5}" x2="${dividerX}" y2="${cy + 17.5}" stroke="${t.hairline}" stroke-width="0.9"/>`
+              : '';
 
           return `
             <rect x="${rx}" y="${cy}" width="${rightW}" height="${rowH}" rx="5" fill="${t.surfaceSubtle}" fill-opacity="0.65" stroke="${t.hairline}" stroke-width="0.85"/>
             ${textPath(idxLabel, { x: rx + 10, y: cy + 15, font: 'monoSemi', size: 8.5, fill: idx === 0 ? t.accent : t.inkMuted, tracking: 0.8 })}
-            ${textPath(fullName, { x: rx + 32, y: cy + 15.5, font: 'sansMedium', size: 11, fill: t.inkPrimary })}
+            ${repoTextSvg}
             ${leader}
+            ${prStr ? textPath(prStr, { x: prRightX, y: cy + 15, font: 'monoSemi', size: 8.8, fill: idx === 0 ? t.accent : t.inkPrimary, tracking: 0.3, align: 'right' }) : ''}
+            ${prDivider}
             ${starIcon}
-            ${starsStr ? textPath(starsStr, { x: rx + rightW - 10, y: cy + 15, font: 'monoMedium', size: 9, fill: idx === 0 ? t.accent : t.inkSecondary, tracking: 0.4, align: 'right' }) : ''}
+            ${starsStr ? textPath(starsStr, { x: starRightX, y: cy + 15, font: 'monoMedium', size: 8.8, fill: t.inkSecondary, tracking: 0.3, align: 'right' }) : ''}
           `;
         })
         .join('');
@@ -180,17 +276,14 @@ export function renderGhfindCard(g, t) {
 
   ${cardFrame(W, H, id, t, 12)}
 
-  <!-- Top telemetry rail -->
   <circle cx="31" cy="21" r="2.4" fill="${t.accent}"/>
   ${textPath('01  ·  GITHUB SCORE  //  GHFIND', { x: 42, y: 24.5, font: 'monoSemi', size: 9, fill: t.inkPrimary, tracking: 1.8 })}
   ${textPath('GHFIND.COM', { x: W - 40, y: 24.5, font: 'mono', size: 8.5, fill: t.inkMuted, tracking: 1.5, align: 'right' })}
   ${launchArrow(W - 26, 17.5, t.inkMuted)}
   <line x1="24" y1="37" x2="${W - 24}" y2="37" stroke="${t.hairline}" stroke-width="0.85"/>
 
-  <!-- Unified Bento Spine -->
   <line x1="${spine}" y1="50" x2="${spine}" y2="${H - 18}" stroke="${t.hairline}" stroke-width="0.9"/>
 
-  <!-- Left pane: Score + 6 precision gauges -->
   ${textPath(scoreStr, { x: 26, y: 96, font: 'serif', size: 52, fill: t.inkPrimary, tracking: -0.6, precision: 2 })}
   ${g.weeklyDelta ? textPath(g.weeklyDelta, { x: deltaX, y: 92, font: 'monoSemi', size: 11, fill: t.accent, tracking: 0.4 }) : ''}
   ${tierSvg}
@@ -198,60 +291,51 @@ export function renderGhfindCard(g, t) {
   <line x1="26" y1="130" x2="${spine - 20}" y2="130" stroke="${t.hairline}" stroke-width="0.75"/>
   ${gaugesSvg}
 
-  <!-- Right pane -->
   ${rightPaneSvg}
 </svg>`;
 }
 
 /**
- * DECK 02 — GitHub Overview (Data sourced live from extended stats /api/overview)
- * 840 x 204 · Precision leader-line telemetry matrix + Leica chronograph rank dial + Language spectrum
+ * DECK 02 — GitHub Overview (Stats & Languages from extended stats /api/overview
+ *            + 90-Day Contribution Velocity Oscilloscope Line Chart)
+ * 840 x 304 · Archetype: 4 KPIs + Chronograph Rank Dial + Smooth Area/Line Oscilloscope + Language Strip
  */
-export function renderOverviewCard(ov, t) {
+export function renderOverviewCard(ov, githubDaily, t) {
   const W = CANVAS_WIDTH; // 840
-  const H = 204;
-  const spine = BENTO_SPINE_X; // 432
+  const H = 304;
   const id = `monolith-overview-${t.name}`;
 
-  // Left sub-column: 5-row telemetry spec matrix with dotted leaders
-  const labelMap = {
-    stars: 'TOTAL STARS',
-    commits: 'ALL-TIME COMMITS',
-    prs: 'TOTAL PRS',
-    issues: 'TOTAL ISSUES',
-    contribs: 'CONTRIBUTED TO',
-  };
+  const statMap = Object.fromEntries((ov.stats || []).map((s) => [s.id, s.value]));
+  const kpis = [
+    { value: statMap.stars || '—', label: 'TOTAL STARS', sub: 'owner · org · collab', accent: false },
+    { value: statMap.commits || '—', label: 'ALL-TIME COMMITS', sub: 'all repositories', accent: false },
+    { value: statMap.prs || '—', label: 'TOTAL PRS', sub: `${statMap.contribs || '—'} repos contributed`, accent: false },
+    { value: statMap.issues || '—', label: 'TOTAL ISSUES', sub: 'opened & tracked', accent: false },
+  ];
 
-  const rows = (ov.stats || []).slice(0, 5);
-  const rowsSvg = rows
-    .map((row, idx) => {
-      const y = 72 + idx * 27;
-      const lbl = labelMap[row.id] || row.label.toUpperCase();
-      const lblW = measureText(lbl, { font: 'monoMedium', size: 9, tracking: 1.2 });
-      const valW = measureText(row.value, { font: 'monoSemi', size: 12.5, tracking: 0.2 });
-      const dotStart = 38 + lblW + 8;
-      const dotEnd = 272 - valW - 10;
-      const leader =
-        dotEnd > dotStart + 8
-          ? `<line x1="${dotStart.toFixed(1)}" y1="${y - 3}" x2="${dotEnd.toFixed(1)}" y2="${y - 3}" stroke="${t.inkFaint}" stroke-width="0.8" stroke-dasharray="1 3.5" stroke-opacity="0.7"/>`
+  const kpiSvg = kpis
+    .map((k, idx) => {
+      const colX = 26 + idx * 168;
+      const divider =
+        idx > 0
+          ? `<line x1="${colX - 16}" y1="50" x2="${colX - 16}" y2="112" stroke="${t.hairline}" stroke-width="0.85"/>`
           : '';
-
       return `
-        <rect x="26" y="${y - 6}" width="4" height="4" rx="1" fill="${idx === 0 || idx === 1 ? t.accent : t.inkMuted}"/>
-        ${textPath(lbl, { x: 38, y, font: 'monoMedium', size: 9, fill: t.inkSecondary, tracking: 1.2 })}
-        ${leader}
-        ${textPath(row.value, { x: 272, y: y + 0.5, font: 'monoSemi', size: 12.5, fill: t.inkPrimary, tracking: 0.2, align: 'right' })}
+      ${divider}
+      ${textPath(k.value, { x: colX, y: 85, font: 'serif', size: 42, fill: k.accent ? t.accent : t.inkPrimary, tracking: -0.5, precision: 2 })}
+      ${textPath(k.label, { x: colX, y: 102, font: 'monoMedium', size: 8, fill: t.inkMuted, tracking: 1.4 })}
+      ${textPath(k.sub, { x: colX, y: 116, font: 'sans', size: 10, fill: t.inkSecondary })}
       `;
     })
     .join('');
 
-  // Bespoke Chronograph Rank Dial
-  const dCx = 350;
-  const dCy = 120;
-  const rOuter = 47;
-  const rArc = 36;
+  // Compact Leica Chronograph Rank Dial on far right
+  const dCx = 762;
+  const dCy = 84;
+  const rOuter = 36;
+  const rArc = 27.5;
   const circ = 2 * Math.PI * rArc;
-  const prog = Math.max(0.08, Math.min(0.98, ov.rankProgress ?? 0.82));
+  const prog = Math.max(0.08, Math.min(0.98, ov.rankProgress ?? 0.91));
   const filledArc = prog * circ;
   const endAngle = (-90 + prog * 360) * (Math.PI / 180);
   const endX = (dCx + Math.cos(endAngle) * rArc).toFixed(2);
@@ -261,202 +345,311 @@ export function renderOverviewCard(ov, t) {
   for (let i = 0; i < 36; i++) {
     const a = (i * 10 * Math.PI) / 180;
     const isCard = i % 9 === 0;
-    const r1 = isCard ? rOuter - 5.5 : rOuter - 3;
-    const x1 = (dCx + Math.cos(a) * r1).toFixed(2);
-    const y1 = (dCy + Math.sin(a) * r1).toFixed(2);
-    const x2 = (dCx + Math.cos(a) * rOuter).toFixed(2);
-    const y2 = (dCy + Math.sin(a) * rOuter).toFixed(2);
+    const r1 = isCard ? rOuter - 4.5 : rOuter - 2.5;
     dialTicks.push(
-      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isCard ? t.inkSecondary : t.inkFaint}" stroke-width="${isCard ? 0.95 : 0.65}" stroke-opacity="${isCard ? 0.7 : 0.55}"/>`
+      `<line x1="${(dCx + Math.cos(a) * r1).toFixed(2)}" y1="${(dCy + Math.sin(a) * r1).toFixed(2)}" x2="${(dCx + Math.cos(a) * rOuter).toFixed(2)}" y2="${(dCy + Math.sin(a) * rOuter).toFixed(2)}" stroke="${isCard ? t.inkSecondary : t.inkFaint}" stroke-width="${isCard ? 0.9 : 0.6}" stroke-opacity="${isCard ? 0.72 : 0.55}"/>`
     );
   }
 
   const rankDialSvg = `
+    <line x1="696" y1="50" x2="696" y2="112" stroke="${t.hairline}" stroke-width="0.85"/>
     <g aria-label="GitHub Rank ${escapeXml(ov.rankLevel || 'A+')}">
       ${dialTicks.join('\n      ')}
-      <circle cx="${dCx}" cy="${dCy}" r="${rArc}" stroke="${t.segEmpty}" stroke-width="2.6"/>
-      <circle cx="${dCx}" cy="${dCy}" r="${rArc}" stroke="${t.accent}" stroke-width="2.6" stroke-dasharray="${filledArc.toFixed(1)} ${circ.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 ${dCx} ${dCy})"/>
-      <circle cx="${endX}" cy="${endY}" r="3.4" fill="${t.accent}"/>
-      <circle cx="${endX}" cy="${endY}" r="6.5" fill="${t.accent}" fill-opacity="0.22"/>
-      ${textPath(ov.rankLevel || 'A+', { x: dCx, y: dCy + 8, font: 'serif', size: 35, fill: t.inkPrimary, align: 'center', precision: 2 })}
-      ${textPath('RANK', { x: dCx, y: dCy + 22, font: 'monoMedium', size: 7.5, fill: t.inkMuted, tracking: 2, align: 'center' })}
+      <circle cx="${dCx}" cy="${dCy}" r="${rArc}" stroke="${t.segEmpty}" stroke-width="2.3"/>
+      <circle cx="${dCx}" cy="${dCy}" r="${rArc}" stroke="${t.accent}" stroke-width="2.3" stroke-dasharray="${filledArc.toFixed(1)} ${circ.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 ${dCx} ${dCy})"/>
+      <circle cx="${endX}" cy="${endY}" r="2.8" fill="${t.accent}"/>
+      <circle cx="${endX}" cy="${endY}" r="5.5" fill="${t.accent}" fill-opacity="0.22"/>
+      ${textPath(ov.rankLevel || 'A+', { x: dCx, y: dCy + 5.5, font: 'serif', size: 26, fill: t.inkPrimary, align: 'center', precision: 2 })}
+      ${textPath('RANK', { x: dCx, y: dCy + 17, font: 'monoMedium', size: 6.8, fill: t.inkMuted, tracking: 1.8, align: 'center' })}
     </g>
   `;
 
-  // Right pane: Most Used Languages Spectrum
-  const rx = spine + 22; // 454
-  const rightW = W - 26 - rx; // 360
-  const langs = (ov.languages || []).slice(0, 8);
-  const totalPct = Math.max(1, langs.reduce((s, l) => s + (l.pct || 0), 0));
+  // Middle band: 90-Day Contribution Velocity Oscilloscope Line Chart
+  const chartX = 26;
+  const chartW = 758;
+  const chartTop = 148;
+  const chartBottom = 212;
+  const chartH = chartBottom - chartTop;
 
-  const barY = 80;
-  const barH = 6.5;
-  const segGap = 2;
-  let cursorX = rx;
+  const days =
+    githubDaily && githubDaily.length > 0
+      ? githubDaily.slice(-90)
+      : Array.from({ length: 90 }, () => ({ date: '', count: 0 }));
+  const counts = days.map((d) => d.count || 0);
+  const maxVal = Math.max(20, ...counts);
+  const smooth = movingAverage(counts, 2);
+
+  const barStep = chartW / Math.max(1, counts.length - 1);
+  const bars = [];
+  const curvePoints = [];
+  let peakIdx = 0;
+  let peakVal = -1;
+
+  for (let i = 0; i < counts.length; i++) {
+    const x = chartX + i * barStep;
+    const rawH = (counts[i] / maxVal) * chartH;
+    const yBar = chartBottom - rawH;
+    if (counts[i] > peakVal) {
+      peakVal = counts[i];
+      peakIdx = i;
+    }
+
+    if (counts[i] > 0) {
+      const intensity = counts[i] / maxVal;
+      const barColor = intensity > 0.65 ? t.barHigh : intensity > 0.25 ? t.barMid : t.barBase;
+      bars.push(
+        `<line x1="${x.toFixed(1)}" y1="${chartBottom}" x2="${x.toFixed(1)}" y2="${yBar.toFixed(1)}" stroke="${barColor}" stroke-width="2" stroke-opacity="${(0.3 + intensity * 0.45).toFixed(2)}" stroke-linecap="round"/>`
+      );
+    }
+
+    const smoothH = Math.min(chartH, (smooth[i] / maxVal) * chartH * 1.15);
+    curvePoints.push({ x, y: chartBottom - smoothH });
+  }
+
+  const curveD = catmullRomPath(curvePoints);
+  const areaD = `${curveD} L${(chartX + chartW).toFixed(1)} ${chartBottom} L${chartX} ${chartBottom} Z`;
+
+  const peakX = chartX + peakIdx * barStep;
+  const peakY = chartBottom - (counts[peakIdx] / maxVal) * chartH;
+  const peakLabelAlign = peakX > 680 ? 'right' : 'left';
+  const peakLabelX = peakX > 680 ? peakX - 9 : peakX + 9;
+
+  const monthLabels = [];
+  let lastMonth = '';
+  for (let i = 0; i < days.length; i++) {
+    const dt = days[i].date || '';
+    const m = dt.slice(5, 7);
+    if (m && m !== lastMonth) {
+      lastMonth = m;
+      const mx = chartX + i * barStep;
+      const mName = MONTHS[Number(m) - 1] || m;
+      monthLabels.push(
+        `<line x1="${mx.toFixed(1)}" y1="${chartBottom}" x2="${mx.toFixed(1)}" y2="${chartBottom + 4}" stroke="${t.borderStrong}" stroke-width="0.8"/>` +
+          textPath(mName, { x: mx + 4, y: chartBottom + 16, font: 'mono', size: 8, fill: t.inkMuted, tracking: 1.4 })
+      );
+    }
+  }
+
+  // Bottom strip: Full-width Language Spectrum from extended stats /api/overview
+  const langs = (ov.languages || []).slice(0, 6);
+  const langTotalPct = Math.max(1, langs.reduce((s, l) => s + (l.pct || 0), 0));
+  const lBarX = 26;
+  const lBarW = W - 52; // 788
+  const lBarY = 257;
+  const lBarH = 5.5;
+  const lGap = 2;
+
+  let lCursor = lBarX;
   const langBars = [];
   langs.forEach((l, i) => {
-    const avail = rx + rightW - cursorX;
+    const avail = lBarX + lBarW - lCursor;
     if (avail <= 0) return;
-    const rawW = (l.pct / totalPct) * (rightW - segGap * Math.max(0, langs.length - 1));
-    const sw = i === langs.length - 1 ? avail : Math.max(4, Math.min(avail, rawW));
+    const rawW = (l.pct / langTotalPct) * (lBarW - lGap * Math.max(0, langs.length - 1));
+    const sw = i === langs.length - 1 ? avail : Math.max(5, Math.min(avail, rawW));
     langBars.push(
-      `<rect x="${cursorX.toFixed(1)}" y="${barY}" width="${sw.toFixed(1)}" height="${barH}" rx="1.5" fill="${l.color}"/>`
+      `<rect x="${lCursor.toFixed(1)}" y="${lBarY}" width="${sw.toFixed(1)}" height="${lBarH}" rx="1.4" fill="${l.color}"/>`
     );
-    cursorX += sw + segGap;
+    lCursor += sw + lGap;
   });
 
-  const colW = 172;
-  const colGap = 16;
-  const rowGap = langs.length > 6 ? 21 : 25;
+  // Evenly distribute single-line language legend across 788px
+  const stride = langs.length > 0 ? lBarW / langs.length : lBarW;
   const langLegend = langs
-    .map((l, idx) => {
-      const col = idx % 2;
-      const row = Math.floor(idx / 2);
-      const lx = rx + col * (colW + colGap);
-      const ly = 114 + row * rowGap;
-      const name = fitText(l.name, colW - 56, { font: 'sansMedium', size: 11.5 });
+    .map((l, i) => {
+      const lx = lBarX + i * stride;
+      const nameStr = fitText(l.name, 74, { font: 'sansMedium', size: 10.5 });
+      const nameW = measureText(nameStr, { font: 'sansMedium', size: 10.5 });
       return `
-        <rect x="${lx}" y="${ly - 7}" width="5" height="5" rx="1.2" fill="${l.color}"/>
-        ${textPath(name, { x: lx + 12, y: ly, font: 'sansMedium', size: 11.5, fill: t.inkPrimary })}
-        ${textPath(l.pctText, { x: lx + colW, y: ly, font: 'mono', size: 10, fill: t.inkSecondary, align: 'right' })}
+        <rect x="${lx.toFixed(1)}" y="275.5" width="5" height="5" rx="1.2" fill="${l.color}"/>
+        ${textPath(nameStr, { x: lx + 10, y: 282, font: 'sansMedium', size: 10.5, fill: t.inkPrimary })}
+        ${textPath(l.pctText, { x: lx + 10 + nameW + 6, y: 281.8, font: 'mono', size: 9.2, fill: t.inkMuted })}
       `;
     })
     .join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" role="img" aria-label="GitHub Overview — Rank ${escapeXml(ov.rankLevel || 'A+')}">
-  <title>GitHub Overview</title>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" role="img" aria-label="GitHub Overview — Rank ${escapeXml(ov.rankLevel || 'A+')} with 90-day velocity line chart">
+  <title>GitHub Overview &amp; Velocity Oscilloscope</title>
   <defs>
     ${cardSurfaceDefs(id, t)}
+    <linearGradient id="${id}-area" x1="0" y1="${chartTop}" x2="0" y2="${chartBottom}" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="${t.chartAreaTop}" stop-opacity="${t.chartAreaTopOpacity}"/>
+      <stop offset="100%" stop-color="${t.chartAreaTop}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="${id}-scan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${t.accent}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${t.accent}" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="${t.accent}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="${id}-clip">
+      <rect x="${chartX}" y="${chartTop - 4}" width="${chartW}" height="${chartH + 6}"/>
+    </clipPath>
   </defs>
+  <style>
+    @keyframes scanSweep {
+      0% { transform: translateX(-140px); opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translateX(${chartW + 40}px); opacity: 0; }
+    }
+    .scan-bar {
+      animation: scanSweep 7.5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scan-bar { animation: none; opacity: 0; }
+    }
+  </style>
 
   ${cardFrame(W, H, id, t, 12)}
 
   <!-- Top telemetry rail -->
   <circle cx="31" cy="21" r="2.4" fill="${t.accent}"/>
-  ${textPath('02  ·  GITHUB OVERVIEW  //  ALL-TIME VELOCITY', { x: 42, y: 24.5, font: 'monoSemi', size: 9, fill: t.inkPrimary, tracking: 1.8 })}
-  ${textPath('OWNER · ORG · COLLAB', { x: W - 26, y: 24.5, font: 'mono', size: 8.5, fill: t.inkMuted, tracking: 1.5, align: 'right' })}
+  ${textPath('02  ·  GITHUB OVERVIEW  //  VELOCITY & LANGUAGES', { x: 42, y: 24.5, font: 'monoSemi', size: 9, fill: t.inkPrimary, tracking: 1.8 })}
+  ${textPath('90-DAY LINE  ·  OWNER · ORG · COLLAB', { x: W - 26, y: 24.5, font: 'mono', size: 8.2, fill: t.inkMuted, tracking: 1.4, align: 'right' })}
   <line x1="24" y1="37" x2="${W - 24}" y2="37" stroke="${t.hairline}" stroke-width="0.85"/>
 
-  <!-- Unified Bento Spine -->
-  <line x1="${spine}" y1="50" x2="${spine}" y2="${H - 18}" stroke="${t.hairline}" stroke-width="0.9"/>
-
-  <!-- Left pane: Spec rows + chronograph dial -->
-  ${rowsSvg}
+  <!-- 4 Monumental KPIs + Compact Chronograph Rank Dial -->
+  ${kpiSvg}
   ${rankDialSvg}
 
-  <!-- Right pane: Language spectrum -->
-  ${textPath('MOST USED LANGUAGES', { x: rx, y: 66, font: 'monoMedium', size: 8.5, fill: t.inkMuted, tracking: 1.6 })}
-  ${textPath(`TOP ${langs.length}`, { x: W - 26, y: 66, font: 'mono', size: 8.5, fill: t.inkSecondary, tracking: 1.4, align: 'right' })}
+  <line x1="24" y1="129" x2="${W - 24}" y2="129" stroke="${t.hairline}" stroke-width="0.85"/>
+
+  <!-- Oscilloscope reference grid -->
+  <line x1="${chartX}" y1="${chartTop}" x2="${chartX + chartW}" y2="${chartTop}" stroke="${t.hairline}" stroke-width="0.75" stroke-dasharray="2 5"/>
+  <line x1="${chartX}" y1="${(chartTop + chartBottom) / 2}" x2="${chartX + chartW}" y2="${(chartTop + chartBottom) / 2}" stroke="${t.hairline}" stroke-width="0.75" stroke-dasharray="2 5"/>
+  <line x1="${chartX}" y1="${chartBottom}" x2="${chartX + chartW}" y2="${chartBottom}" stroke="${t.border}" stroke-width="0.9"/>
+
+  ${textPath(String(maxVal), { x: W - 26, y: chartTop + 3, font: 'mono', size: 8, fill: t.inkMuted, align: 'right' })}
+  ${textPath(String(Math.round(maxVal / 2)), { x: W - 26, y: (chartTop + chartBottom) / 2 + 3, font: 'mono', size: 8, fill: t.inkMuted, align: 'right' })}
+  ${textPath('0', { x: W - 26, y: chartBottom + 3, font: 'mono', size: 8, fill: t.inkMuted, align: 'right' })}
+
+  <!-- 90-day daily impulses & smooth velocity envelope -->
+  <g clip-path="url(#${id}-clip)">
+    <path d="${areaD}" fill="url(#${id}-area)"/>
+    ${bars.join('\n    ')}
+    <path d="${curveD}" stroke="${t.chartCurve}" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+    <rect x="${chartX}" y="${chartBottom - 1}" width="110" height="1.5" fill="url(#${id}-scan)" class="scan-bar"/>
+  </g>
+
+  ${
+    peakVal > 0
+      ? `
+  <line x1="${peakX.toFixed(1)}" y1="${chartBottom}" x2="${peakX.toFixed(1)}" y2="${peakY.toFixed(1)}" stroke="${t.accent}" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="${peakX.toFixed(1)}" cy="${peakY.toFixed(1)}" r="5.8" fill="${t.accent}" fill-opacity="0.2"/>
+  <circle cx="${peakX.toFixed(1)}" cy="${peakY.toFixed(1)}" r="2.7" fill="${t.accent}"/>
+  ${textPath(`PEAK ${peakVal}`, { x: peakLabelX, y: Math.max(chartTop + 9, peakY + 3), font: 'monoSemi', size: 8.5, fill: t.accent, tracking: 1, align: peakLabelAlign })}
+  `
+      : ''
+  }
+
+  ${monthLabels.join('\n  ')}
+
+  <!-- Language Spectrum Strip -->
+  <line x1="24" y1="243" x2="${W - 24}" y2="243" stroke="${t.hairline}" stroke-width="0.85"/>
   ${langBars.join('\n  ')}
   ${langLegend}
 </svg>`;
 }
 
 /**
- * DECK 03 — AI Token Compute (Data sourced live from extended stats /api/tokens)
- * 840 x 194 · Sculptural Serif hero count + Hardware tonal model spectrum
+ * DECK 03 — AI Token Compute (Beloved V1 Layout: Hero Metric + Companion Readouts
+ *            + Segmented Model Share on Left · 32-Day Vertical Burn Spectrum on Right)
+ * 840 x 204
  */
-export function renderTokensCard(tk, t) {
+export function renderTokensCard(tk, tokensDaily, t) {
   const W = CANVAS_WIDTH; // 840
-  const H = 194;
+  const H = 204;
   const spine = BENTO_SPINE_X; // 432
   const id = `monolith-tokens-${t.name}`;
 
   const totalStr = tk.total || '0';
-  const totalW = measureText(totalStr, { font: 'serif', size: 52, tracking: -0.7 });
-
-  let rankSvg = '';
-  if (tk.rank) {
-    const rw = Math.ceil(measureText(tk.rank, { font: 'monoSemi', size: 10, tracking: 0.8 })) + 18;
-    const rxPill = spine - 20 - rw;
-    rankSvg = `
-      <rect x="${rxPill}" y="61" width="${rw}" height="22" rx="5" fill="${t.accentTint}" fill-opacity="${t.accentTintOpacity}" stroke="${t.accent}" stroke-opacity="0.45" stroke-width="0.85"/>
-      ${textPath(tk.rank, { x: rxPill + rw / 2, y: 75.5, font: 'monoSemi', size: 10, fill: t.accent, tracking: 0.8, align: 'center' })}
-    `;
-  }
-
-  const costStr = tk.cost || '';
-  const costW = costStr ? measureText(costStr, { font: 'monoSemi', size: 11, tracking: 0.3 }) : 0;
-  const metaText = tk.meta ? (costStr ? `·  ${tk.meta}` : tk.meta) : '';
-  const metaFitted = fitText(metaText, spine - 26 - (costW ? costW + 36 : 26), { font: 'mono', size: 9.5, tracking: 0.4 });
-
-  // 3-column breakdown
-  const cols = [
-    { x: 26, label: 'INPUT', val: tk.breakdown?.input || '—' },
-    { x: 162, label: 'OUTPUT', val: tk.breakdown?.output || '—' },
-    { x: 292, label: 'CACHE READ', val: tk.breakdown?.cacheRead || '—' },
-  ];
-
-  const breakdownSvg = cols
-    .map((c, idx) => {
-      const div =
-        idx > 0
-          ? `<line x1="${c.x - 16}" y1="142" x2="${c.x - 16}" y2="174" stroke="${t.hairline}" stroke-width="0.85"/>`
-          : '';
-      return `
-        ${div}
-        ${textPath(c.label, { x: c.x, y: 151, font: 'mono', size: 8, fill: t.inkMuted, tracking: 1.4 })}
-        ${textPath(c.val, { x: c.x, y: 171, font: 'monoSemi', size: 14, fill: t.inkPrimary, tracking: -0.2 })}
-      `;
-    })
-    .join('');
-
-  // Right pane: Top Models tonal spectrum (Signal Vermilion + architectural monochrome scale)
-  const rx = spine + 22; // 454
-  const rightW = W - 26 - rx; // 360
-  const models = [...(tk.models || [])]
-    .sort((a, b) => (b.pct || 0) - (a.pct || 0))
-    .slice(0, 6);
-  const sumPct = models.reduce((s, m) => s + (m.pct || 0), 0);
-  const remPct = Math.max(0, 100 - sumPct);
-
-  const barY = 80;
-  const barH = 6.5;
-  const segGap = 2;
-  const barItems = models.map((m, i) => ({
-    pct: m.pct || 0,
-    color: t.modelPalette[i % t.modelPalette.length],
-  }));
-  if (remPct > 1.5) {
-    barItems.push({ pct: remPct, color: t.segEmpty });
-  }
-
-  const barNorm = Math.max(1, barItems.reduce((s, b) => s + b.pct, 0));
-  let cursorX = rx;
-  const modelBars = [];
-  barItems.forEach((b, i) => {
-    const avail = rx + rightW - cursorX;
-    if (avail <= 0) return;
-    const rawW = (b.pct / barNorm) * (rightW - segGap * Math.max(0, barItems.length - 1));
-    const sw = i === barItems.length - 1 ? avail : Math.max(4, Math.min(avail, rawW));
-    modelBars.push(
-      `<rect x="${cursorX.toFixed(1)}" y="${barY}" width="${sw.toFixed(1)}" height="${barH}" rx="1.5" fill="${b.color}"/>`
-    );
-    cursorX += sw + segGap;
-  });
-
-  const colW = 172;
-  const colGap = 16;
-  const modelLegend = models
-    .slice(0, 6)
-    .map((m, idx) => {
-      const col = idx % 2;
-      const row = Math.floor(idx / 2);
-      const mx = rx + col * (colW + colGap);
-      const my = 114 + row * 23;
-      const swatch = t.modelPalette[idx % t.modelPalette.length];
-      const name = fitText(m.name, colW - 52, { font: 'sansMedium', size: 11 });
-      return `
-        <rect x="${mx}" y="${my - 6.5}" width="5" height="5" rx="1.2" fill="${swatch}"/>
-        ${textPath(name, { x: mx + 12, y: my, font: 'sansMedium', size: 11, fill: t.inkPrimary })}
-        ${m.pctText ? textPath(m.pctText, { x: mx + colW, y: my, font: 'mono', size: 9.5, fill: t.inkSecondary, align: 'right' }) : ''}
-      `;
-    })
-    .join('');
-
+  const rankStr = tk.rank || 'LIVE';
+  const costShort = compactMoney(tk.cost) || '—';
+  const { activeDays, sessions } = parseMetaParts(tk.meta || '');
   const clientsRail = tk.clients ? `CLIENTS: ${tk.clients.toUpperCase()}` : 'TOKENS.CI';
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" role="img" aria-label="AI Token Compute — ${escapeXml(totalStr)} tokens on tokens.ci">
+  // Left-bottom: Segmented Model Share Bar (sorted descending)
+  const models = [...(tk.models || [])]
+    .sort((a, b) => (b.pct || 0) - (a.pct || 0))
+    .slice(0, 4);
+  const barX = 26;
+  const barW = spine - 20 - barX; // 386
+  const barY = 148;
+  const barH = 6;
+
+  const segments = [];
+  const legendItems = [];
+  let accX = barX;
+  let usedPct = 0;
+
+  models.slice(0, 3).forEach((m, i) => {
+    const pct = Math.max(2, m.pct || 0);
+    usedPct += pct;
+    const segW = Math.max(4, (pct / 100) * barW - 2);
+    const color = t.modelPalette[i % t.modelPalette.length];
+    segments.push(
+      `<rect x="${accX.toFixed(1)}" y="${barY}" width="${segW.toFixed(1)}" height="${barH}" rx="1.5" fill="${color}"/>`
+    );
+    accX += segW + 2;
+    legendItems.push({ name: m.name, pct: m.pctText || `${pct}%`, color });
+  });
+
+  if (usedPct < 98 && accX < barX + barW - 4) {
+    const remW = Math.max(4, barX + barW - accX);
+    segments.push(
+      `<rect x="${accX.toFixed(1)}" y="${barY}" width="${remW.toFixed(1)}" height="${barH}" rx="1.5" fill="${t.segEmpty}"/>`
+    );
+  }
+
+  let legX = barX;
+  const legendSvg = legendItems
+    .map((item) => {
+      const label = `${item.name} ${item.pct}`;
+      const w = measureText(label, { font: 'mono', size: 8.3, tracking: 0.3 });
+      const out = `
+        <rect x="${legX.toFixed(1)}" y="166.5" width="5.5" height="5.5" rx="1.3" fill="${item.color}"/>
+        ${textPath(label, { x: legX + 9.5, y: 172, font: 'mono', size: 8.3, fill: t.inkSecondary, tracking: 0.3 })}
+      `;
+      legX += w + 20;
+      return out;
+    })
+    .join('');
+
+  // Right zone: 32-Day Daily Burn Spectrum Bar Chart
+  const specX = spine + 22; // 454
+  const specW = W - 26 - specX; // 360
+  const specTop = 80;
+  const specBottom = 160;
+  const specH = specBottom - specTop;
+
+  const daily =
+    tokensDaily && tokensDaily.length > 0
+      ? tokensDaily.slice(-32)
+      : Array.from({ length: 28 }, () => ({ date: '', tokens: 0 }));
+  const dailyVals = daily.map((d) => d.tokens || 0);
+  const maxBurn = Math.max(1e6, ...dailyVals);
+  const peakIdx = dailyVals.reduce((b, v, i) => (v > dailyVals[b] ? i : b), 0);
+
+  const count = dailyVals.length;
+  const gap = 3.2;
+  const itemW = Math.max(3, (specW - gap * (count - 1)) / count);
+
+  const burnBars = dailyVals
+    .map((v, i) => {
+      const bx = specX + i * (itemW + gap);
+      const frac = v / maxBurn;
+      const bh = Math.max(3, frac * specH);
+      const by = specBottom - bh;
+      const isPeak = i === peakIdx && v > 0;
+      const fill = isPeak ? t.accent : frac > 0.55 ? t.barHigh : frac > 0.25 ? t.barMid : t.barBase;
+      const op = isPeak ? 1 : 0.88;
+      return `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${itemW.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.4" fill="${fill}" fill-opacity="${op}"/>`;
+    })
+    .join('\n  ');
+
+  const firstDate = (daily[0]?.date || '').slice(5).replace('-', '.');
+  const lastDate = (daily[daily.length - 1]?.date || '').slice(5).replace('-', '.');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" role="img" aria-label="AI Token Compute — ${escapeXml(totalStr)} tokens, Rank ${escapeXml(rankStr)} on tokens.ci">
   <title>AI Token Compute — tokens.ci</title>
   <defs>
     ${cardSurfaceDefs(id, t)}
@@ -474,21 +667,36 @@ export function renderTokensCard(tk, t) {
   <!-- Unified Bento Spine -->
   <line x1="${spine}" y1="50" x2="${spine}" y2="${H - 18}" stroke="${t.hairline}" stroke-width="0.9"/>
 
-  <!-- Left pane: Hero total + cost + 3-col breakdown -->
-  ${textPath(totalStr, { x: 26, y: 95, font: 'serif', size: 52, fill: t.inkPrimary, tracking: -0.7, precision: 2 })}
-  ${textPath('TOKENS', { x: 26 + totalW + 9, y: 92, font: 'monoMedium', size: 9, fill: t.inkMuted, tracking: 1.6 })}
-  ${rankSvg}
+  <!-- Left zone: Hero total + companion KPIs + model share bar -->
+  ${textPath(totalStr, { x: 26, y: 100, font: 'serif', size: 52, fill: t.inkPrimary, tracking: -0.8, precision: 2 })}
+  ${textPath('TOTAL TOKENS', { x: 26, y: 118, font: 'monoMedium', size: 8.5, fill: t.inkMuted, tracking: 1.8 })}
 
-  ${costStr ? textPath(costStr, { x: 26, y: 115, font: 'monoSemi', size: 11, fill: t.accent, tracking: 0.3 }) : ''}
-  ${metaFitted ? textPath(metaFitted, { x: costStr ? 26 + costW + 10 : 26, y: 115, font: 'mono', size: 9.5, fill: t.inkSecondary, tracking: 0.4 }) : ''}
+  <line x1="168" y1="62" x2="168" y2="112" stroke="${t.hairline}" stroke-width="0.85"/>
 
-  <line x1="26" y1="130" x2="${spine - 20}" y2="130" stroke="${t.hairline}" stroke-width="0.75"/>
-  ${breakdownSvg}
+  ${textPath(rankStr, { x: 184, y: 86, font: 'monoSemi', size: 15.5, fill: t.accent, tracking: -0.3 })}
+  ${textPath('GLOBAL RANK', { x: 184, y: 102, font: 'mono', size: 7.8, fill: t.inkMuted, tracking: 1.2 })}
 
-  <!-- Right pane: Model distribution -->
-  ${textPath('TOP MODELS', { x: rx, y: 66, font: 'monoMedium', size: 8.5, fill: t.inkMuted, tracking: 1.6 })}
-  ${tk.updated ? textPath(tk.updated.toUpperCase(), { x: W - 26, y: 66, font: 'mono', size: 8, fill: t.inkMuted, tracking: 1.2, align: 'right' }) : ''}
-  ${modelBars.join('\n  ')}
-  ${modelLegend}
+  ${textPath(costShort, { x: 274, y: 86, font: 'monoSemi', size: 15.5, fill: t.inkPrimary, tracking: -0.3 })}
+  ${textPath('COMPUTE', { x: 274, y: 102, font: 'mono', size: 7.8, fill: t.inkMuted, tracking: 1.2 })}
+
+  ${textPath(sessions, { x: 356, y: 86, font: 'monoSemi', size: 15.5, fill: t.inkPrimary, tracking: -0.3 })}
+  ${textPath('SESSIONS', { x: 356, y: 102, font: 'mono', size: 7.8, fill: t.inkMuted, tracking: 1.2 })}
+
+  ${textPath('MODEL SHARE', { x: 26, y: 139, font: 'mono', size: 8, fill: t.inkMuted, tracking: 1.4 })}
+  ${textPath(activeDays, { x: spine - 20, y: 139, font: 'mono', size: 8, fill: t.inkMuted, tracking: 1.2, align: 'right' })}
+  ${segments.join('\n  ')}
+  ${legendSvg}
+
+  <!-- Right zone: 32-Day Daily Burn Spectrum Bar Chart -->
+  ${textPath(`DAILY BURN SPECTRUM  ·  ${count}D`, { x: specX, y: 65, font: 'monoMedium', size: 8.5, fill: t.inkSecondary, tracking: 1.5 })}
+  ${textPath(`PEAK ${formatCompactNum(maxBurn)}`, { x: W - 26, y: 65, font: 'monoSemi', size: 8.5, fill: t.accent, tracking: 1.2, align: 'right' })}
+
+  <line x1="${specX}" y1="${specTop}" x2="${W - 26}" y2="${specTop}" stroke="${t.hairline}" stroke-width="0.75" stroke-dasharray="2 5"/>
+  <line x1="${specX}" y1="${specBottom}" x2="${W - 26}" y2="${specBottom}" stroke="${t.border}" stroke-width="0.85"/>
+  ${burnBars}
+
+  ${textPath(firstDate || 'START', { x: specX, y: 176, font: 'mono', size: 8, fill: t.inkMuted, tracking: 1.2 })}
+  ${textPath('TOKENS / ACTIVE DAY', { x: specX + specW / 2, y: 176, font: 'mono', size: 8, fill: t.inkMuted, tracking: 1.5, align: 'center' })}
+  ${textPath(lastDate || 'NOW', { x: W - 26, y: 176, font: 'mono', size: 8, fill: t.inkMuted, tracking: 1.2, align: 'right' })}
 </svg>`;
 }

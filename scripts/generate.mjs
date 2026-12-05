@@ -18,8 +18,9 @@ function writeSvg(filename, content) {
 
 async function main() {
   const offline = process.argv.includes('--offline');
+  const seriesOnly = process.argv.includes('--series-only');
   loadFonts();
-  const data = await loadExtendedStatsData({ offline });
+  const data = await loadExtendedStatsData({ offline, seriesOnly });
   fs.mkdirSync(ASSETS_DIR, { recursive: true });
 
   const generatedFiles = new Set();
@@ -40,8 +41,8 @@ async function main() {
     );
 
     emit(`card-ghfind-${mode}.svg`, renderGhfindCard(data.ghfind, t));
-    emit(`card-overview-${mode}.svg`, renderOverviewCard(data.overview, t));
-    emit(`card-tokens-${mode}.svg`, renderTokensCard(data.tokens, t));
+    emit(`card-overview-${mode}.svg`, renderOverviewCard(data.overview, data.series?.githubDaily, t));
+    emit(`card-tokens-${mode}.svg`, renderTokensCard(data.tokens, data.series?.tokensDaily, t));
 
     emit(
       `section-system-${mode}.svg`,
