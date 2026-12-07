@@ -43,8 +43,7 @@
   <g transform="translate(79, 94)">
     <circle r="42" stroke="#e2e2e7" stroke-width="8.5"/>
     <circle r="42" stroke="url(#gh-light-ring)" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="244.1 263.9" transform="rotate(-90)"/>
-    <text x="0" y="6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="29" font-weight="700" letter-spacing="-1" fill="url(#gh-light-title)">A+</text>
-    <text x="0" y="21" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.4" fill="#86868b">STANDING</text>
+    <text x="0" y="11" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.1" fill="url(#gh-light-title)">A+</text>
   </g>
 
   <!-- Tile 2: Velocity Grid -->

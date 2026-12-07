@@ -117,8 +117,7 @@ export function renderGithubBento(t, data) {
   <g transform="translate(${rCx}, ${rCy})">
     <circle r="${r}" stroke="${t.trackBg}" stroke-width="8.5"/>
     <circle r="${r}" stroke="url(#${id}-ring)" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="${dash} ${circ.toFixed(1)}" transform="rotate(-90)"/>
-    <text x="0" y="6" text-anchor="middle" font-family="${FONT_DISPLAY}" font-size="29" font-weight="700" letter-spacing="-1" fill="url(#${id}-title)">${esc(rankLevel)}</text>
-    <text x="0" y="21" text-anchor="middle" font-family="${FONT_TEXT}" font-size="8.5" font-weight="600" letter-spacing="1.4" fill="${t.inkTertiary}">STANDING</text>
+    <text x="0" y="11" text-anchor="middle" font-family="${FONT_DISPLAY}" font-size="33" font-weight="700" letter-spacing="-1.1" fill="url(#${id}-title)">${esc(rankLevel)}</text>
   </g>
 
   <!-- Tile 2: Velocity Grid -->
