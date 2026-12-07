@@ -1,9 +1,12 @@
 import {
   CANVAS_W,
+  FONT_DISPLAY,
+  FONT_TEXT,
   bentoTileDefs,
   bentoTileFrame,
+  esc,
 } from "./theme.mjs";
-import { richTextPaths, textPath } from "./typography.mjs";
+import { displayPath } from "./typography.mjs";
 
 /**
  * Compact Apple Keynote Hero (840 x 176, rx=22)
@@ -243,19 +246,13 @@ export function renderHero(t, snapshot) {
     <animate attributeName="fill-opacity" values="0.24;0.05;0.24" dur="2.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
   </circle>
   <circle cx="36" cy="31" r="3.1" fill="${t.accent}"/>
-  ${textPath("AGENT ENGINEER", { x: 50, y: 34.8, size: 10.5, weight: 600, letterSpacing: 1.55, fill: t.accent })}
-  ${textPath(topRight, { x: W - 32, y: 34.8, size: 11, weight: 500, anchor: "end", fill: t.inkTertiary })}
+  <text x="50" y="34.8" font-family="${FONT_TEXT}" font-size="10.5" font-weight="600" letter-spacing="1.65" fill="${t.accent}">AGENT ENGINEER</text>
+  <text x="${W - 32}" y="34.8" text-anchor="end" font-family="${FONT_TEXT}" font-size="11" font-weight="500" fill="${t.inkTertiary}">${esc(topRight)}</text>
 
-  <!-- Monumental Headline -->
-  ${textPath("KiritoXD.", { x: 32, y: 92, size: 44, weight: 700, letterSpacing: -1.4, fill: `url(#${id}-title)` })}
-  ${richTextPaths(
-    [
-      { text: "Building coding agents", size: 18.5, weight: 600, letterSpacing: -0.32, fill: t.inkPrimary },
-      { text: " that reason, orchestrate, and ship.", size: 18.5, weight: 500, letterSpacing: -0.32, fill: t.inkSecondary },
-    ],
-    { x: 33, y: 124 }
-  )}
-  ${textPath("Agent Harnesses · MCP · TypeScript · Python · Kotlin · Go · Cloudflare Workers", { x: 33, y: 150, size: 12, weight: 500, fill: t.inkTertiary })}
+  <!-- Monumental Headline (Sora Bold vector display) -->
+  ${displayPath("KiritoXD.", { x: 32, y: 92, size: 42, letterSpacing: -1.4, fill: `url(#${id}-title)` })}
+  <text x="33" y="124" font-family="${FONT_DISPLAY}" font-size="18.5" letter-spacing="-0.32"><tspan font-weight="600" fill="${t.inkPrimary}">Building coding agents</tspan><tspan font-weight="500" fill="${t.inkSecondary}"> that reason, orchestrate, and ship.</tspan></text>
+  <text x="33" y="150" font-family="${FONT_TEXT}" font-size="12" font-weight="500" fill="${t.inkTertiary}">Agent Harnesses · MCP · TypeScript · Python · Kotlin · Go · Cloudflare Workers</text>
 
   <!-- Right Sculptural Apple Silicon Agent Core Die -->
   <g aria-hidden="true">

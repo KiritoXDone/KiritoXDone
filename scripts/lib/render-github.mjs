@@ -1,11 +1,13 @@
 import {
   CANVAS_W,
+  FONT_DISPLAY,
+  FONT_TEXT,
   GUTTER,
   bentoTileDefs,
   bentoTileFrame,
   esc,
 } from "./theme.mjs";
-import { centeredTextPath, textPath } from "./typography.mjs";
+import { centeredDisplayPath } from "./typography.mjs";
 
 /**
  * Compact GitHub Velocity & Language Spectrum 3-Tile Apple Bento (840 x 162)
@@ -53,8 +55,8 @@ export function renderGithubBento(t, data) {
       const cy = gridY + c.row * (cellH + cellGap);
       return `
         <rect x="${cx + 0.5}" y="${cy + 0.5}" width="${cellW - 1}" height="${cellH - 1}" rx="11" fill="${t.wellBg}" stroke="${t.wellBorder}" stroke-width="1"/>
-        ${textPath(c.label, { x: cx + 12, y: cy + 17.5, size: 8.5, weight: 600, letterSpacing: 0.95, fill: t.inkTertiary })}
-        ${textPath(c.val, { x: cx + 12, y: cy + 37.5, size: 19, weight: 700, letterSpacing: -0.4, fill: t.inkPrimary })}`;
+        <text x="${cx + 12}" y="${cy + 17.5}" font-family="${FONT_TEXT}" font-size="8.5" font-weight="600" letter-spacing="1" fill="${t.inkTertiary}">${c.label}</text>
+        <text x="${cx + 12}" y="${cy + 37.5}" font-family="${FONT_DISPLAY}" font-size="19" font-weight="700" letter-spacing="-0.45" fill="${t.inkPrimary}">${esc(c.val)}</text>`;
     })
     .join("");
 
@@ -95,8 +97,8 @@ export function renderGithubBento(t, data) {
       const ly = 80 + row * 26;
       return `
         <circle cx="${lx + 4}" cy="${ly - 3.6}" r="3.6" fill="${lang.color}"/>
-        ${textPath(lang.name, { x: lx + 13, y: ly, size: 11.5, weight: 500, fill: t.inkPrimary })}
-        ${textPath(lang.pctText, { x: lx + colW, y: ly, size: 11, weight: 600, anchor: "end", fill: t.inkSecondary })}`;
+        <text x="${lx + 13}" y="${ly}" font-family="${FONT_TEXT}" font-size="11.5" font-weight="500" fill="${t.inkPrimary}">${esc(lang.name)}</text>
+        <text x="${lx + colW}" y="${ly}" text-anchor="end" font-family="${FONT_TEXT}" font-size="11" font-weight="600" fill="${t.inkSecondary}">${esc(lang.pctText)}</text>`;
     })
     .join("");
 
@@ -112,23 +114,23 @@ export function renderGithubBento(t, data) {
 
   <!-- Tile 1: Watch Activity Ring -->
   ${bentoTileFrame({ x: 0, y: 0, w: t1W, h: H, id, t })}
-  ${textPath("GITHUB RANK", { x: rCx, y: 30, size: 10, weight: 600, letterSpacing: 1.3, anchor: "middle", fill: t.inkTertiary })}
+  <text x="${rCx}" y="30" text-anchor="middle" font-family="${FONT_TEXT}" font-size="10" font-weight="600" letter-spacing="1.4" fill="${t.inkTertiary}">GITHUB RANK</text>
   <g transform="translate(${rCx}, ${rCy})">
     <circle r="${r}" stroke="${t.trackBg}" stroke-width="8.5"/>
     <circle r="${r}" stroke="url(#${id}-ring)" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="${dash} ${circ.toFixed(1)}" transform="rotate(-90)"/>
-    ${centeredTextPath(rankLevel, { cx: 0, cy: 0, size: 33, weight: 700, letterSpacing: -1, fill: `url(#${id}-title)` })}
+    ${centeredDisplayPath(rankLevel, { cx: 0, cy: 0, size: 31, letterSpacing: -1, fill: `url(#${id}-title)` })}
   </g>
 
   <!-- Tile 2: Velocity Grid -->
   ${bentoTileFrame({ x: t2X, y: 0, w: t2W, h: H, id, t })}
-  ${textPath("GITHUB ACTIVITY", { x: gridX, y: 30, size: 10, weight: 600, letterSpacing: 1.3, fill: t.inkTertiary })}
-  ${textPath(`${contribsVal} repos contributed`, { x: t2X + t2W - 22, y: 30, size: 10, weight: 500, anchor: "end", fill: t.inkTertiary })}
+  <text x="${gridX}" y="30" font-family="${FONT_TEXT}" font-size="10" font-weight="600" letter-spacing="1.4" fill="${t.inkTertiary}">GITHUB ACTIVITY</text>
+  <text x="${t2X + t2W - 22}" y="30" text-anchor="end" font-family="${FONT_TEXT}" font-size="10" font-weight="500" fill="${t.inkTertiary}">${esc(contribsVal)} repos contributed</text>
   ${cellsSvg}
 
   <!-- Tile 3: Language Spectrum -->
   ${bentoTileFrame({ x: t3X, y: 0, w: t3W, h: H, id, t })}
-  ${textPath("LANGUAGES", { x: barX, y: 30, size: 10, weight: 600, letterSpacing: 1.3, fill: t.inkTertiary })}
-  ${textPath(`Top ${langs.length}`, { x: barX + barW, y: 30, size: 10, weight: 500, anchor: "end", fill: t.inkTertiary })}
+  <text x="${barX}" y="30" font-family="${FONT_TEXT}" font-size="10" font-weight="600" letter-spacing="1.4" fill="${t.inkTertiary}">LANGUAGES</text>
+  <text x="${barX + barW}" y="30" text-anchor="end" font-family="${FONT_TEXT}" font-size="10" font-weight="500" fill="${t.inkTertiary}">Top ${langs.length}</text>
 
   <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4.5" fill="${t.trackBg}"/>
   ${langSegs}

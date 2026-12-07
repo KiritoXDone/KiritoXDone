@@ -1,17 +1,15 @@
 import {
   CANVAS_W,
+  FONT_DISPLAY,
+  FONT_TEXT,
   GUTTER,
   bentoTileDefs,
   bentoTileFrame,
   esc,
+  estimatePillWidth,
+  measureLabelWidth,
 } from "./theme.mjs";
-import {
-  centeredTextPath,
-  measurePillWidth,
-  measureText,
-  richTextPaths,
-  textPath,
-} from "./typography.mjs";
+import { displayPath, measureDisplayWidth } from "./typography.mjs";
 
 /**
  * Compact AI Agent Compute 2-Tile Apple Bento (840 x 214)
@@ -29,8 +27,9 @@ export function renderTokensBento(t, data) {
   const rightW = W - rightX;     // 340
 
   const total = data.total || "0";
+  const totalW = measureDisplayWidth(total, { size: 46, letterSpacing: -1.8 });
   const rankLabel = data.rank ? `Global ${data.rank}` : "";
-  const rankW = rankLabel ? measurePillWidth(rankLabel, { size: 10.5, weight: 600, padX: 20 }) : 0;
+  const rankW = rankLabel ? estimatePillWidth(rankLabel, 11) : 0;
   const rankX = leftW - 26 - rankW;
 
   const cost = data.cost || "";
@@ -52,19 +51,16 @@ export function renderTokensBento(t, data) {
 
   const wellsSvg = wells
     .map((w) => {
-      let badgeSvg = "";
-      if (w.badge) {
-        const bw = measurePillWidth(w.badge, { size: 9, weight: 600, padX: 12, minWidth: 37 });
-        const bx = w.x + w.w - 9 - bw;
-        badgeSvg = `
-          <rect x="${bx}" y="${wellY + 9}" width="${bw}" height="16" rx="8" fill="${t.positiveBg}"/>
-          ${centeredTextPath(w.badge, { cx: bx + bw / 2, cy: wellY + 17, size: 9, weight: 600, fill: t.positive })}`;
-      }
+      const badgeSvg = w.badge
+        ? `
+          <rect x="${w.x + w.w - 46}" y="${wellY + 9}" width="37" height="16" rx="8" fill="${t.positiveBg}"/>
+          <text x="${w.x + w.w - 27.5}" y="${wellY + 20.3}" text-anchor="middle" font-family="${FONT_TEXT}" font-size="9" font-weight="600" fill="${t.positive}">${esc(w.badge)}</text>`
+        : "";
       return `
         <rect x="${w.x + 0.5}" y="${wellY + 0.5}" width="${w.w - 1}" height="${wellH - 1}" rx="12" fill="${t.wellBg}" stroke="${t.wellBorder}" stroke-width="1"/>
-        ${textPath(w.label, { x: w.x + 13, y: wellY + 20.5, size: 9, weight: 600, letterSpacing: 1, fill: t.inkTertiary })}
+        <text x="${w.x + 13}" y="${wellY + 20.5}" font-family="${FONT_TEXT}" font-size="9" font-weight="600" letter-spacing="1.05" fill="${t.inkTertiary}">${esc(w.label)}</text>
         ${badgeSvg}
-        ${textPath(w.value, { x: w.x + 13, y: wellY + 45, size: 19, weight: 700, letterSpacing: -0.4, fill: t.inkPrimary })}`;
+        <text x="${w.x + 13}" y="${wellY + 45}" font-family="${FONT_DISPLAY}" font-size="19" font-weight="700" letter-spacing="-0.45" fill="${t.inkPrimary}">${esc(w.value)}</text>`;
     })
     .join("");
 
@@ -109,8 +105,8 @@ export function renderTokensBento(t, data) {
       const color = t.modelPalette[idx % t.modelPalette.length];
       return `
         <circle cx="${barX + 4}" cy="${ry - 3.6}" r="3.6" fill="${color}"/>
-        ${textPath(m.name, { x: barX + 14, y: ry, size: 11.5, weight: 500, fill: t.inkPrimary })}
-        ${textPath(m.pctText, { x: barX + barW, y: ry, size: 11.5, weight: 600, anchor: "end", fill: t.inkSecondary })}`;
+        <text x="${barX + 14}" y="${ry}" font-family="${FONT_TEXT}" font-size="11.5" font-weight="500" fill="${t.inkPrimary}">${esc(m.name)}</text>
+        <text x="${barX + barW}" y="${ry}" text-anchor="end" font-family="${FONT_TEXT}" font-size="11.5" font-weight="600" fill="${t.inkSecondary}">${esc(m.pctText)}</text>`;
     })
     .join("");
 
@@ -121,14 +117,14 @@ export function renderTokensBento(t, data) {
   const chipsSvg = clients
     .map((client, idx) => {
       const isPrimary = idx === 0;
-      const cw = Math.max(42, Math.ceil(measureText(client, { size: 11, weight: 600 }) + 29));
+      const cw = Math.max(42, measureLabelWidth(client, 11) + 29);
       if (chipX + cw > W - 18) return "";
       const x = chipX;
       chipX += cw + 7;
       return `
         <rect x="${x + 0.5}" y="${chipY + 0.5}" width="${cw - 1}" height="25" rx="8" fill="${t.wellBg}" stroke="${isPrimary ? t.accentPillBorder : t.wellBorder}" stroke-width="1"/>
         <circle cx="${x + 10.5}" cy="${chipY + 13}" r="2.5" fill="${isPrimary ? t.accent : t.inkTertiary}"/>
-        ${textPath(client, { x: x + 19, y: chipY + 16.7, size: 11, weight: 600, fill: t.inkPrimary })}`;
+        <text x="${x + 19}" y="${chipY + 16.7}" font-family="${FONT_TEXT}" font-size="11" font-weight="600" fill="${t.inkPrimary}">${esc(client)}</text>`;
     })
     .join("");
 
@@ -152,41 +148,24 @@ export function renderTokensBento(t, data) {
 
   <!-- Tile A: Hero Compute -->
   ${bentoTileFrame({ x: 0, y: 0, w: leftW, h: H, id, t, extraFill: leftGlow })}
-  ${richTextPaths(
-    [
-      { text: "AGENT COMPUTE", size: 10, weight: 600, letterSpacing: 1.3, fill: t.accent },
-      { text: "·  tokens.ci", dx: 8, size: 10, weight: 500, letterSpacing: 0.2, fill: t.inkTertiary },
-    ],
-    { x: 26, y: 31 }
-  )}
+  <text x="26" y="31" font-family="${FONT_TEXT}" font-size="10" font-weight="600" letter-spacing="1.4" fill="${t.accent}">AGENT COMPUTE<tspan dx="8" font-weight="500" letter-spacing="0.2" fill="${t.inkTertiary}">·  tokens.ci</tspan></text>
   ${
     rankLabel
       ? `<rect x="${rankX}" y="16" width="${rankW}" height="22" rx="11" fill="${t.accentPillBg}" stroke="${t.accentPillBorder}" stroke-width="1"/>
-         ${centeredTextPath(rankLabel, { cx: rankX + rankW / 2, cy: 27, size: 10.5, weight: 600, fill: t.accent })}`
+         <text x="${rankX + rankW / 2}" y="30.8" text-anchor="middle" font-family="${FONT_TEXT}" font-size="10.5" font-weight="600" fill="${t.accent}">${esc(rankLabel)}</text>`
       : ""
   }
 
-  ${richTextPaths(
-    [
-      { text: total, size: 50, weight: 700, letterSpacing: -1.8, fill: `url(#${id}-title)` },
-      { text: "tokens", dx: 10, size: 16, weight: 500, letterSpacing: -0.2, fill: t.inkSecondary },
-    ],
-    { x: 25, y: 90 }
-  )}
-  ${richTextPaths(
-    [
-      { text: cost, size: 12.5, weight: 600, fill: t.accent },
-      ...(metaTail ? [{ text: `·  ${metaTail}`, dx: 8, size: 12.5, weight: 500, fill: t.inkSecondary }] : []),
-    ],
-    { x: 26, y: 117 }
-  )}
+  ${displayPath(total, { x: 25, y: 90, size: 46, letterSpacing: -1.8, fill: `url(#${id}-title)` })}
+  <text x="${(25 + totalW + 10).toFixed(1)}" y="90" font-family="${FONT_DISPLAY}" font-size="16" font-weight="500" letter-spacing="-0.2" fill="${t.inkSecondary}">tokens</text>
+  <text x="26" y="117" font-family="${FONT_TEXT}" font-size="12.5" font-weight="600" fill="${t.accent}">${esc(cost)}<tspan dx="8" font-weight="500" fill="${t.inkSecondary}">${metaTail ? `·  ${esc(metaTail)}` : ""}</tspan></text>
 
   ${wellsSvg}
 
   <!-- Tile B: Model Mix + Harnesses -->
   ${bentoTileFrame({ x: rightX, y: 0, w: rightW, h: H, id, t })}
-  ${textPath("MODEL MIX", { x: barX, y: 31, size: 10, weight: 600, letterSpacing: 1.3, fill: t.inkTertiary })}
-  ${textPath(`Top ${models.length}`, { x: barX + barW, y: 31, size: 10, weight: 500, anchor: "end", fill: t.inkTertiary })}
+  <text x="${barX}" y="31" font-family="${FONT_TEXT}" font-size="10" font-weight="600" letter-spacing="1.4" fill="${t.inkTertiary}">MODEL MIX</text>
+  <text x="${barX + barW}" y="31" text-anchor="end" font-family="${FONT_TEXT}" font-size="10" font-weight="500" fill="${t.inkTertiary}">Top ${models.length}</text>
 
   <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4.5" fill="${t.trackBg}"/>
   ${segRects}

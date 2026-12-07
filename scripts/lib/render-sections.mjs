@@ -1,9 +1,10 @@
 import {
+  FONT_DISPLAY,
+  FONT_TEXT,
   bentoTileDefs,
   bentoTileFrame,
   esc,
 } from "./theme.mjs";
-import { textPath } from "./typography.mjs";
 
 /**
  * 4 Compact Apple Action Tiles (201 x 46, rx=14)
@@ -58,8 +59,8 @@ export function renderPill(t, spec) {
   ${bentoTileFrame({ x: 0, y: 0, w: W, h: H, r: 14, id, t })}
   <rect x="10" y="9" width="28" height="28" rx="8" fill="${badgeBg}"/>
   ${spec.icon(iconColor)}
-  ${textPath(spec.label, { x: 48, y: 21.5, size: 12.5, weight: 600, letterSpacing: -0.15, fill: t.inkPrimary })}
-  ${textPath(spec.sub, { x: 48, y: 35, size: 10, weight: 500, fill: t.inkTertiary })}
+  <text x="48" y="21.5" font-family="${FONT_DISPLAY}" font-size="12.5" font-weight="600" letter-spacing="-0.15" fill="${t.inkPrimary}">${esc(spec.label)}</text>
+  <text x="48" y="35" font-family="${FONT_TEXT}" font-size="10" font-weight="500" fill="${t.inkTertiary}">${esc(spec.sub)}</text>
   <path d="M ${W - 22} 26 L ${W - 15.8} 19.8 M ${W - 20.6} 19.8 H ${W - 15.8} V 24.6" stroke="${t.inkTertiary}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 `;
