@@ -8,7 +8,6 @@ import {
   esc,
   estimatePillWidth,
 } from "./theme.mjs";
-import { displayPath, measureDisplayWidth } from "./typography.mjs";
 
 /**
  * Compact Developer Impact 2-Tile Apple Bento (840 x 204)
@@ -29,10 +28,8 @@ export function renderGhfindBento(t, data) {
   const tierW = tier ? estimatePillWidth(tier, 10.5) : 0;
   const tierX = leftW - 24 - tierW;
 
-  const scoreW = measureDisplayWidth(score, { size: 42, letterSpacing: -1.6 });
   const delta = data.weeklyDelta || "";
   const deltaW = delta ? estimatePillWidth(delta, 10.5, 18) : 0;
-  const deltaX = Math.round(23 + scoreW + 12);
   const rankMeta = [data.topPct, data.rankRatio].filter(Boolean).join("  ·  ") || data.rankLine || "";
 
   // Compact 2x3 Apple Health segmented bars inside Left Tile
@@ -93,8 +90,6 @@ export function renderGhfindBento(t, data) {
     })
     .join("");
 
-  const prW = measureDisplayWidth(prCount, { size: 36, letterSpacing: -1.4 });
-
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" role="img" aria-label="Developer Impact — ${esc(score)}, ${esc(prCount)} merged PRs">
   <title>Developer Impact — ghfind.com</title>
   <defs>
@@ -111,11 +106,11 @@ export function renderGhfindBento(t, data) {
       : ""
   }
 
-  ${displayPath(score, { x: 23, y: 83, size: 42, letterSpacing: -1.6, fill: `url(#${id}-title)` })}
+  <text x="23" y="83" font-family="${FONT_DISPLAY}" font-size="44" font-weight="700" letter-spacing="-1.8" fill="url(#${id}-title)">${esc(score)}</text>
   ${
     delta
-      ? `<rect x="${deltaX}" y="57" width="${deltaW}" height="21" rx="10.5" fill="${t.positiveBg}"/>
-         <text x="${deltaX + deltaW / 2}" y="71.3" text-anchor="middle" font-family="${FONT_TEXT}" font-size="10.5" font-weight="600" fill="${t.positive}">${esc(delta)}</text>`
+      ? `<rect x="138" y="57" width="${deltaW}" height="21" rx="10.5" fill="${t.positiveBg}"/>
+         <text x="${138 + deltaW / 2}" y="71.3" text-anchor="middle" font-family="${FONT_TEXT}" font-size="10.5" font-weight="600" fill="${t.positive}">${esc(delta)}</text>`
       : ""
   }
   <text x="24" y="106" font-family="${FONT_TEXT}" font-size="11.5" font-weight="500" fill="${t.inkSecondary}">${esc(rankMeta)}</text>
@@ -127,8 +122,7 @@ export function renderGhfindBento(t, data) {
   <text x="${rowX}" y="31" font-family="${FONT_TEXT}" font-size="10" font-weight="600" letter-spacing="1.4" fill="${t.inkTertiary}">OPEN-SOURCE IMPACT</text>
   <text x="${W - 22}" y="31" text-anchor="end" font-family="${FONT_TEXT}" font-size="10" font-weight="500" fill="${t.inkTertiary}">ghfind.com</text>
 
-  ${displayPath(prCount, { x: rowX - 1, y: 74, size: 36, letterSpacing: -1.4, fill: `url(#${id}-accent)` })}
-  <text x="${(rowX - 1 + prW + 8).toFixed(1)}" y="74" font-family="${FONT_DISPLAY}" font-size="13.5" font-weight="500" letter-spacing="-0.1" fill="${t.inkSecondary}">merged PRs</text>
+  <text x="${rowX - 1}" y="74" font-family="${FONT_DISPLAY}" font-size="38" font-weight="700" letter-spacing="-1.5" fill="url(#${id}-accent)">${esc(prCount)}<tspan dx="8" font-size="13.5" font-weight="500" letter-spacing="-0.1" fill="${t.inkSecondary}">merged PRs</tspan></text>
 
   <text x="${meterX}" y="58" font-family="${FONT_TEXT}" font-size="11" font-weight="600" fill="${t.inkPrimary}">${corePct}% core code</text>
   <text x="${W - 22}" y="58" text-anchor="end" font-family="${FONT_TEXT}" font-size="10.5" font-weight="500" fill="${t.inkTertiary}">${esc(popText)}</text>

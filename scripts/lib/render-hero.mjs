@@ -6,7 +6,6 @@ import {
   bentoTileFrame,
   esc,
 } from "./theme.mjs";
-import { displayPath } from "./typography.mjs";
 
 /**
  * Compact Apple Keynote Hero (840 x 176, rx=22)
@@ -249,8 +248,8 @@ export function renderHero(t, snapshot) {
   <text x="50" y="34.8" font-family="${FONT_TEXT}" font-size="10.5" font-weight="600" letter-spacing="1.65" fill="${t.accent}">AGENT ENGINEER</text>
   <text x="${W - 32}" y="34.8" text-anchor="end" font-family="${FONT_TEXT}" font-size="11" font-weight="500" fill="${t.inkTertiary}">${esc(topRight)}</text>
 
-  <!-- Monumental Headline (Sora Bold vector display) -->
-  ${displayPath("KiritoXD.", { x: 32, y: 92, size: 42, letterSpacing: -1.4, fill: `url(#${id}-title)` })}
+  <!-- Monumental Headline -->
+  <text x="32" y="92" font-family="${FONT_DISPLAY}" font-size="44" font-weight="700" letter-spacing="-1.6" fill="url(#${id}-title)">KiritoXD.</text>
   <text x="33" y="124" font-family="${FONT_DISPLAY}" font-size="18.5" letter-spacing="-0.32"><tspan font-weight="600" fill="${t.inkPrimary}">Building coding agents</tspan><tspan font-weight="500" fill="${t.inkSecondary}"> that reason, orchestrate, and ship.</tspan></text>
   <text x="33" y="150" font-family="${FONT_TEXT}" font-size="12" font-weight="500" fill="${t.inkTertiary}">Agent Harnesses · MCP · TypeScript · Python · Kotlin · Go · Cloudflare Workers</text>
 

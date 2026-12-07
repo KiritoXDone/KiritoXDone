@@ -9,7 +9,6 @@ import {
   estimatePillWidth,
   measureLabelWidth,
 } from "./theme.mjs";
-import { displayPath, measureDisplayWidth } from "./typography.mjs";
 
 /**
  * Compact AI Agent Compute 2-Tile Apple Bento (840 x 214)
@@ -27,7 +26,6 @@ export function renderTokensBento(t, data) {
   const rightW = W - rightX;     // 340
 
   const total = data.total || "0";
-  const totalW = measureDisplayWidth(total, { size: 46, letterSpacing: -1.8 });
   const rankLabel = data.rank ? `Global ${data.rank}` : "";
   const rankW = rankLabel ? estimatePillWidth(rankLabel, 11) : 0;
   const rankX = leftW - 26 - rankW;
@@ -156,8 +154,7 @@ export function renderTokensBento(t, data) {
       : ""
   }
 
-  ${displayPath(total, { x: 25, y: 90, size: 46, letterSpacing: -1.8, fill: `url(#${id}-title)` })}
-  <text x="${(25 + totalW + 10).toFixed(1)}" y="90" font-family="${FONT_DISPLAY}" font-size="16" font-weight="500" letter-spacing="-0.2" fill="${t.inkSecondary}">tokens</text>
+  <text x="25" y="90" font-family="${FONT_DISPLAY}" font-size="50" font-weight="700" letter-spacing="-2.1" fill="url(#${id}-title)">${esc(total)}<tspan dx="10" font-size="16" font-weight="500" letter-spacing="-0.2" fill="${t.inkSecondary}">tokens</tspan></text>
   <text x="26" y="117" font-family="${FONT_TEXT}" font-size="12.5" font-weight="600" fill="${t.accent}">${esc(cost)}<tspan dx="8" font-weight="500" fill="${t.inkSecondary}">${metaTail ? `·  ${esc(metaTail)}` : ""}</tspan></text>
 
   ${wellsSvg}

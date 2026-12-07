@@ -43,7 +43,7 @@
   <g transform="translate(79, 94)">
     <circle r="42" stroke="#e2e2e7" stroke-width="8.5"/>
     <circle r="42" stroke="url(#gh-light-ring)" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="244.1 263.9" transform="rotate(-90)"/>
-    <path d="M-14.81 11.31L-19.90 11.31L-12.43-11.31L-4.21-11.31L3.54 11.31L-1.73 11.31L-7.99-7.81L-6.38-7.16L-10.38-7.16L-8.71-7.81L-14.81 11.31ZM-2.23 5.70L-14.22 5.70L-12.67 1.49L-3.81 1.49L-2.23 5.70ZM14.38 8.43L9.98 8.43L9.98-7.16L14.38-7.16L14.38 8.43ZM19.90 2.67L4.49 2.67L4.49-1.36L19.90-1.36L19.90 2.67Z" fill="url(#gh-light-title)" shape-rendering="geometricPrecision"/>
+    <text x="0" y="11" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.1" fill="url(#gh-light-title)">A+</text>
   </g>
 
   <!-- Tile 2: Velocity Grid -->
