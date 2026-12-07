@@ -6,6 +6,7 @@ import {
   bentoTileDefs,
   bentoTileFrame,
   esc,
+  renderSpectrumBar,
 } from "./theme.mjs";
 
 /**
@@ -66,25 +67,18 @@ export function renderGithubBento(t, data) {
   const barX = t3X + 22;
   const barY = 47;
   const barW = t3W - 44; // 276
-  const barH = 9;
-  const segGap = 2.5;
-  const langTotal = langs.reduce((a, l) => a + (l.pct || 0), 0) || 100;
-  const usableW = barW - Math.max(0, langs.length - 1) * segGap;
-
-  let curX = barX;
-  const langSegs = langs
-    .map((lang, idx) => {
-      const rem = barX + barW - curX;
-      const sw =
-        idx === langs.length - 1
-          ? Math.max(4, rem)
-          : Math.max(5, Math.round(((lang.pct || 0) / langTotal) * usableW));
-      const clampedW = Math.min(sw, rem);
-      const rSvg = `<rect x="${curX.toFixed(1)}" y="${barY}" width="${clampedW.toFixed(1)}" height="${barH}" rx="4" fill="${lang.color}"/>`;
-      curX += clampedW + segGap;
-      return rSvg;
-    })
-    .join("");
+  const barH = 8;
+  const langBarSvg = renderSpectrumBar({
+    id,
+    x: barX,
+    y: barY,
+    w: barW,
+    h: barH,
+    items: langs.map((l) => ({ pct: l.pct || 0, color: l.color })),
+    trackBg: t.trackBg,
+    seam: 2,
+    minBase: 8,
+  });
 
   const colGap = 16;
   const colW = (barW - colGap) / 2; // 130
@@ -131,8 +125,7 @@ export function renderGithubBento(t, data) {
   <text x="${barX}" y="30" font-family="${FONT_TEXT}" font-size="10" font-weight="600" letter-spacing="1.4" fill="${t.inkTertiary}">LANGUAGES</text>
   <text x="${barX + barW}" y="30" text-anchor="end" font-family="${FONT_TEXT}" font-size="10" font-weight="500" fill="${t.inkTertiary}">Top ${langs.length}</text>
 
-  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4.5" fill="${t.trackBg}"/>
-  ${langSegs}
+  ${langBarSvg}
   ${langRows}
 </svg>
 `;

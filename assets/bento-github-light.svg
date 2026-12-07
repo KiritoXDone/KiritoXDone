@@ -91,8 +91,15 @@
   <text x="542" y="30" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#86868b">LANGUAGES</text>
   <text x="818" y="30" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="500" fill="#86868b">Top 6</text>
 
-  <rect x="542" y="47" width="276" height="9" rx="4.5" fill="#e2e2e7"/>
-  <rect x="542.0" y="47" width="146.0" height="9" rx="4" fill="#f34b7d"/><rect x="690.5" y="47" width="40.0" height="9" rx="4" fill="#A97BFF"/><rect x="733.0" y="47" width="35.0" height="9" rx="4" fill="#555555"/><rect x="770.5" y="47" width="27.0" height="9" rx="4" fill="#3572A5"/><rect x="800.0" y="47" width="12.0" height="9" rx="4" fill="#3178c6"/><rect x="814.5" y="47" width="3.5" height="9" rx="4" fill="#b07219"/>
+  
+    <defs>
+      <clipPath id="gh-light-bar-clip">
+        <rect x="542" y="47" width="276" height="8" rx="4"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#gh-light-bar-clip)">
+      <rect x="542.0" y="47" width="129.1" height="8" fill="#f34b7d"/><rect x="673.1" y="47" width="40.9" height="8" fill="#A97BFF"/><rect x="716.0" y="47" width="36.7" height="8" fill="#555555"/><rect x="754.7" y="47" width="30.4" height="8" fill="#3572A5"/><rect x="787.2" y="47" width="17.6" height="8" fill="#3178c6"/><rect x="806.7" y="47" width="11.3" height="8" fill="#b07219"/>
+    </g>
   
         <circle cx="546" cy="76.4" r="3.6" fill="#f34b7d"/>
         <text x="555" y="80" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#1d1d1f">C++</text>

@@ -8,6 +8,7 @@ import {
   esc,
   estimatePillWidth,
   measureLabelWidth,
+  renderSpectrumBar,
 } from "./theme.mjs";
 
 /**
@@ -66,36 +67,24 @@ export function renderTokensBento(t, data) {
   const barX = rightX + 22;
   const barY = 48;
   const barW = rightW - 44; // 296
-  const barH = 9;
-  const segGap = 2.5;
+  const barH = 8;
 
   const models = (data.models || []).slice(0, 4);
-  const topSum = models.reduce((acc, m) => acc + (m.pct || 0), 0);
-  const otherPct = topSum > 0 && topSum < 99.2 ? +(100 - topSum).toFixed(1) : 0;
-  const barItems = [
-    ...models.map((m, idx) => ({
-      pct: m.pct || 0,
-      color: t.modelPalette[idx % t.modelPalette.length],
-    })),
-    ...(otherPct > 0 ? [{ pct: otherPct, color: t.modelPalette[5] }] : []),
-  ];
-  const barTotal = barItems.reduce((a, b) => a + b.pct, 0) || 100;
-  const usableBarW = barW - Math.max(0, barItems.length - 1) * segGap;
-
-  let cursorX = barX;
-  const segRects = barItems
-    .map((item, idx) => {
-      const remaining = barX + barW - cursorX;
-      const w =
-        idx === barItems.length - 1
-          ? Math.max(4, remaining)
-          : Math.max(5, Math.round((item.pct / barTotal) * usableBarW));
-      const clampedW = Math.min(w, remaining);
-      const rect = `<rect x="${cursorX.toFixed(1)}" y="${barY}" width="${clampedW.toFixed(1)}" height="${barH}" rx="4" fill="${item.color}"/>`;
-      cursorX += clampedW + segGap;
-      return rect;
-    })
-    .join("");
+  const barItems = models.map((m, idx) => ({
+    pct: m.pct || 0,
+    color: t.modelPalette[idx % t.modelPalette.length],
+  }));
+  const spectrumBarSvg = renderSpectrumBar({
+    id,
+    x: barX,
+    y: barY,
+    w: barW,
+    h: barH,
+    items: barItems,
+    trackBg: t.trackBg,
+    seam: 2,
+    minBase: 9,
+  });
 
   const modelRowsSvg = models
     .map((m, idx) => {
@@ -164,8 +153,7 @@ export function renderTokensBento(t, data) {
   <text x="${barX}" y="31" font-family="${FONT_TEXT}" font-size="10" font-weight="600" letter-spacing="1.4" fill="${t.inkTertiary}">MODEL MIX</text>
   <text x="${barX + barW}" y="31" text-anchor="end" font-family="${FONT_TEXT}" font-size="10" font-weight="500" fill="${t.inkTertiary}">Top ${models.length}</text>
 
-  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4.5" fill="${t.trackBg}"/>
-  ${segRects}
+  ${spectrumBarSvg}
   ${modelRowsSvg}
 
   <line x1="${barX}" y1="154" x2="${barX + barW}" y2="154" stroke="${t.divider}" stroke-opacity="0.6" stroke-width="1"/>

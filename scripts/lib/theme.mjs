@@ -143,6 +143,60 @@ export function bentoTileFrame({ x, y, w, h, r = RADIUS, id, t, extraFill = "" }
 }
 
 /**
+ * macOS Storage-style unified capsule spectrum bar.
+ * Clips all segments inside one smooth rounded capsule with crisp straight interior seams
+ * and a monotonic affine floor so tiny-share items never collapse into squished vertical dots.
+ */
+export function renderSpectrumBar({
+  id,
+  x,
+  y,
+  w,
+  h = 8,
+  items = [],
+  trackBg,
+  seam = 2,
+  minBase = 8,
+}) {
+  const clipId = `${id}-bar-clip`;
+  const r = +(h / 2).toFixed(1);
+  if (!items.length) {
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${trackBg}"/>`;
+  }
+
+  const n = items.length;
+  const totalSeam = Math.max(0, n - 1) * seam;
+  const usableW = Math.max(0, w - totalSeam);
+  const base = Math.min(minBase, usableW / (n * 1.5));
+  const flexW = Math.max(0, usableW - n * base);
+  const weights = items.map((it) => Math.max(0.01, Number(it.pct) || 0.01));
+  const sumW = weights.reduce((a, b) => a + b, 0) || 1;
+
+  let curX = x;
+  const segs = items
+    .map((item, idx) => {
+      const segW =
+        idx === n - 1
+          ? Math.max(0, x + w - curX)
+          : base + flexW * (weights[idx] / sumW);
+      const rect = `<rect x="${curX.toFixed(1)}" y="${y}" width="${segW.toFixed(1)}" height="${h}" fill="${item.color}"/>`;
+      curX += segW + seam;
+      return rect;
+    })
+    .join("");
+
+  return `
+    <defs>
+      <clipPath id="${clipId}">
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#${clipId})">
+      ${segs}
+    </g>`;
+}
+
+/**
  * Character-aware proportional width estimator for SF Pro / Segoe UI labels.
  */
 export function measureLabelWidth(text, fontSize = 11.5) {

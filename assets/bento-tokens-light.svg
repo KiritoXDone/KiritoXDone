@@ -84,8 +84,15 @@
   <text x="522" y="31" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#86868b">MODEL MIX</text>
   <text x="818" y="31" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="500" fill="#86868b">Top 4</text>
 
-  <rect x="522" y="48" width="296" height="9" rx="4.5" fill="#e2e2e7"/>
-  <rect x="522.0" y="48" width="225.0" height="9" rx="4" fill="#0071e3"/><rect x="749.5" y="48" width="43.0" height="9" rx="4" fill="#5856d6"/><rect x="795.0" y="48" width="7.0" height="9" rx="4" fill="#00a3a6"/><rect x="804.5" y="48" width="5.0" height="9" rx="4" fill="#ff9500"/><rect x="812.0" y="48" width="6.0" height="9" rx="4" fill="#8e8e93"/>
+  
+    <defs>
+      <clipPath id="tok-light-bar-clip">
+        <rect x="522" y="48" width="296" height="8" rx="4"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#tok-light-bar-clip)">
+      <rect x="522.0" y="48" width="214.7" height="8" fill="#0071e3"/><rect x="738.7" y="48" width="48.2" height="8" fill="#5856d6"/><rect x="788.9" y="48" width="15.3" height="8" fill="#00a3a6"/><rect x="806.1" y="48" width="11.9" height="8" fill="#ff9500"/>
+    </g>
   
         <circle cx="526" cy="74.4" r="3.6" fill="#0071e3"/>
         <text x="536" y="78" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#1d1d1f">gpt-6-astra</text>
