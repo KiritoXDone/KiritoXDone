@@ -1,0 +1,41 @@
+name: Sync Apple Bento Profile Telemetry
+
+on:
+  schedule:
+    # Refresh every 6 hours UTC
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-profile-telemetry
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch live card telemetry and render Apple Bento SVGs
+        run: node scripts/sync.mjs
+
+      - name: Commit updated snapshot and assets
+        run: |
+          if [ -z "$(git status --porcelain data assets)" ]; then
+            echo "No telemetry changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshot.json assets/
+          git commit -m "chore(telemetry): sync live profile bento assets [skip ci]"
+          git push

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="162" viewBox="0 0 840 162" fill="none" role="img" aria-label="GitHub Overview — Rank A+, 2.5k commits">
+  <title>GitHub Overview — Stats &amp; Languages</title>
+  <defs>
+    
+    <linearGradient id="gh-light-surf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f7f9"/>
+      <stop offset="100%" stop-color="#f2f2f5"/>
+    </linearGradient>
+    <linearGradient id="gh-light-chamfer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="78%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gh-light-title" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d1d1f"/>
+      <stop offset="100%" stop-color="#424245"/>
+    </linearGradient>
+    <linearGradient id="gh-light-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0071e3"/>
+      <stop offset="100%" stop-color="#32ade6"/>
+    </linearGradient>
+    <linearGradient id="gh-light-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0071e3"/>
+      <stop offset="100%" stop-color="#32ade6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Tile 1: Watch Activity Ring -->
+  
+    <defs>
+      <clipPath id="gh-light-clip-0-0">
+        <rect x="0.5" y="0.5" width="157" height="161" rx="22"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#gh-light-clip-0-0)">
+      <rect x="0" y="0" width="158" height="162" fill="url(#gh-light-surf)"/>
+      
+      <line x1="24" y1="1" x2="134" y2="1" stroke="url(#gh-light-chamfer)" stroke-width="1"/>
+    </g>
+    <rect x="0.5" y="0.5" width="157" height="161" rx="22" stroke="#e5e5ea" stroke-width="1"/>
+  <text x="79" y="30" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#86868b">GITHUB RANK</text>
+  <g transform="translate(79, 94)">
+    <circle r="42" stroke="#e2e2e7" stroke-width="8.5"/>
+    <circle r="42" stroke="url(#gh-light-ring)" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="244.1 263.9" transform="rotate(-90)"/>
+    <text x="0" y="6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="29" font-weight="700" letter-spacing="-1" fill="url(#gh-light-title)">A+</text>
+    <text x="0" y="21" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.4" fill="#86868b">STANDING</text>
+  </g>
+
+  <!-- Tile 2: Velocity Grid -->
+  
+    <defs>
+      <clipPath id="gh-light-clip-170-0">
+        <rect x="170.5" y="0.5" width="337" height="161" rx="22"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#gh-light-clip-170-0)">
+      <rect x="170" y="0" width="338" height="162" fill="url(#gh-light-surf)"/>
+      
+      <line x1="194" y1="1" x2="484" y2="1" stroke="url(#gh-light-chamfer)" stroke-width="1"/>
+    </g>
+    <rect x="170.5" y="0.5" width="337" height="161" rx="22" stroke="#e5e5ea" stroke-width="1"/>
+  <text x="192" y="30" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#86868b">GITHUB ACTIVITY</text>
+  <text x="486" y="30" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="500" fill="#86868b">35 repos contributed</text>
+  
+        <rect x="192.5" y="44.5" width="142" height="45" rx="11" fill="#ffffff" stroke="#e8e8ed" stroke-width="1"/>
+        <text x="204" y="61.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1" fill="#86868b">COMMITS</text>
+        <text x="204" y="81.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.45" fill="#1d1d1f">2.5k</text>
+        <rect x="343.5" y="44.5" width="142" height="45" rx="11" fill="#ffffff" stroke="#e8e8ed" stroke-width="1"/>
+        <text x="355" y="61.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1" fill="#86868b">STARS</text>
+        <text x="355" y="81.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.45" fill="#1d1d1f">3k</text>
+        <rect x="192.5" y="98.5" width="142" height="45" rx="11" fill="#ffffff" stroke="#e8e8ed" stroke-width="1"/>
+        <text x="204" y="115.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1" fill="#86868b">PULL REQUESTS</text>
+        <text x="204" y="135.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.45" fill="#1d1d1f">227</text>
+        <rect x="343.5" y="98.5" width="142" height="45" rx="11" fill="#ffffff" stroke="#e8e8ed" stroke-width="1"/>
+        <text x="355" y="115.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1" fill="#86868b">ISSUES</text>
+        <text x="355" y="135.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.45" fill="#1d1d1f">111</text>
+
+  <!-- Tile 3: Language Spectrum -->
+  
+    <defs>
+      <clipPath id="gh-light-clip-520-0">
+        <rect x="520.5" y="0.5" width="319" height="161" rx="22"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#gh-light-clip-520-0)">
+      <rect x="520" y="0" width="320" height="162" fill="url(#gh-light-surf)"/>
+      
+      <line x1="544" y1="1" x2="816" y2="1" stroke="url(#gh-light-chamfer)" stroke-width="1"/>
+    </g>
+    <rect x="520.5" y="0.5" width="319" height="161" rx="22" stroke="#e5e5ea" stroke-width="1"/>
+  <text x="542" y="30" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#86868b">LANGUAGES</text>
+  <text x="818" y="30" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="500" fill="#86868b">Top 6</text>
+
+  <rect x="542" y="47" width="276" height="9" rx="4.5" fill="#e2e2e7"/>
+  <rect x="542.0" y="47" width="146.0" height="9" rx="4" fill="#f34b7d"/><rect x="690.5" y="47" width="40.0" height="9" rx="4" fill="#A97BFF"/><rect x="733.0" y="47" width="35.0" height="9" rx="4" fill="#555555"/><rect x="770.5" y="47" width="27.0" height="9" rx="4" fill="#3572A5"/><rect x="800.0" y="47" width="12.0" height="9" rx="4" fill="#3178c6"/><rect x="814.5" y="47" width="3.5" height="9" rx="4" fill="#b07219"/>
+  
+        <circle cx="546" cy="76.4" r="3.6" fill="#f34b7d"/>
+        <text x="555" y="80" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#1d1d1f">C++</text>
+        <text x="672" y="80" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#6e6e73">55.6%</text>
+        <circle cx="692" cy="76.4" r="3.6" fill="#A97BFF"/>
+        <text x="701" y="80" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#1d1d1f">Kotlin</text>
+        <text x="818" y="80" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#6e6e73">15.1%</text>
+        <circle cx="546" cy="102.4" r="3.6" fill="#555555"/>
+        <text x="555" y="106" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#1d1d1f">C</text>
+        <text x="672" y="106" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#6e6e73">13.2%</text>
+        <circle cx="692" cy="102.4" r="3.6" fill="#3572A5"/>
+        <text x="701" y="106" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#1d1d1f">Python</text>
+        <text x="818" y="106" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#6e6e73">10.3%</text>
+        <circle cx="546" cy="128.4" r="3.6" fill="#3178c6"/>
+        <text x="555" y="132" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#1d1d1f">TypeScript</text>
+        <text x="672" y="132" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#6e6e73">4.4%</text>
+        <circle cx="692" cy="128.4" r="3.6" fill="#b07219"/>
+        <text x="701" y="132" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#1d1d1f">Java</text>
+        <text x="818" y="132" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#6e6e73">1.5%</text>
+</svg>

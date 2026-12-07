@@ -1,109 +1,171 @@
 /**
- * Dual-theme architectural design tokens ("Monolith // Telemetry").
- *
- * Unified 840px Swiss grid with x=26 inner rail and x=432 Bento spine.
- * All telemetry data is extracted from KiritoXDone's github-stats-extended
- * endpoints and rendered in 100% path-outlined Instrument Serif + Inter + JetBrains Mono.
+ * Apple Cupertino Dual-Theme Design Token System (840px Master Grid, rx=22 Bento).
+ *   - Light: Ceramic Porcelain & Starlight Aluminum (Apple.com light pages)
+ *   - Dark:  Space Black Titanium & Apple Intelligence Optical Prism (MacBook Pro M4 / Keynote)
  */
-export const CANVAS_WIDTH = 840;
-export const BENTO_SPINE_X = 432; // Math.round(840 * 0.514)
+
+export const CANVAS_W = 840;
+export const GUTTER = 12;
+export const RADIUS = 22;
+
+export const FONT_DISPLAY =
+  "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif";
+export const FONT_TEXT =
+  "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif";
 
 export const THEMES = {
-  dark: {
-    name: 'dark',
-    canvas: '#0d1117',
-    surfaceTop: '#131923',
-    surfaceBottom: '#0e131b',
-    surfaceSubtle: '#161e2b',
-    border: '#212936',
-    borderStrong: '#2e3849',
-    hairline: '#1c2330',
-    specular: '#ffffff',
-    specularOpacity: 0.11,
-    inkPrimary: '#f3f5f8',
-    inkSecondary: '#9aa4b4',
-    inkMuted: '#636e80',
-    inkFaint: '#3a4354',
-    accent: '#ff5226',
-    accentTint: '#ff5226',
-    accentTintOpacity: 0.13,
-    wireframe: '#8b96a8',
-    wireframeStrong: 0.42,
-    segEmpty: '#1c2432',
-    segFillMid: '#7d899c',
-    segFillHigh: '#d5dde8',
-    barBase: '#273142',
-    barMid: '#55637a',
-    barHigh: '#c4cddb',
-    chartCurve: '#e8edf5',
-    chartAreaTop: '#ffffff',
-    chartAreaTopOpacity: 0.13,
-    modelPalette: ['#ff5226', '#dfe5ef', '#8793a6', '#4d586b', '#2b3444'],
-  },
   light: {
-    name: 'light',
-    canvas: '#ffffff',
-    surfaceTop: '#fafbfc',
-    surfaceBottom: '#f4f6f9',
-    surfaceSubtle: '#eef1f6',
-    border: '#dfe4ec',
-    borderStrong: '#c9d1dd',
-    hairline: '#e6eaf0',
-    specular: '#ffffff',
-    specularOpacity: 0.92,
-    inkPrimary: '#0d1117',
-    inkSecondary: '#4b5565',
-    inkMuted: '#788396',
-    inkFaint: '#b4bcc9',
-    accent: '#e03b0d',
-    accentTint: '#e03b0d',
-    accentTintOpacity: 0.1,
-    wireframe: '#3f4959',
-    wireframeStrong: 0.46,
-    segEmpty: '#e4e8f0',
-    segFillMid: '#687487',
-    segFillHigh: '#1d2533',
-    barBase: '#c8d1de',
-    barMid: '#768399',
-    barHigh: '#1e2736',
-    chartCurve: '#111827',
-    chartAreaTop: '#0d1117',
-    chartAreaTopOpacity: 0.08,
-    modelPalette: ['#e03b0d', '#161d29', '#647082', '#9fa9b8', '#cfd6e2'],
+    name: "light",
+    surfaceTop: "#f7f7f9",
+    surfaceBottom: "#f2f2f5",
+    surfaceSolid: "#f5f5f7",
+    wellBg: "#ffffff",
+    wellBorder: "#e8e8ed",
+    border: "#e5e5ea",
+    borderStrong: "#d2d2d7",
+    divider: "#dcdce2",
+    inkPrimary: "#1d1d1f",
+    inkSecondary: "#6e6e73",
+    inkTertiary: "#86868b",
+    titleGradStart: "#1d1d1f",
+    titleGradEnd: "#424245",
+    accent: "#0071e3",
+    accentMid: "#0a84ff",
+    accentEnd: "#32ade6",
+    accentIris: "#5856d6",
+    accentPillBg: "#e6f1fc",
+    accentPillBorder: "#cce3fa",
+    neutralPillBg: "#e9e9ee",
+    positive: "#1d7a36",
+    positiveBg: "#e3f5e8",
+    trackBg: "#e2e2e7",
+    topEdgeOpacity: 0.95,
+    studioBlueOpacity: 0.085,
+    studioIrisOpacity: 0.055,
+    ringOpacityOuter: 0.08,
+    ringOpacityMid: 0.14,
+    ringOpacityInner: 0.10,
+    medals: [
+      { bg: "#fdf2d5", border: "#f2d68d", text: "#9c6a00", star: "#d99400" },
+      { bg: "#edf0f5", border: "#d4dce6", text: "#4f5b6b", star: "#d99400" },
+      { bg: "#faece0", border: "#ecccb2", text: "#965322", star: "#d99400" },
+    ],
+    // Apple-calibrated categorical palette (System Blue, Indigo, Teal, Orange, Mint, Gray)
+    modelPalette: ["#0071e3", "#5856d6", "#00a3a6", "#ff9500", "#34c759", "#8e8e93"],
+  },
+  dark: {
+    name: "dark",
+    surfaceTop: "#1a1a1d",
+    surfaceBottom: "#141416",
+    surfaceSolid: "#161618",
+    wellBg: "#0f0f11",
+    wellBorder: "#26262a",
+    border: "#2c2c30",
+    borderStrong: "#3a3a40",
+    divider: "#2a2a2f",
+    inkPrimary: "#f5f5f7",
+    inkSecondary: "#a1a1a6",
+    inkTertiary: "#6e6e73",
+    titleGradStart: "#ffffff",
+    titleGradEnd: "#c7c7cc",
+    accent: "#2997ff",
+    accentMid: "#40a9ff",
+    accentEnd: "#64d2ff",
+    accentIris: "#bf5af2",
+    accentPillBg: "#112438",
+    accentPillBorder: "#1d3d5e",
+    neutralPillBg: "#242429",
+    positive: "#30d158",
+    positiveBg: "#11291a",
+    trackBg: "#27272c",
+    topEdgeOpacity: 0.15,
+    studioBlueOpacity: 0.14,
+    studioIrisOpacity: 0.09,
+    ringOpacityOuter: 0.10,
+    ringOpacityMid: 0.16,
+    ringOpacityInner: 0.12,
+    medals: [
+      { bg: "#2b2412", border: "#4d3e18", text: "#ffd60a", star: "#ffd60a" },
+      { bg: "#23252a", border: "#393d46", text: "#d1d5db", star: "#ffd60a" },
+      { bg: "#2b1f16", border: "#4a3322", text: "#ff9f0a", star: "#ffd60a" },
+    ],
+    modelPalette: ["#2997ff", "#bf5af2", "#5ac8fa", "#ff9f0a", "#30d158", "#8e8e93"],
   },
 };
 
-export function cardSurfaceDefs(idPrefix, t) {
+export function esc(s) {
+  return String(s ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+/**
+ * Shared machined Apple Bento Tile surface (vertical metallic gradient + top-edge specular chamfer + hairline rim).
+ */
+export function bentoTileDefs(id, t) {
   return `
-    <linearGradient id="${idPrefix}-bg" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="${id}-surf" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="${t.surfaceTop}"/>
       <stop offset="100%" stop-color="${t.surfaceBottom}"/>
     </linearGradient>
-    <linearGradient id="${idPrefix}-spec" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="${t.specular}" stop-opacity="0"/>
-      <stop offset="22%" stop-color="${t.specular}" stop-opacity="${t.specularOpacity}"/>
-      <stop offset="78%" stop-color="${t.specular}" stop-opacity="${t.specularOpacity}"/>
-      <stop offset="100%" stop-color="${t.specular}" stop-opacity="0"/>
+    <linearGradient id="${id}-chamfer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#ffffff" stop-opacity="${t.topEdgeOpacity}"/>
+      <stop offset="78%" stop-color="#ffffff" stop-opacity="${t.topEdgeOpacity}"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-  `;
+    <linearGradient id="${id}-title" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${t.titleGradStart}"/>
+      <stop offset="100%" stop-color="${t.titleGradEnd}"/>
+    </linearGradient>
+    <linearGradient id="${id}-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${t.accent}"/>
+      <stop offset="100%" stop-color="${t.accentEnd}"/>
+    </linearGradient>`;
 }
 
-export function cardFrame(width, height, idPrefix, t, radius = 12) {
+export function bentoTileFrame({ x, y, w, h, r = RADIUS, id, t, extraFill = "" }) {
+  const clipId = `${id}-clip-${Math.round(x)}-${Math.round(y)}`;
   return `
-  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="${radius}" fill="url(#${idPrefix}-bg)" stroke="${t.border}" stroke-width="1"/>
-  <line x1="${radius}" y1="1.25" x2="${width - radius}" y2="1.25" stroke="url(#${idPrefix}-spec)" stroke-width="1"/>
-  `;
+    <defs>
+      <clipPath id="${clipId}">
+        <rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="${r}"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#${clipId})">
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-surf)"/>
+      ${extraFill}
+      <line x1="${x + 24}" y1="${y + 1}" x2="${x + w - 24}" y2="${y + 1}" stroke="url(#${id}-chamfer)" stroke-width="1"/>
+    </g>
+    <rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="${r}" stroke="${t.border}" stroke-width="1"/>`;
 }
 
-export function crosshair(cx, cy, arm = 4, stroke = '#3a4354', strokeWidth = 0.85, opacity = 1) {
-  const op = opacity < 1 ? ` stroke-opacity="${opacity}"` : '';
-  return `<path d="M${cx - arm} ${cy}H${cx + arm}M${cx} ${cy - arm}V${cy + arm}" stroke="${stroke}" stroke-width="${strokeWidth}"${op} stroke-linecap="square"/>`;
+/**
+ * Character-aware proportional width estimator for SF Pro / Segoe UI labels.
+ */
+export function measureLabelWidth(text, fontSize = 11.5) {
+  let units = 0;
+  for (const ch of String(text ?? "")) {
+    if ("ilI1tjfr.,:;!'| ".includes(ch)) {
+      units += 0.34;
+    } else if ("-()[]/".includes(ch)) {
+      units += 0.42;
+    } else if ("mwMW@%".includes(ch)) {
+      units += 0.84;
+    } else if (/[A-Z]/.test(ch)) {
+      units += 0.66;
+    } else {
+      units += 0.54;
+    }
+  }
+  return Math.round(units * fontSize);
 }
 
-export function escapeXml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+/**
+ * Clean proportional width estimator for pill sizing (balanced left/right padding).
+ */
+export function estimatePillWidth(text, fontSize = 11, padX = 24) {
+  return Math.max(44, measureLabelWidth(text, fontSize) + padX);
 }

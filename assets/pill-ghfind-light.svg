@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="201" height="46" viewBox="0 0 201 46" fill="none" role="img" aria-label="ghfind — Dev Score">
+  <title>ghfind (Dev Score)</title>
+  <defs>
+    
+    <linearGradient id="pill-ghfind-light-surf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f7f9"/>
+      <stop offset="100%" stop-color="#f2f2f5"/>
+    </linearGradient>
+    <linearGradient id="pill-ghfind-light-chamfer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="78%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pill-ghfind-light-title" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d1d1f"/>
+      <stop offset="100%" stop-color="#424245"/>
+    </linearGradient>
+    <linearGradient id="pill-ghfind-light-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0071e3"/>
+      <stop offset="100%" stop-color="#32ade6"/>
+    </linearGradient>
+  </defs>
+  
+    <defs>
+      <clipPath id="pill-ghfind-light-clip-0-0">
+        <rect x="0.5" y="0.5" width="200" height="45" rx="14"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#pill-ghfind-light-clip-0-0)">
+      <rect x="0" y="0" width="201" height="46" fill="url(#pill-ghfind-light-surf)"/>
+      
+      <line x1="24" y1="1" x2="177" y2="1" stroke="url(#pill-ghfind-light-chamfer)" stroke-width="1"/>
+    </g>
+    <rect x="0.5" y="0.5" width="200" height="45" rx="14" stroke="#e5e5ea" stroke-width="1"/>
+  <rect x="10" y="9" width="28" height="28" rx="8" fill="#e9e9ee"/>
+  <circle cx="22.8" cy="21.8" r="4.3" stroke="#1d1d1f" stroke-width="1.6"/><line x1="26" y1="25" x2="29.1" y2="28.1" stroke="#1d1d1f" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="48" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" letter-spacing="-0.15" fill="#1d1d1f">ghfind</text>
+  <text x="48" y="35" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="500" fill="#86868b">Dev Score</text>
+  <path d="M 179 26 L 185.2 19.8 M 180.4 19.8 H 185.2 V 24.6" stroke="#86868b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
