@@ -8,32 +8,32 @@ import {
 import { centeredTextPath, textPath } from "./typography.mjs";
 
 /**
- * Refined GitHub Velocity & Language Spectrum 3-Tile Apple Bento (920 x 134, rx=16)
- *   - Left Tile (146 x 134): Jewel-like Apple Watch Activity Rank Ring (optically centered A+).
- *   - Center Tile (388 x 134): Crisp 2x2 Velocity Wells + contributed repos count.
- *   - Right Tile (366 x 134): macOS Storage Segmented Language Bar + crisp 2x3 legend.
+ * Compact GitHub Velocity & Language Spectrum 3-Tile Apple Bento (840 x 162)
+ *   - Left Tile (158 x 162): Apple Watch Activity Rank Ring (A+).
+ *   - Center Tile (338 x 162): Compact 2x2 Velocity Wells + repos contributed count.
+ *   - Right Tile (320 x 162): macOS Storage Segmented Language Bar + crisp 2x3 legend.
  */
 export function renderGithubBento(t, data) {
   const W = CANVAS_W;
-  const H = 134;
+  const H = 162;
   const id = `gh-${t.name}`;
 
-  const t1W = 146;
-  const t2X = t1W + GUTTER; // 156
-  const t2W = 388;
-  const t3X = t2X + t2W + GUTTER; // 554 (aligns vertically with Tokens Right Tile spine!)
-  const t3W = W - t3X; // 366
+  const t1W = 158;
+  const t2X = t1W + GUTTER; // 170
+  const t2W = 338;
+  const t3X = t2X + t2W + GUTTER; // 520
+  const t3W = W - t3X; // 320
 
   // Tile 1: Watch Activity Ring
-  const rCx = t1W / 2; // 73
-  const rCy = 78;
-  const r = 34;
+  const rCx = t1W / 2; // 79
+  const rCy = 94;
+  const r = 42;
   const circ = 2 * Math.PI * r;
   const progress = Math.max(0.08, Math.min(0.98, data.rankProgress || 0.91));
   const dash = +(circ * progress).toFixed(1);
   const rankLevel = data.rankLevel || "A+";
 
-  // Tile 2: Slim 2x2 Metrics
+  // Tile 2: Compact 2x2 Metrics
   const stats = data.stats || {};
   const vCells = [
     { col: 0, row: 0, label: "COMMITS", val: stats.commits?.value || "0" },
@@ -41,20 +41,20 @@ export function renderGithubBento(t, data) {
     { col: 0, row: 1, label: "PULL REQUESTS", val: stats.prs?.value || "0" },
     { col: 1, row: 1, label: "ISSUES", val: stats.issues?.value || "0" },
   ];
-  const cellW = 170;
-  const cellH = 38;
+  const cellW = 143;
+  const cellH = 46;
   const cellGap = 8;
-  const gridX = t2X + 20;
-  const gridY = 36;
+  const gridX = t2X + 22;
+  const gridY = 44;
 
   const cellsSvg = vCells
     .map((c) => {
       const cx = gridX + c.col * (cellW + cellGap);
       const cy = gridY + c.row * (cellH + cellGap);
       return `
-        <rect x="${cx + 0.5}" y="${cy + 0.5}" width="${cellW - 1}" height="${cellH - 1}" rx="9.5" fill="${t.wellBg}" stroke="${t.wellBorder}" stroke-width="1"/>
-        ${textPath(c.label, { x: cx + 11, y: cy + 14.5, size: 8, weight: 600, letterSpacing: 0.9, fill: t.inkTertiary })}
-        ${textPath(c.val, { x: cx + 11, y: cy + 31, size: 16, weight: 700, letterSpacing: -0.3, fill: t.inkPrimary })}`;
+        <rect x="${cx + 0.5}" y="${cy + 0.5}" width="${cellW - 1}" height="${cellH - 1}" rx="11" fill="${t.wellBg}" stroke="${t.wellBorder}" stroke-width="1"/>
+        ${textPath(c.label, { x: cx + 12, y: cy + 17.5, size: 8.5, weight: 600, letterSpacing: 0.95, fill: t.inkTertiary })}
+        ${textPath(c.val, { x: cx + 12, y: cy + 37.5, size: 19, weight: 700, letterSpacing: -0.4, fill: t.inkPrimary })}`;
     })
     .join("");
 
@@ -62,11 +62,11 @@ export function renderGithubBento(t, data) {
 
   // Tile 3: macOS Storage Segmented Language Bar + 2x3 Legend
   const langs = (data.languages || []).slice(0, 6);
-  const barX = t3X + 20;
-  const barY = 39;
-  const barW = t3W - 40; // 326
-  const barH = 7;
-  const segGap = 2.2;
+  const barX = t3X + 22;
+  const barY = 47;
+  const barW = t3W - 44; // 276
+  const barH = 9;
+  const segGap = 2.5;
   const langTotal = langs.reduce((a, l) => a + (l.pct || 0), 0) || 100;
   const usableW = barW - Math.max(0, langs.length - 1) * segGap;
 
@@ -77,26 +77,26 @@ export function renderGithubBento(t, data) {
       const sw =
         idx === langs.length - 1
           ? Math.max(4, rem)
-          : Math.max(4, Math.round(((lang.pct || 0) / langTotal) * usableW));
+          : Math.max(5, Math.round(((lang.pct || 0) / langTotal) * usableW));
       const clampedW = Math.min(sw, rem);
-      const rSvg = `<rect x="${curX.toFixed(1)}" y="${barY}" width="${clampedW.toFixed(1)}" height="${barH}" rx="3.5" fill="${lang.color}"/>`;
+      const rSvg = `<rect x="${curX.toFixed(1)}" y="${barY}" width="${clampedW.toFixed(1)}" height="${barH}" rx="4" fill="${lang.color}"/>`;
       curX += clampedW + segGap;
       return rSvg;
     })
     .join("");
 
-  const colGap = 18;
-  const colW = (barW - colGap) / 2; // 154
+  const colGap = 16;
+  const colW = (barW - colGap) / 2; // 130
   const langRows = langs
     .map((lang, idx) => {
       const col = idx % 2;
       const row = Math.floor(idx / 2);
       const lx = barX + col * (colW + colGap);
-      const ly = 68 + row * 21.5;
+      const ly = 80 + row * 26;
       return `
-        <circle cx="${lx + 3.5}" cy="${ly - 3.2}" r="3.1" fill="${lang.color}"/>
-        ${textPath(lang.name, { x: lx + 12, y: ly, size: 10.5, weight: 500, fill: t.inkPrimary })}
-        ${textPath(lang.pctText, { x: lx + colW, y: ly, size: 10, weight: 600, anchor: "end", fill: t.inkSecondary })}`;
+        <circle cx="${lx + 4}" cy="${ly - 3.6}" r="3.6" fill="${lang.color}"/>
+        ${textPath(lang.name, { x: lx + 13, y: ly, size: 11.5, weight: 500, fill: t.inkPrimary })}
+        ${textPath(lang.pctText, { x: lx + colW, y: ly, size: 11, weight: 600, anchor: "end", fill: t.inkSecondary })}`;
     })
     .join("");
 
@@ -110,24 +110,27 @@ export function renderGithubBento(t, data) {
     </linearGradient>
   </defs>
 
+  <!-- Tile 1: Watch Activity Ring -->
   ${bentoTileFrame({ x: 0, y: 0, w: t1W, h: H, id, t })}
-  ${textPath("GITHUB RANK", { x: rCx, y: 25, size: 9, weight: 600, letterSpacing: 1.3, anchor: "middle", fill: t.inkTertiary })}
+  ${textPath("GITHUB RANK", { x: rCx, y: 30, size: 10, weight: 600, letterSpacing: 1.3, anchor: "middle", fill: t.inkTertiary })}
   <g transform="translate(${rCx}, ${rCy})">
-    <circle r="${r}" stroke="${t.trackBg}" stroke-width="7"/>
-    <circle r="${r}" stroke="url(#${id}-ring)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${dash} ${circ.toFixed(1)}" transform="rotate(-90)"/>
-    ${centeredTextPath(rankLevel, { cx: 0, cy: 0, size: 26, weight: 700, letterSpacing: -0.7, fill: `url(#${id}-title)` })}
+    <circle r="${r}" stroke="${t.trackBg}" stroke-width="8.5"/>
+    <circle r="${r}" stroke="url(#${id}-ring)" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="${dash} ${circ.toFixed(1)}" transform="rotate(-90)"/>
+    ${centeredTextPath(rankLevel, { cx: 0, cy: 0, size: 33, weight: 700, letterSpacing: -1, fill: `url(#${id}-title)` })}
   </g>
 
+  <!-- Tile 2: Velocity Grid -->
   ${bentoTileFrame({ x: t2X, y: 0, w: t2W, h: H, id, t })}
-  ${textPath("GITHUB ACTIVITY", { x: gridX, y: 25, size: 9, weight: 600, letterSpacing: 1.3, fill: t.inkTertiary })}
-  ${textPath(`${contribsVal} repos contributed`, { x: t2X + t2W - 20, y: 25, size: 9.5, weight: 500, anchor: "end", fill: t.inkTertiary })}
+  ${textPath("GITHUB ACTIVITY", { x: gridX, y: 30, size: 10, weight: 600, letterSpacing: 1.3, fill: t.inkTertiary })}
+  ${textPath(`${contribsVal} repos contributed`, { x: t2X + t2W - 22, y: 30, size: 10, weight: 500, anchor: "end", fill: t.inkTertiary })}
   ${cellsSvg}
 
+  <!-- Tile 3: Language Spectrum -->
   ${bentoTileFrame({ x: t3X, y: 0, w: t3W, h: H, id, t })}
-  ${textPath("LANGUAGES", { x: barX, y: 25, size: 9, weight: 600, letterSpacing: 1.3, fill: t.inkTertiary })}
-  ${textPath(`Top ${langs.length}`, { x: barX + barW, y: 25, size: 9.5, weight: 500, anchor: "end", fill: t.inkTertiary })}
+  ${textPath("LANGUAGES", { x: barX, y: 30, size: 10, weight: 600, letterSpacing: 1.3, fill: t.inkTertiary })}
+  ${textPath(`Top ${langs.length}`, { x: barX + barW, y: 30, size: 10, weight: 500, anchor: "end", fill: t.inkTertiary })}
 
-  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="3.5" fill="${t.trackBg}"/>
+  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="4.5" fill="${t.trackBg}"/>
   ${langSegs}
   ${langRows}
 </svg>

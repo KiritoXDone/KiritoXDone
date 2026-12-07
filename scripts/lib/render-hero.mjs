@@ -6,86 +6,153 @@ import {
 import { richTextPaths, textPath } from "./typography.mjs";
 
 /**
- * Refined Compact Apple Keynote Hero (920 x 142, rx=16)
- * Jewel-like typography + machined Apple Silicon Agent Core die with bus-trace signal flow.
+ * Compact Apple Keynote Hero (840 x 176, rx=22)
+ * Features an Apple Silicon "Agent Core" processor die with machined bus-trace signal photons
+ * and calm asynchronous 3x3 parallel compute core illumination.
  */
 export function renderHero(t, snapshot) {
   const W = CANVAS_W;
-  const H = 142;
+  const H = 176;
   const id = `hero-${t.name}`;
 
-  const cx = 824;
-  const cy = 83;
-  const chipSize = 54;
-  const chipHalf = chipSize / 2; // 27
+  const cx = 730;
+  const cy = 104;
+  const chipSize = 68;
+  const chipHalf = chipSize / 2; // 34
   const chipX = cx - chipHalf;
   const chipY = cy - chipHalf;
 
-  // 5 symmetric machined bus traces extending 17px from each chip edge
-  const offsets = [-14, -7, 0, 7, 14];
-  const traceLen = 17;
-  const tw = 1.15;
+  // 5 symmetric machined bus traces extending 22px from each of the 4 chip edges.
+  // Uses <rect> (non-zero bbox) instead of <line> so objectBoundingBox gradients always render.
+  const offsets = [-18, -9, 0, 9, 18];
+  const traceLen = 22;
+  const tw = 1.3;
 
   const topTraces = offsets
     .map(
       (o) =>
-        `<rect x="${(cx + o - tw / 2).toFixed(2)}" y="${chipY - traceLen}" width="${tw}" height="${traceLen}" rx="0.55" fill="url(#${id}-trace-up)"/>`
+        `<rect x="${(cx + o - tw / 2).toFixed(2)}" y="${chipY - traceLen}" width="${tw}" height="${traceLen}" rx="0.65" fill="url(#${id}-trace-up)"/>`
     )
     .join("");
   const botTraces = offsets
     .map(
       (o) =>
-        `<rect x="${(cx + o - tw / 2).toFixed(2)}" y="${chipY + chipSize}" width="${tw}" height="${traceLen}" rx="0.55" fill="url(#${id}-trace-down)"/>`
+        `<rect x="${(cx + o - tw / 2).toFixed(2)}" y="${chipY + chipSize}" width="${tw}" height="${traceLen}" rx="0.65" fill="url(#${id}-trace-down)"/>`
     )
     .join("");
   const leftTraces = offsets
     .map(
       (o) =>
-        `<rect x="${chipX - traceLen}" y="${(cy + o - tw / 2).toFixed(2)}" width="${traceLen}" height="${tw}" rx="0.55" fill="url(#${id}-trace-left)"/>`
+        `<rect x="${chipX - traceLen}" y="${(cy + o - tw / 2).toFixed(2)}" width="${traceLen}" height="${tw}" rx="0.65" fill="url(#${id}-trace-left)"/>`
     )
     .join("");
   const rightTraces = offsets
     .map(
       (o) =>
-        `<rect x="${chipX + chipSize}" y="${(cy + o - tw / 2).toFixed(2)}" width="${traceLen}" height="${tw}" rx="0.55" fill="url(#${id}-trace-right)"/>`
+        `<rect x="${chipX + chipSize}" y="${(cy + o - tw / 2).toFixed(2)}" width="${traceLen}" height="${tw}" rx="0.65" fill="url(#${id}-trace-right)"/>`
     )
     .join("");
 
+  // Subtle machined pin pads right where traces meet the titanium package
   const pinColor = t.name === "dark" ? "#8e8e93" : "#aeaeb2";
   const pins = [
-    ...offsets.map((o) => `<rect x="${cx + o - 1.25}" y="${chipY - 1.6}" width="2.5" height="2" rx="0.6" fill="${pinColor}" fill-opacity="0.45"/>`),
-    ...offsets.map((o) => `<rect x="${cx + o - 1.25}" y="${chipY + chipSize - 0.4}" width="2.5" height="2" rx="0.6" fill="${pinColor}" fill-opacity="0.45"/>`),
-    ...offsets.map((o) => `<rect x="${chipX - 1.6}" y="${cy + o - 1.25}" width="2" height="2.5" rx="0.6" fill="${pinColor}" fill-opacity="0.45"/>`),
-    ...offsets.map((o) => `<rect x="${chipX + chipSize - 0.4}" y="${cy + o - 1.25}" width="2" height="2.5" rx="0.6" fill="${pinColor}" fill-opacity="0.45"/>`),
+    ...offsets.map((o) => `<rect x="${cx + o - 1.5}" y="${chipY - 2}" width="3" height="2.4" rx="0.8" fill="${pinColor}" fill-opacity="0.45"/>`),
+    ...offsets.map((o) => `<rect x="${cx + o - 1.5}" y="${chipY + chipSize - 0.4}" width="3" height="2.4" rx="0.8" fill="${pinColor}" fill-opacity="0.45"/>`),
+    ...offsets.map((o) => `<rect x="${chipX - 2}" y="${cy + o - 1.5}" width="2.4" height="3" rx="0.8" fill="${pinColor}" fill-opacity="0.45"/>`),
+    ...offsets.map((o) => `<rect x="${chipX + chipSize - 0.4}" y="${cy + o - 1.5}" width="2.4" height="3" rx="0.8" fill="${pinColor}" fill-opacity="0.45"/>`),
   ].join("");
 
-  // Calm optical signal photons gliding along circuit traces
+  // Calm optical signal photons gliding along circuit traces (inward left/top, outward right/bottom)
   const photons = [
-    { axis: "x", from: chipX - traceLen, to: chipX - 5, fixed: cy - 7, w: 6.5, h: 1.7, dur: "2.8s", begin: "0s", color: t.accent },
-    { axis: "x", from: chipX - traceLen, to: chipX - 5, fixed: cy + 7, w: 6.5, h: 1.7, dur: "3.4s", begin: "1.3s", color: t.accentEnd },
-    { axis: "y", from: chipY - traceLen, to: chipY - 5, fixed: cx + 7, w: 1.7, h: 6.5, dur: "3.2s", begin: "0.7s", color: t.accentIris },
-    { axis: "x", from: chipX + chipSize, to: chipX + chipSize + traceLen - 5, fixed: cy, w: 6.5, h: 1.7, dur: "2.6s", begin: "0.4s", color: t.accent },
-    { axis: "x", from: chipX + chipSize, to: chipX + chipSize + traceLen - 5, fixed: cy - 14, w: 6.5, h: 1.7, dur: "3.8s", begin: "1.9s", color: t.accentEnd },
-    { axis: "y", from: chipY + chipSize, to: chipY + chipSize + traceLen - 5, fixed: cx - 7, w: 1.7, h: 6.5, dur: "3.3s", begin: "1.1s", color: t.accent },
+    // Left -> In (Context / Prompt)
+    {
+      axis: "x",
+      from: chipX - traceLen,
+      to: chipX - 6,
+      fixed: cy - 9,
+      w: 8,
+      h: 2,
+      dur: "2.8s",
+      begin: "0s",
+      color: t.accent,
+    },
+    {
+      axis: "x",
+      from: chipX - traceLen,
+      to: chipX - 6,
+      fixed: cy + 9,
+      w: 8,
+      h: 2,
+      dur: "3.4s",
+      begin: "1.3s",
+      color: t.accentEnd,
+    },
+    // Top -> In (Tools / MCP)
+    {
+      axis: "y",
+      from: chipY - traceLen,
+      to: chipY - 6,
+      fixed: cx + 9,
+      w: 2,
+      h: 8,
+      dur: "3.2s",
+      begin: "0.7s",
+      color: t.accentIris,
+    },
+    // Right -> Out (Code / Ship)
+    {
+      axis: "x",
+      from: chipX + chipSize,
+      to: chipX + chipSize + traceLen - 6,
+      fixed: cy,
+      w: 8,
+      h: 2,
+      dur: "2.6s",
+      begin: "0.4s",
+      color: t.accent,
+    },
+    {
+      axis: "x",
+      from: chipX + chipSize,
+      to: chipX + chipSize + traceLen - 6,
+      fixed: cy - 18,
+      w: 8,
+      h: 2,
+      dur: "3.8s",
+      begin: "1.9s",
+      color: t.accentEnd,
+    },
+    // Bottom -> Out (Verify / Telemetry)
+    {
+      axis: "y",
+      from: chipY + chipSize,
+      to: chipY + chipSize + traceLen - 6,
+      fixed: cx - 9,
+      w: 2,
+      h: 8,
+      dur: "3.3s",
+      begin: "1.1s",
+      color: t.accent,
+    },
   ]
     .map((p) => {
       if (p.axis === "x") {
-        return `<rect x="${p.from}" y="${(p.fixed - p.h / 2).toFixed(1)}" width="${p.w}" height="${p.h}" rx="0.85" fill="${p.color}" opacity="0">
+        return `<rect x="${p.from}" y="${(p.fixed - p.h / 2).toFixed(1)}" width="${p.w}" height="${p.h}" rx="1" fill="${p.color}" opacity="0">
           <animate attributeName="x" values="${p.from};${p.to}" dur="${p.dur}" begin="${p.begin}" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0.1 0.25 1"/>
           <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.18;0.78;1" dur="${p.dur}" begin="${p.begin}" repeatCount="indefinite"/>
         </rect>`;
       }
-      return `<rect x="${(p.fixed - p.w / 2).toFixed(1)}" y="${p.from}" width="${p.w}" height="${p.h}" rx="0.85" fill="${p.color}" opacity="0">
+      return `<rect x="${(p.fixed - p.w / 2).toFixed(1)}" y="${p.from}" width="${p.w}" height="${p.h}" rx="1" fill="${p.color}" opacity="0">
         <animate attributeName="y" values="${p.from};${p.to}" dur="${p.dur}" begin="${p.begin}" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0.1 0.25 1"/>
         <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.18;0.78;1" dur="${p.dur}" begin="${p.begin}" repeatCount="indefinite"/>
       </rect>`;
     })
     .join("");
 
-  // 3x3 Parallel Agent Compute Core Lattice (34x34 centered at cx, cy)
-  const cellSize = 9.5;
-  const cellGap = 2.8;
-  const gridTotal = cellSize * 3 + cellGap * 2; // 34.1
+  // 3x3 Parallel Agent Compute Core Grid inside the Silicon Die (42x42 centered at cx, cy)
+  const cellSize = 12;
+  const cellGap = 3.5;
+  const gridTotal = cellSize * 3 + cellGap * 2; // 43
   const gridStartX = cx - gridTotal / 2;
   const gridStartY = cy - gridTotal / 2;
 
@@ -108,13 +175,14 @@ export function renderHero(t, snapshot) {
       const baseOp = t.name === "dark" ? 0.08 : 0.06;
       const peakOp = t.name === "dark" ? cs.peak : +(cs.peak * 0.58).toFixed(2);
       return `
-        <rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="2.6" fill="${t.inkPrimary}" fill-opacity="${baseFillOpacity}" stroke="${t.border}" stroke-width="0.65"/>
-        <rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="2.6" fill="${cs.color}" fill-opacity="${baseOp}">
+        <rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3.2" fill="${t.inkPrimary}" fill-opacity="${baseFillOpacity}" stroke="${t.border}" stroke-width="0.75"/>
+        <rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3.2" fill="${cs.color}" fill-opacity="${baseOp}">
           <animate attributeName="fill-opacity" values="${baseOp};${peakOp};${baseOp}" dur="${cs.dur}" begin="${cs.begin}" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
         </rect>`;
     })
     .join("");
 
+  // Center core (1, 1) holds the breathing 4-point Agent Intelligence spark
   const midX = +(gridStartX + (cellSize + cellGap)).toFixed(1);
   const midY = +(gridStartY + (cellSize + cellGap)).toFixed(1);
 
@@ -122,8 +190,8 @@ export function renderHero(t, snapshot) {
   const topRight = syncLabel ? `@KiritoXDone  ·  ${syncLabel}` : "@KiritoXDone";
 
   const extraGlow = `
-    <ellipse cx="${cx}" cy="${cy}" rx="180" ry="110" fill="url(#${id}-glow-blue)"/>
-    <ellipse cx="${cx - 56}" cy="${cy + 16}" rx="135" ry="80" fill="url(#${id}-glow-iris)"/>`;
+    <ellipse cx="${cx}" cy="${cy}" rx="195" ry="130" fill="url(#${id}-glow-blue)"/>
+    <ellipse cx="${cx - 60}" cy="${cy + 20}" rx="145" ry="95" fill="url(#${id}-glow-iris)"/>`;
 
   const traceBaseOp = t.name === "dark" ? 0.34 : 0.24;
 
@@ -170,27 +238,28 @@ export function renderHero(t, snapshot) {
   ${bentoTileFrame({ x: 0, y: 0, w: W, h: H, id, t, extraFill: extraGlow })}
 
   <!-- Eyebrow -->
-  <circle cx="30" cy="25" r="5.8" fill="${t.accent}" fill-opacity="0.18">
-    <animate attributeName="r" values="4.4;7.4;4.4" dur="2.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+  <circle cx="36" cy="31" r="6.8" fill="${t.accent}" fill-opacity="0.18">
+    <animate attributeName="r" values="5.2;8.6;5.2" dur="2.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
     <animate attributeName="fill-opacity" values="0.24;0.05;0.24" dur="2.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
   </circle>
-  <circle cx="30" cy="25" r="2.6" fill="${t.accent}"/>
-  ${textPath("AGENT ENGINEER", { x: 42, y: 28.3, size: 9.5, weight: 600, letterSpacing: 1.5, fill: t.accent })}
-  ${textPath(topRight, { x: W - 26, y: 28.3, size: 10, weight: 500, anchor: "end", fill: t.inkTertiary })}
+  <circle cx="36" cy="31" r="3.1" fill="${t.accent}"/>
+  ${textPath("AGENT ENGINEER", { x: 50, y: 34.8, size: 10.5, weight: 600, letterSpacing: 1.55, fill: t.accent })}
+  ${textPath(topRight, { x: W - 32, y: 34.8, size: 11, weight: 500, anchor: "end", fill: t.inkTertiary })}
 
-  <!-- Refined Keynote Headline -->
-  ${textPath("KiritoXD.", { x: 26, y: 74, size: 35, weight: 700, letterSpacing: -1.15, fill: `url(#${id}-title)` })}
+  <!-- Monumental Headline -->
+  ${textPath("KiritoXD.", { x: 32, y: 92, size: 44, weight: 700, letterSpacing: -1.4, fill: `url(#${id}-title)` })}
   ${richTextPaths(
     [
-      { text: "Building coding agents", size: 15.5, weight: 600, letterSpacing: -0.25, fill: t.inkPrimary },
-      { text: " that reason, orchestrate, and ship.", size: 15.5, weight: 500, letterSpacing: -0.25, fill: t.inkSecondary },
+      { text: "Building coding agents", size: 18.5, weight: 600, letterSpacing: -0.32, fill: t.inkPrimary },
+      { text: " that reason, orchestrate, and ship.", size: 18.5, weight: 500, letterSpacing: -0.32, fill: t.inkSecondary },
     ],
-    { x: 27, y: 100 }
+    { x: 33, y: 124 }
   )}
-  ${textPath("Agent Harnesses · MCP · TypeScript · Python · Kotlin · Go · Cloudflare Workers", { x: 27, y: 122, size: 11, weight: 500, fill: t.inkTertiary })}
+  ${textPath("Agent Harnesses · MCP · TypeScript · Python · Kotlin · Go · Cloudflare Workers", { x: 33, y: 150, size: 12, weight: 500, fill: t.inkTertiary })}
 
   <!-- Right Sculptural Apple Silicon Agent Core Die -->
   <g aria-hidden="true">
+    <!-- 20 Symmetric Machined Bus Traces + Terminal Pins + Gliding Optical Photons -->
     ${topTraces}
     ${botTraces}
     ${leftTraces}
@@ -198,17 +267,24 @@ export function renderHero(t, snapshot) {
     ${pins}
     ${photons}
 
-    <rect x="${chipX - 4}" y="${chipY - 4}" width="${chipSize + 8}" height="${chipSize + 8}" rx="15.5" stroke="${t.inkPrimary}" stroke-opacity="${t.name === "dark" ? 0.08 : 0.07}" stroke-width="0.9"/>
-    <rect x="${chipX}" y="${chipY}" width="${chipSize}" height="${chipSize}" rx="12.5" fill="url(#${id}-die-fill)" stroke="${t.borderStrong}" stroke-width="0.95"/>
-    <rect x="${chipX + 0.5}" y="${chipY + 0.5}" width="${chipSize - 1}" height="${chipSize - 1}" rx="12" stroke="url(#${id}-prism)" stroke-width="1.05" stroke-opacity="0.38">
+    <!-- Subtle Outer Substrate Frame -->
+    <rect x="${chipX - 5}" y="${chipY - 5}" width="${chipSize + 10}" height="${chipSize + 10}" rx="19" stroke="${t.inkPrimary}" stroke-opacity="${t.name === "dark" ? 0.08 : 0.07}" stroke-width="1"/>
+
+    <!-- Machined Titanium Silicon Package -->
+    <rect x="${chipX}" y="${chipY}" width="${chipSize}" height="${chipSize}" rx="15.5" fill="url(#${id}-die-fill)" stroke="${t.borderStrong}" stroke-width="1"/>
+    <!-- Full Closed 360° Subtle Breathing Prism Rim -->
+    <rect x="${chipX + 0.5}" y="${chipY + 0.5}" width="${chipSize - 1}" height="${chipSize - 1}" rx="15" stroke="url(#${id}-prism)" stroke-width="1.2" stroke-opacity="0.38">
       <animate attributeName="stroke-opacity" values="0.20;0.62;0.20" dur="4.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
     </rect>
-    <line x1="${chipX + 11}" y1="${chipY + 1}" x2="${chipX + chipSize - 11}" y2="${chipY + 1}" stroke="#ffffff" stroke-opacity="${t.name === "dark" ? 0.24 : 0.9}" stroke-width="0.9"/>
+    <!-- Top Chamfer Specular Catch -->
+    <line x1="${chipX + 14}" y1="${chipY + 1}" x2="${chipX + chipSize - 14}" y2="${chipY + 1}" stroke="#ffffff" stroke-opacity="${t.name === "dark" ? 0.24 : 0.9}" stroke-width="1"/>
 
+    <!-- 3x3 Parallel Agent Compute Lattice -->
     ${outerCoresSvg}
 
-    <rect x="${midX}" y="${midY}" width="${cellSize}" height="${cellSize}" rx="2.6" fill="${t.accentPillBg}" stroke="url(#${id}-prism)" stroke-width="0.8"/>
-    <path d="M ${cx} ${cy - 3.4} C ${cx + 0.4} ${cy - 1} ${cx + 1} ${cy - 0.4} ${cx + 3.4} ${cy} C ${cx + 1} ${cy + 0.4} ${cx + 0.4} ${cy + 1} ${cx} ${cy + 3.4} C ${cx - 0.4} ${cy + 1} ${cx - 1} ${cy + 0.4} ${cx - 3.4} ${cy} C ${cx - 1} ${cy - 0.4} ${cx - 0.4} ${cy - 1} ${cx} ${cy - 3.4} Z" fill="url(#${id}-prism)">
+    <!-- Central Agent Orchestration Core -->
+    <rect x="${midX}" y="${midY}" width="${cellSize}" height="${cellSize}" rx="3.2" fill="${t.accentPillBg}" stroke="url(#${id}-prism)" stroke-width="0.9"/>
+    <path d="M ${cx} ${cy - 4.2} C ${cx + 0.5} ${cy - 1.3} ${cx + 1.3} ${cy - 0.5} ${cx + 4.2} ${cy} C ${cx + 1.3} ${cy + 0.5} ${cx + 0.5} ${cy + 1.3} ${cx} ${cy + 4.2} C ${cx - 0.5} ${cy + 1.3} ${cx - 1.3} ${cy + 0.5} ${cx - 4.2} ${cy} C ${cx - 1.3} ${cy - 0.5} ${cx - 0.5} ${cy - 1.3} ${cx} ${cy - 4.2} Z" fill="url(#${id}-prism)">
       <animate attributeName="opacity" values="0.72;1;0.72" dur="2.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
     </path>
   </g>

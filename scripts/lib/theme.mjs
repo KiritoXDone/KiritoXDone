@@ -4,9 +4,9 @@
  *   - Dark:  Space Black Titanium & Apple Intelligence Optical Prism (MacBook Pro M4 / Keynote)
  */
 
-export const CANVAS_W = 920;
-export const GUTTER = 10;
-export const RADIUS = 16;
+export const CANVAS_W = 840;
+export const GUTTER = 12;
+export const RADIUS = 22;
 
 export const THEMES = {
   light: {
