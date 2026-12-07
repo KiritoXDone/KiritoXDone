@@ -4,14 +4,9 @@
  *   - Dark:  Space Black Titanium & Apple Intelligence Optical Prism (MacBook Pro M4 / Keynote)
  */
 
-export const CANVAS_W = 840;
-export const GUTTER = 12;
-export const RADIUS = 22;
-
-export const FONT_DISPLAY =
-  "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif";
-export const FONT_TEXT =
-  "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif";
+export const CANVAS_W = 920;
+export const GUTTER = 10;
+export const RADIUS = 16;
 
 export const THEMES = {
   light: {
@@ -140,32 +135,4 @@ export function bentoTileFrame({ x, y, w, h, r = RADIUS, id, t, extraFill = "" }
       <line x1="${x + 24}" y1="${y + 1}" x2="${x + w - 24}" y2="${y + 1}" stroke="url(#${id}-chamfer)" stroke-width="1"/>
     </g>
     <rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="${r}" stroke="${t.border}" stroke-width="1"/>`;
-}
-
-/**
- * Character-aware proportional width estimator for SF Pro / Segoe UI labels.
- */
-export function measureLabelWidth(text, fontSize = 11.5) {
-  let units = 0;
-  for (const ch of String(text ?? "")) {
-    if ("ilI1tjfr.,:;!'| ".includes(ch)) {
-      units += 0.34;
-    } else if ("-()[]/".includes(ch)) {
-      units += 0.42;
-    } else if ("mwMW@%".includes(ch)) {
-      units += 0.84;
-    } else if (/[A-Z]/.test(ch)) {
-      units += 0.66;
-    } else {
-      units += 0.54;
-    }
-  }
-  return Math.round(units * fontSize);
-}
-
-/**
- * Clean proportional width estimator for pill sizing (balanced left/right padding).
- */
-export function estimatePillWidth(text, fontSize = 11, padX = 24) {
-  return Math.max(44, measureLabelWidth(text, fontSize) + padX);
 }
