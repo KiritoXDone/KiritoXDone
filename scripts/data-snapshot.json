@@ -1,11 +1,11 @@
 {
-  "syncedAt": "2026-12-06T06:16:39.487Z",
+  "syncedAt": "2026-12-07T02:45:24.767Z",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
   "ghfind": {
     "score": "Lv.87",
     "weeklyDelta": "↑8 wk",
     "tier": "Body Integ.",
-    "rankLine": "@kiritoxdone · Top 4.9% · #1,531 / 31,304",
+    "rankLine": "@kiritoxdone · Top 4.9% · #1,531 / 31,348",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -49,7 +49,7 @@
     "prRepos": [
       {
         "name": "pingdotgg/t3code",
-        "stars": "90k",
+        "stars": "91k",
         "prs": 10
       },
       {
@@ -75,12 +75,12 @@
       {
         "id": "commits",
         "label": "Total Commits",
-        "value": "2.2k"
+        "value": "2.5k"
       },
       {
         "id": "prs",
         "label": "Total PRs",
-        "value": "225"
+        "value": "226"
       },
       {
         "id": "issues",
@@ -90,34 +90,34 @@
       {
         "id": "contribs",
         "label": "Contributed To",
-        "value": "33"
+        "value": "35"
       }
     ],
     "rankLevel": "A+",
-    "rankProgress": 0.9180711610486891,
+    "rankProgress": 0.9241573033707866,
     "languages": [
       {
         "name": "C++",
-        "pctText": "54.9%",
-        "pct": 54.9,
+        "pctText": "55.6%",
+        "pct": 55.6,
         "color": "#f34b7d"
       },
       {
         "name": "Kotlin",
-        "pctText": "15.3%",
-        "pct": 15.3,
+        "pctText": "15.1%",
+        "pct": 15.1,
         "color": "#A97BFF"
       },
       {
         "name": "C",
-        "pctText": "13.4%",
-        "pct": 13.4,
+        "pctText": "13.2%",
+        "pct": 13.2,
         "color": "#555555"
       },
       {
         "name": "Python",
-        "pctText": "10.5%",
-        "pct": 10.5,
+        "pctText": "10.3%",
+        "pct": 10.3,
         "color": "#3572A5"
       },
       {
@@ -135,50 +135,46 @@
     ]
   },
   "tokens": {
-    "total": "18.49B",
-    "rank": "#358",
-    "cost": "$16,573.46",
-    "meta": "111d active · 4K sessions",
+    "total": "33.45B",
+    "rank": "#232",
+    "cost": "$31,794.55",
+    "meta": "114d active · 4.1K sessions",
     "breakdown": {
-      "input": "415.1M",
-      "output": "29.7M",
-      "cacheRead": "18.03B"
+      "input": "744.8M",
+      "output": "53.9M",
+      "cacheRead": "32.61B"
     },
-    "clients": "codex · antigravity-cli",
+    "clients": "codex · antigravity-cli · pi",
     "models": [
       {
         "name": "gpt-6-astra",
-        "pctText": "77.2%",
-        "pct": 77.2,
+        "pctText": "78.7%",
+        "pct": 78.7,
         "color": "#70a5fd"
       },
       {
-        "name": "gpt-6.2-sol",
-        "pctText": "3.3%",
-        "pct": 3.3,
+        "name": "gpt-5.6-sol",
+        "pctText": "15%",
+        "pct": 15,
         "color": "#bf91f3"
       },
       {
-        "name": "gpt-5.6-sol",
-        "pctText": "14.4%",
-        "pct": 14.4,
+        "name": "gpt-6.2-sol",
+        "pctText": "2.4%",
+        "pct": 2.4,
         "color": "#38bdae"
       },
       {
         "name": "gpt-6.1-terra",
-        "pctText": "1%",
-        "pct": 1,
+        "pctText": "1.1%",
+        "pct": 1.1,
         "color": "#f5b83d"
       }
     ],
-    "updated": "Updated Dec 5, 2026"
+    "updated": "Updated Dec 7, 2026"
   },
   "series": {
     "githubDaily": [
-      {
-        "date": "2026-09-08",
-        "count": 2
-      },
       {
         "date": "2026-09-09",
         "count": 2
@@ -529,85 +525,85 @@
       },
       {
         "date": "2026-12-05",
-        "count": 40
+        "count": 43
       },
       {
         "date": "2026-12-06",
+        "count": 37
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "tokensDaily": [
       {
-        "date": "2026-11-03",
-        "tokens": 211632412
-      },
-      {
-        "date": "2026-11-04",
-        "tokens": 245650673
-      },
-      {
         "date": "2026-11-05",
-        "tokens": 165308461
+        "tokens": 406397443
       },
       {
         "date": "2026-11-06",
-        "tokens": 9425441
+        "tokens": 55810144
       },
       {
         "date": "2026-11-07",
-        "tokens": 57939161
+        "tokens": 65634891
       },
       {
         "date": "2026-11-08",
-        "tokens": 378171284
+        "tokens": 556447096
       },
       {
         "date": "2026-11-09",
-        "tokens": 221412774
+        "tokens": 591776594
       },
       {
         "date": "2026-11-10",
-        "tokens": 407753217
+        "tokens": 600858186
       },
       {
         "date": "2026-11-11",
-        "tokens": 406108996
+        "tokens": 1010528156
       },
       {
         "date": "2026-11-12",
-        "tokens": 358384975
+        "tokens": 578161925
       },
       {
         "date": "2026-11-13",
-        "tokens": 357587614
+        "tokens": 968615394
       },
       {
         "date": "2026-11-14",
-        "tokens": 1012229787
+        "tokens": 1294493956
       },
       {
         "date": "2026-11-15",
-        "tokens": 443716283
+        "tokens": 1322396394
       },
       {
         "date": "2026-11-16",
-        "tokens": 355306438
+        "tokens": 782079899
       },
       {
         "date": "2026-11-17",
-        "tokens": 738479640
+        "tokens": 1066919238
       },
       {
         "date": "2026-11-18",
-        "tokens": 301395295
+        "tokens": 1148847596
       },
       {
         "date": "2026-11-19",
-        "tokens": 579335325
+        "tokens": 1214669938
       },
       {
         "date": "2026-11-20",
-        "tokens": 183551713
+        "tokens": 395951212
+      },
+      {
+        "date": "2026-11-21",
+        "tokens": 19167072
       },
       {
         "date": "2026-11-22",
@@ -615,11 +611,11 @@
       },
       {
         "date": "2026-11-23",
-        "tokens": 300486455
+        "tokens": 639094651
       },
       {
         "date": "2026-11-24",
-        "tokens": 497934083
+        "tokens": 713009113
       },
       {
         "date": "2026-11-25",
@@ -663,7 +659,11 @@
       },
       {
         "date": "2026-12-05",
-        "tokens": 277344387
+        "tokens": 391157169
+      },
+      {
+        "date": "2026-12-06",
+        "tokens": 122874223
       }
     ]
   }
