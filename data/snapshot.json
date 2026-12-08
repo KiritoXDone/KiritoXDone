@@ -1,18 +1,18 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-07T08:24:41.780Z",
+  "syncedAt": "2026-12-08T01:26:00.975Z",
   "tokens": {
-    "total": "33.45B",
+    "total": "33.8B",
     "rank": "#234",
-    "cost": "$31,794.55",
-    "meta": "114d active · 4.1K sessions",
-    "activeDays": "114d active",
-    "sessions": "4.1K sessions",
+    "cost": "$31,929.39",
+    "meta": "115d active · 4.2K sessions",
+    "activeDays": "115d active",
+    "sessions": "4.2K sessions",
     "breakdown": {
-      "input": "744.8M",
-      "output": "53.9M",
-      "cacheRead": "32.61B",
+      "input": "761.9M",
+      "output": "54.6M",
+      "cacheRead": "32.94B",
       "cacheSharePct": "97.5%"
     },
     "clients": [
@@ -23,8 +23,8 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 78.7,
-        "pctText": "78.7%",
+        "pct": 78.3,
+        "pctText": "78.3%",
         "color": "#70a5fd"
       },
       {
@@ -52,9 +52,9 @@
     "score": "Lv.87",
     "weeklyDelta": "↑8 wk",
     "tier": "Body Integ.",
-    "rankLine": "@kiritoxdone · Top 4.9% · #1,531 / 31,377",
+    "rankLine": "@kiritoxdone · Top 4.9% · #1,530 / 31,475",
     "topPct": "Top 4.9%",
-    "rankRatio": "#1,531 / 31,377",
+    "rankRatio": "#1,530 / 31,475",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -120,11 +120,11 @@
       },
       "commits": {
         "label": "Total Commits",
-        "value": "2.5k"
+        "value": "2.6k"
       },
       "prs": {
         "label": "Total PRs",
-        "value": "227"
+        "value": "228"
       },
       "issues": {
         "label": "Total Issues",
@@ -136,7 +136,7 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9250936329588015,
+    "rankProgress": 0.9279026217228464,
     "languages": [
       {
         "name": "C++",
