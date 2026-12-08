@@ -1,10 +1,10 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-08T01:26:00.975Z",
+  "syncedAt": "2026-12-08T17:46:42.664Z",
   "tokens": {
     "total": "33.8B",
-    "rank": "#234",
+    "rank": "#235",
     "cost": "$31,929.39",
     "meta": "115d active · 4.2K sessions",
     "activeDays": "115d active",
@@ -50,11 +50,11 @@
   },
   "ghfind": {
     "score": "Lv.87",
-    "weeklyDelta": "↑8 wk",
+    "weeklyDelta": "↑7 wk",
     "tier": "Body Integ.",
-    "rankLine": "@kiritoxdone · Top 4.9% · #1,530 / 31,475",
+    "rankLine": "@kiritoxdone · Top 4.9% · #1,532 / 31,517",
     "topPct": "Top 4.9%",
-    "rankRatio": "#1,530 / 31,475",
+    "rankRatio": "#1,532 / 31,517",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -120,11 +120,11 @@
       },
       "commits": {
         "label": "Total Commits",
-        "value": "2.6k"
+        "value": "2.7k"
       },
       "prs": {
         "label": "Total PRs",
-        "value": "228"
+        "value": "230"
       },
       "issues": {
         "label": "Total Issues",
@@ -132,28 +132,28 @@
       },
       "contribs": {
         "label": "Contributed To",
-        "value": "35"
+        "value": "36"
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9279026217228464,
+    "rankProgress": 0.9293071161048689,
     "languages": [
       {
         "name": "C++",
-        "pctText": "55.6%",
-        "pct": 55.6,
+        "pctText": "55.4%",
+        "pct": 55.4,
         "color": "#f34b7d"
       },
       {
         "name": "Kotlin",
-        "pctText": "15.1%",
-        "pct": 15.1,
+        "pctText": "15.4%",
+        "pct": 15.4,
         "color": "#A97BFF"
       },
       {
         "name": "C",
-        "pctText": "13.2%",
-        "pct": 13.2,
+        "pctText": "13.1%",
+        "pct": 13.1,
         "color": "#555555"
       },
       {
@@ -164,8 +164,8 @@
       },
       {
         "name": "TypeScript",
-        "pctText": "4.4%",
-        "pct": 4.4,
+        "pctText": "4.3%",
+        "pct": 4.3,
         "color": "#3178c6"
       },
       {
