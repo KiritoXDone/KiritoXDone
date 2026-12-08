@@ -1,4 +1,4 @@
-name: Sync Apple Bento Profile Telemetry
+name: Sync MD3 Bento Profile Telemetry
 
 on:
   schedule:
@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Fetch live card telemetry and render Apple Bento SVGs
+      - name: Fetch live card telemetry and render Material 3 Expressive Bento SVGs
         run: node scripts/sync.mjs
 
       - name: Commit updated snapshot and assets

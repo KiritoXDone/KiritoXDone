@@ -1,30 +1,25 @@
-import {
-  FONT_DISPLAY,
-  FONT_TEXT,
-  bentoTileDefs,
-  bentoTileFrame,
-  esc,
-} from "./theme.mjs";
+import { FONT_DISPLAY, FONT_TEXT, esc } from "./theme.mjs";
 
 /**
- * 4 Compact Apple Action Tiles (201 x 46, rx=14)
+ * 4 Material 3 Expressive Full-Stadium Action Pills (201 x 48, rx=24)
+ * Telegram (@kiritoxd) serves as the primary Filled CTA; secondary links use tonal surfaceHigh.
  */
 export const PILL_SPECS = [
   {
     id: "telegram",
     label: "Telegram",
     sub: "@kiritoxd",
-    accent: false,
+    accent: true,
     icon: (c) =>
-      `<path d="M 30.2 18.4 L 28.2 27.4 C 28.05 28.05 27.68 28.2 27.18 27.9 L 24.3 25.8 L 22.92 27.1 C 22.76 27.25 22.64 27.38 22.35 27.38 L 22.55 24.46 L 27.86 19.7 C 28.1 19.5 27.82 19.4 27.5 19.6 L 20.94 23.7 L 18.12 22.84 C 17.5 22.65 17.49 22.24 18.24 21.94 L 29.36 17.68 C 29.88 17.49 30.33 17.8 30.2 18.4 Z" fill="${c}"/>`,
+      `<path d="M 30.2 19.4 L 28.2 28.4 C 28.05 29.05 27.68 29.2 27.18 28.9 L 24.3 26.8 L 22.92 28.1 C 22.76 28.25 22.64 28.38 22.35 28.38 L 22.55 25.46 L 27.86 20.7 C 28.1 20.5 27.82 20.4 27.5 20.6 L 20.94 24.7 L 18.12 23.84 C 17.5 23.65 17.49 23.24 18.24 22.94 L 29.36 18.68 C 29.88 18.49 30.33 18.8 30.2 19.4 Z" fill="${c}"/>`,
   },
   {
     id: "tokens",
     label: "tokens.ci",
     sub: "AI Compute",
-    accent: true,
+    accent: false,
     icon: (c) =>
-      `<path d="M 24 16.8 C 24.65 20.7 26.3 22.35 30.2 23 C 26.3 23.65 24.65 25.3 24 29.2 C 23.35 25.3 21.7 23.65 17.8 23 C 21.7 22.35 23.35 20.7 24 16.8 Z" fill="${c}"/>`,
+      `<path d="M 24 17.5 C 24.7 21.5 26.4 23.2 30.4 24 C 26.4 24.8 24.7 26.5 24 30.5 C 23.3 26.5 21.6 24.8 17.6 24 C 21.6 23.2 23.3 21.5 24 17.5 Z" fill="${c}"/>`,
   },
   {
     id: "ghfind",
@@ -32,7 +27,7 @@ export const PILL_SPECS = [
     sub: "Dev Score",
     accent: false,
     icon: (c) =>
-      `<circle cx="22.8" cy="21.8" r="4.3" stroke="${c}" stroke-width="1.6"/><line x1="26" y1="25" x2="29.1" y2="28.1" stroke="${c}" stroke-width="1.7" stroke-linecap="round"/>`,
+      `<circle cx="22.8" cy="22.8" r="4.3" stroke="${c}" stroke-width="1.8"/><line x1="26" y1="26" x2="29.1" y2="29.1" stroke="${c}" stroke-width="1.9" stroke-linecap="round"/>`,
   },
   {
     id: "afdian",
@@ -40,28 +35,32 @@ export const PILL_SPECS = [
     sub: "Sponsor",
     accent: false,
     icon: (c) =>
-      `<path d="M 25.1 16.8 L 19.4 23.7 H 23.6 L 22.4 29.2 L 28.1 22.3 H 23.9 L 25.1 16.8 Z" fill="${c}"/>`,
+      `<path d="M 25.1 17.6 L 19.4 24.6 H 23.6 L 22.4 30.2 L 28.1 23.2 H 23.9 L 25.1 17.6 Z" fill="${c}"/>`,
   },
 ];
 
 export function renderPill(t, spec) {
   const W = 201;
-  const H = 46;
-  const id = `pill-${spec.id}-${t.name}`;
-  const iconColor = spec.accent ? t.accent : t.inkPrimary;
-  const badgeBg = spec.accent ? t.accentPillBg : t.neutralPillBg;
+  const H = 48;
+  const isPrimary = Boolean(spec.accent);
+
+  const bg = isPrimary ? t.primary : t.surfaceHigh;
+  const titleColor = isPrimary ? t.onPrimary : t.onSurface;
+  const subColor = isPrimary ? t.onPrimary : t.onSurfaceVariant;
+  const subOpacity = isPrimary ? "0.82" : "1";
+  const badgeBg = isPrimary ? t.onPrimary : t.secondaryContainer;
+  const badgeOpacity = isPrimary ? "0.18" : "1";
+  const iconColor = isPrimary ? t.onPrimary : t.onSecondaryContainer;
+  const arrowColor = isPrimary ? t.onPrimary : t.onSurfaceVariant;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" role="img" aria-label="${esc(`${spec.label} — ${spec.sub}`)}">
   <title>${esc(`${spec.label} (${spec.sub})`)}</title>
-  <defs>
-    ${bentoTileDefs(id, t)}
-  </defs>
-  ${bentoTileFrame({ x: 0, y: 0, w: W, h: H, r: 14, id, t })}
-  <rect x="10" y="9" width="28" height="28" rx="8" fill="${badgeBg}"/>
+  <rect x="0" y="0" width="${W}" height="${H}" rx="24" fill="${bg}"/>
+  <circle cx="24" cy="24" r="15" fill="${badgeBg}" fill-opacity="${badgeOpacity}"/>
   ${spec.icon(iconColor)}
-  <text x="48" y="21.5" font-family="${FONT_DISPLAY}" font-size="12.5" font-weight="600" letter-spacing="-0.15" fill="${t.inkPrimary}">${esc(spec.label)}</text>
-  <text x="48" y="35" font-family="${FONT_TEXT}" font-size="10" font-weight="500" fill="${t.inkTertiary}">${esc(spec.sub)}</text>
-  <path d="M ${W - 22} 26 L ${W - 15.8} 19.8 M ${W - 20.6} 19.8 H ${W - 15.8} V 24.6" stroke="${t.inkTertiary}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="22.5" font-family="${FONT_DISPLAY}" font-size="12.5" font-weight="700" fill="${titleColor}">${esc(spec.label)}</text>
+  <text x="48" y="36" font-family="${FONT_TEXT}" font-size="10" font-weight="500" fill="${subColor}" fill-opacity="${subOpacity}">${esc(spec.sub)}</text>
+  <path d="M ${W - 23} 27 L ${W - 16.5} 20.5 M ${W - 21.5} 20.5 H ${W - 16.5} V 25.5" stroke="${arrowColor}" stroke-opacity="0.78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 `;
 }

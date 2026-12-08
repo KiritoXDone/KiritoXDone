@@ -1,95 +1,96 @@
 /**
- * Apple Cupertino Dual-Theme Design Token System (840px Master Grid, rx=22 Bento).
- *   - Light: Ceramic Porcelain & Starlight Aluminum (Apple.com light pages)
- *   - Dark:  Space Black Titanium & Apple Intelligence Optical Prism (MacBook Pro M4 / Keynote)
+ * Material 3 Expressive Dual-Theme Design Token System (Dynamic Indigo Seed)
+ * 840px Master Bento Grid · Borderless Tonal Surface Hierarchy (rx=28 Extra Large).
+ *   - Light: Material You Indigo Tonal Surfaces on Pure GitHub Light Canvas
+ *   - Dark:  Material You Deep Indigo Tonal Surfaces on GitHub Dark Canvas
  */
 
 export const CANVAS_W = 840;
 export const GUTTER = 12;
-export const RADIUS = 22;
+export const RADIUS_XL = 28;
+export const RADIUS_LG = 18;
+export const RADIUS_MD = 14;
 
 export const FONT_DISPLAY =
-  "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif";
+  "'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif";
 export const FONT_TEXT =
-  "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif";
+  "'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif";
 
 export const THEMES = {
   light: {
     name: "light",
-    surfaceTop: "#f7f7f9",
-    surfaceBottom: "#f2f2f5",
-    surfaceSolid: "#f5f5f7",
-    wellBg: "#ffffff",
-    wellBorder: "#e8e8ed",
-    border: "#e5e5ea",
-    borderStrong: "#d2d2d7",
-    divider: "#dcdce2",
-    inkPrimary: "#1d1d1f",
-    inkSecondary: "#6e6e73",
-    inkTertiary: "#86868b",
-    titleGradStart: "#1d1d1f",
-    titleGradEnd: "#424245",
-    accent: "#0071e3",
-    accentMid: "#0a84ff",
-    accentEnd: "#32ade6",
-    accentIris: "#5856d6",
-    accentPillBg: "#e6f1fc",
-    accentPillBorder: "#cce3fa",
-    neutralPillBg: "#e9e9ee",
-    positive: "#1d7a36",
-    positiveBg: "#e3f5e8",
-    trackBg: "#e2e2e7",
-    topEdgeOpacity: 0.95,
-    studioBlueOpacity: 0.085,
-    studioIrisOpacity: 0.055,
-    ringOpacityOuter: 0.08,
-    ringOpacityMid: 0.14,
-    ringOpacityInner: 0.10,
-    medals: [
-      { bg: "#fdf2d5", border: "#f2d68d", text: "#9c6a00", star: "#d99400" },
-      { bg: "#edf0f5", border: "#d4dce6", text: "#4f5b6b", star: "#d99400" },
-      { bg: "#faece0", border: "#ecccb2", text: "#965322", star: "#d99400" },
-    ],
-    // Apple-calibrated categorical palette (System Blue, Indigo, Teal, Orange, Mint, Gray)
-    modelPalette: ["#0071e3", "#5856d6", "#00a3a6", "#ff9500", "#34c759", "#8e8e93"],
+    surface: "#FAF8FF",
+    surfaceLowest: "#FFFFFF",
+    surfaceLow: "#F2F3FA",
+    surfaceMid: "#ECEDF6",
+    surfaceHigh: "#E5E7F1",
+    surfaceHighest: "#DFE1EC",
+    primary: "#3B5BA9",
+    onPrimary: "#FFFFFF",
+    primaryContainer: "#DCE3FF",
+    onPrimaryContainer: "#001946",
+    secondary: "#565E71",
+    secondaryContainer: "#DAE2F9",
+    onSecondaryContainer: "#131C2B",
+    tertiary: "#006A6A",
+    tertiaryContainer: "#C2EFEA",
+    onTertiaryContainer: "#002020",
+    onSurface: "#1A1B21",
+    onSurfaceVariant: "#45464F",
+    outline: "#757780",
+    outlineVariant: "#C5C6D0",
+    // Harmonized M3 categorical palettes
+    modelPalette: ["#3B5BA9", "#745470", "#006A6A", "#9B5B14", "#4E6629", "#565E71"],
+    langPalette: ["#D84A73", "#7E57C2", "#607D8B", "#3B6FA0", "#2B74B9", "#B86E1D"],
+    langColors: {
+      "C++": "#D84A73",
+      Kotlin: "#7E57C2",
+      C: "#607D8B",
+      Python: "#3B6FA0",
+      TypeScript: "#2B74B9",
+      Java: "#B86E1D",
+      Go: "#00798C",
+      Rust: "#B55233",
+      JavaScript: "#B38600",
+      Shell: "#3E7A48",
+    },
   },
   dark: {
     name: "dark",
-    surfaceTop: "#1a1a1d",
-    surfaceBottom: "#141416",
-    surfaceSolid: "#161618",
-    wellBg: "#0f0f11",
-    wellBorder: "#26262a",
-    border: "#2c2c30",
-    borderStrong: "#3a3a40",
-    divider: "#2a2a2f",
-    inkPrimary: "#f5f5f7",
-    inkSecondary: "#a1a1a6",
-    inkTertiary: "#6e6e73",
-    titleGradStart: "#ffffff",
-    titleGradEnd: "#c7c7cc",
-    accent: "#2997ff",
-    accentMid: "#40a9ff",
-    accentEnd: "#64d2ff",
-    accentIris: "#bf5af2",
-    accentPillBg: "#112438",
-    accentPillBorder: "#1d3d5e",
-    neutralPillBg: "#242429",
-    positive: "#30d158",
-    positiveBg: "#11291a",
-    trackBg: "#27272c",
-    topEdgeOpacity: 0.15,
-    studioBlueOpacity: 0.14,
-    studioIrisOpacity: 0.09,
-    ringOpacityOuter: 0.10,
-    ringOpacityMid: 0.16,
-    ringOpacityInner: 0.12,
-    medals: [
-      { bg: "#2b2412", border: "#4d3e18", text: "#ffd60a", star: "#ffd60a" },
-      { bg: "#23252a", border: "#393d46", text: "#d1d5db", star: "#ffd60a" },
-      { bg: "#2b1f16", border: "#4a3322", text: "#ff9f0a", star: "#ffd60a" },
-    ],
-    modelPalette: ["#2997ff", "#bf5af2", "#5ac8fa", "#ff9f0a", "#30d158", "#8e8e93"],
+    surface: "#121318",
+    surfaceLowest: "#0D0E13",
+    surfaceLow: "#191B22",
+    surfaceMid: "#1F2129",
+    surfaceHigh: "#292B34",
+    surfaceHighest: "#343741",
+    primary: "#B2C5FF",
+    onPrimary: "#002C71",
+    primaryContainer: "#233B78",
+    onPrimaryContainer: "#DCE3FF",
+    secondary: "#BEC6DC",
+    secondaryContainer: "#3E4759",
+    onSecondaryContainer: "#DAE2F9",
+    tertiary: "#7AD6D2",
+    tertiaryContainer: "#134C4B",
+    onTertiaryContainer: "#C2EFEA",
+    onSurface: "#E3E2E9",
+    onSurfaceVariant: "#C4C6D0",
+    outline: "#8E9099",
+    outlineVariant: "#44464F",
+    modelPalette: ["#B2C5FF", "#E2BBDE", "#7AD6D2", "#F2BE78", "#B1D18A", "#BEC6DC"],
+    langPalette: ["#F47C9C", "#BFA2FF", "#90A4AE", "#6EA8DE", "#68B5FA", "#E6A254"],
+    langColors: {
+      "C++": "#F47C9C",
+      Kotlin: "#BFA2FF",
+      C: "#90A4AE",
+      Python: "#6EA8DE",
+      TypeScript: "#68B5FA",
+      Java: "#E6A254",
+      Go: "#67D0E0",
+      Rust: "#F09778",
+      JavaScript: "#F0CF65",
+      Shell: "#8ED095",
+    },
   },
 };
 
@@ -102,102 +103,64 @@ export function esc(s) {
 }
 
 /**
- * Shared machined Apple Bento Tile surface (vertical metallic gradient + top-edge specular chamfer + hairline rim).
+ * Smooth M3 Expressive scalloped "Cookie" path (MaterialShapes.Cookie12Sided / 8Sided).
  */
-export function bentoTileDefs(id, t) {
-  return `
-    <linearGradient id="${id}-surf" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${t.surfaceTop}"/>
-      <stop offset="100%" stop-color="${t.surfaceBottom}"/>
-    </linearGradient>
-    <linearGradient id="${id}-chamfer" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="22%" stop-color="#ffffff" stop-opacity="${t.topEdgeOpacity}"/>
-      <stop offset="78%" stop-color="#ffffff" stop-opacity="${t.topEdgeOpacity}"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="${id}-title" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${t.titleGradStart}"/>
-      <stop offset="100%" stop-color="${t.titleGradEnd}"/>
-    </linearGradient>
-    <linearGradient id="${id}-accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${t.accent}"/>
-      <stop offset="100%" stop-color="${t.accentEnd}"/>
-    </linearGradient>`;
-}
-
-export function bentoTileFrame({ x, y, w, h, r = RADIUS, id, t, extraFill = "" }) {
-  const clipId = `${id}-clip-${Math.round(x)}-${Math.round(y)}`;
-  return `
-    <defs>
-      <clipPath id="${clipId}">
-        <rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="${r}"/>
-      </clipPath>
-    </defs>
-    <g clip-path="url(#${clipId})">
-      <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-surf)"/>
-      ${extraFill}
-      <line x1="${x + 24}" y1="${y + 1}" x2="${x + w - 24}" y2="${y + 1}" stroke="url(#${id}-chamfer)" stroke-width="1"/>
-    </g>
-    <rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="${r}" stroke="${t.border}" stroke-width="1"/>`;
+export function cookiePath(cx, cy, radius, amp, lobes = 12, steps = 144) {
+  let d = "";
+  for (let i = 0; i < steps; i++) {
+    const a = (i / steps) * Math.PI * 2;
+    const r = radius + amp * Math.cos(lobes * a);
+    const x = cx + r * Math.cos(a);
+    const y = cy + r * Math.sin(a);
+    d += `${i === 0 ? "M" : "L"}${x.toFixed(2)} ${y.toFixed(2)} `;
+  }
+  return `${d}Z`;
 }
 
 /**
- * macOS Storage-style unified capsule spectrum bar.
- * Clips all segments inside one smooth rounded capsule with crisp straight interior seams
- * and a monotonic affine floor so tiny-share items never collapse into squished vertical dots.
+ * M3 Expressive Segmented Pill Bar:
+ * Each segment is an individually pill-rounded capsule separated by crisp M3 gaps,
+ * with a monotonic minimum floor so small-share items stay legible.
  */
-export function renderSpectrumBar({
-  id,
+export function renderM3SegmentedBar({
   x,
   y,
   w,
-  h = 8,
+  h = 10,
   items = [],
   trackBg,
-  seam = 2,
-  minBase = 8,
+  gap = 4,
+  minW = 12,
 }) {
-  const clipId = `${id}-bar-clip`;
   const r = +(h / 2).toFixed(1);
   if (!items.length) {
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${trackBg}"/>`;
   }
 
   const n = items.length;
-  const totalSeam = Math.max(0, n - 1) * seam;
-  const usableW = Math.max(0, w - totalSeam);
-  const base = Math.min(minBase, usableW / (n * 1.5));
-  const flexW = Math.max(0, usableW - n * base);
+  const totalGap = Math.max(0, n - 1) * gap;
+  const usable = Math.max(0, w - totalGap);
+  const base = Math.min(minW, usable / (n * 1.4));
+  const flex = Math.max(0, usable - n * base);
   const weights = items.map((it) => Math.max(0.01, Number(it.pct) || 0.01));
-  const sumW = weights.reduce((a, b) => a + b, 0) || 1;
+  const sum = weights.reduce((a, b) => a + b, 0) || 1;
 
-  let curX = x;
-  const segs = items
-    .map((item, idx) => {
-      const segW =
-        idx === n - 1
-          ? Math.max(0, x + w - curX)
-          : base + flexW * (weights[idx] / sumW);
-      const rect = `<rect x="${curX.toFixed(1)}" y="${y}" width="${segW.toFixed(1)}" height="${h}" fill="${item.color}"/>`;
-      curX += segW + seam;
-      return rect;
+  let cx = x;
+  return items
+    .map((it, i) => {
+      const sw =
+        i === n - 1
+          ? Math.max(h, x + w - cx)
+          : base + flex * (weights[i] / sum);
+      const seg = `<rect x="${cx.toFixed(1)}" y="${y}" width="${sw.toFixed(1)}" height="${h}" rx="${r}" fill="${it.color}"/>`;
+      cx += sw + gap;
+      return seg;
     })
     .join("");
-
-  return `
-    <defs>
-      <clipPath id="${clipId}">
-        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>
-      </clipPath>
-    </defs>
-    <g clip-path="url(#${clipId})">
-      ${segs}
-    </g>`;
 }
 
 /**
- * Character-aware proportional width estimator for SF Pro / Segoe UI labels.
+ * Character-aware proportional width estimator for Google Sans / Roboto labels.
  */
 export function measureLabelWidth(text, fontSize = 11.5) {
   let units = 0;
@@ -211,14 +174,14 @@ export function measureLabelWidth(text, fontSize = 11.5) {
     } else if (/[A-Z]/.test(ch)) {
       units += 0.66;
     } else {
-      units += 0.54;
+      units += 0.55;
     }
   }
   return Math.round(units * fontSize);
 }
 
 /**
- * Clean proportional width estimator for pill sizing (balanced left/right padding).
+ * Balanced proportional width estimator for M3 stadium pills.
  */
 export function estimatePillWidth(text, fontSize = 11, padX = 24) {
   return Math.max(44, measureLabelWidth(text, fontSize) + padX);

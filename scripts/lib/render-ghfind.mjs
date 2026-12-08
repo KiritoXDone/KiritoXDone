@@ -3,131 +3,147 @@ import {
   FONT_DISPLAY,
   FONT_TEXT,
   GUTTER,
-  bentoTileDefs,
-  bentoTileFrame,
+  RADIUS_XL,
   esc,
   estimatePillWidth,
+  measureLabelWidth,
 } from "./theme.mjs";
 
 /**
- * Compact Developer Impact 2-Tile Apple Bento (840 x 204)
- *   - Left Tile (368 x 204): Lv.87 + ↑8 wk + Body Integ. + crisp 2x3 Apple Health precision bars.
- *   - Right Tile (460 x 204): 84 merged PRs + core-code ratio bar + 3 Spotlight high-star repo rows.
+ * Material 3 Expressive Developer Impact 2-Tile Bento (840 x 210, rx=28)
+ *   - Left Tile (368 x 210): Score + weekly tertiaryContainer delta + tier badge + 2x3 tonal pill bars.
+ *   - Right Tile (460 x 210): Merged PRs + M3 linear progress indicator with gap & stop dot +
+ *     3 repo rows with #1 spotlighted in primaryContainer.
  */
 export function renderGhfindBento(t, data) {
   const W = CANVAS_W;
-  const H = 204;
-  const id = `ghf-${t.name}`;
+  const H = 210;
 
   const leftW = 368;
   const rightX = leftW + GUTTER; // 380
-  const rightW = W - rightX;     // 460
+  const rightW = W - rightX; // 460
 
   const score = data.score || "Lv.0";
   const tier = data.tier || "";
-  const tierW = tier ? estimatePillWidth(tier, 10.5) : 0;
+  const tierW = tier ? estimatePillWidth(tier, 10.5, 24) : 0;
   const tierX = leftW - 24 - tierW;
 
   const delta = data.weeklyDelta || "";
-  const deltaW = delta ? estimatePillWidth(delta, 10.5, 18) : 0;
-  const rankMeta = [data.topPct, data.rankRatio].filter(Boolean).join("  ·  ") || data.rankLine || "";
+  const deltaW = delta ? estimatePillWidth(delta, 10.5, 20) : 0;
+  const deltaX = score.length >= 6 ? 156 : 138;
+  const rankMeta =
+    [data.topPct, data.rankRatio].filter(Boolean).join(" · ") ||
+    data.rankLine ||
+    "";
 
-  // Compact 2x3 Apple Health segmented bars inside Left Tile
+  // 2x3 M3 Tonal Pill Bars
   const dims = (data.dimensions || []).slice(0, 6);
   const segCount = 6;
-  const segW = 11.5;
-  const segH = 6;
-  const segGap = 2.8;
-
   const dimsSvg = dims
     .map((dim, idx) => {
       const col = idx % 2;
       const row = Math.floor(idx / 2);
       const x = 24 + col * 164;
-      const y = 136 + row * 22;
-      const barStart = x + 68;
+      const y = 140 + row * 22;
+      const bx = x + 68;
       const segs = Array.from({ length: segCount }, (_, sIdx) => {
         const filled = sIdx < dim.filled;
-        const sx = barStart + sIdx * (segW + segGap);
-        return `<rect x="${sx.toFixed(1)}" y="${y - 6.8}" width="${segW}" height="${segH}" rx="3" fill="${filled ? t.accent : t.trackBg}"/>`;
+        const sx = bx + sIdx * 14.5;
+        return `<rect x="${sx.toFixed(1)}" y="${y - 7}" width="11.5" height="6.5" rx="3.25" fill="${filled ? t.primary : t.surfaceHighest}"/>`;
       }).join("");
       return `
-        <text x="${x}" y="${y}" font-family="${FONT_TEXT}" font-size="11" font-weight="500" fill="${t.inkSecondary}">${esc(dim.label)}</text>
-        ${segs}`;
+    <text x="${x}" y="${y}" font-family="${FONT_TEXT}" font-size="11" font-weight="500" fill="${t.onSurfaceVariant}">${esc(dim.label)}</text>
+    ${segs}`;
     })
     .join("");
 
-  // Right Tile: PR hero + compact Spotlight repo list
+  // Right Tile: PR hero + M3 Linear Progress Indicator (gap + stop dot) + Top 3 repos
   const prCount = data.prCount || "0";
   const corePct = typeof data.coreCodePct === "number" ? data.coreCodePct : 88;
   const popText = data.popularPrCount ? `${data.popularPrCount} popular` : "";
 
-  const rowX = rightX + 22;
-  const rowW = rightW - 44; // 416
-  const rowH = 29;
+  const rowX = rightX + 24;
+  const rowW = rightW - 48; // 412
 
   const meterX = rightX + 216;
-  const meterW = rightW - 238; // 222
-  const meterFillW = Math.round((Math.max(4, Math.min(100, corePct)) / 100) * meterW);
+  const meterW = rightW - 240; // 220
+  const clampedPct = Math.max(0.08, Math.min(0.92, corePct / 100));
+  const gapPx = 5;
+  const activeW = Math.max(10, Math.round(meterW * clampedPct) - gapPx / 2);
+  const inactX = meterX + activeW + gapPx;
+  const inactW = Math.max(8, meterX + meterW - inactX);
 
   const repos = (data.prRepos || []).slice(0, 3);
   const reposSvg = repos
     .map((repo, idx) => {
-      const ry = 88 + idx * (rowH + 6);
-      const medal = t.medals[idx] || t.medals[2];
+      const ry = 90 + idx * 36;
       const parts = String(repo.name || "").split("/");
       const owner = parts.length > 1 ? `${parts[0]}/` : "";
       const name = parts.length > 1 ? parts.slice(1).join("/") : repo.name;
+      const isTop = idx === 0;
+
+      const rowBg = isTop ? t.primaryContainer : t.surfaceLowest;
+      const rowOp = isTop ? "1" : "0.88";
+      const badgeBg = isTop ? t.primary : t.surfaceHigh;
+      const badgeFg = isTop ? t.onPrimary : t.onSurfaceVariant;
+      const ownerFg = isTop ? t.onPrimaryContainer : t.onSurfaceVariant;
+      const ownerOp = isTop ? "0.72" : "1";
+      const nameFg = isTop ? t.onPrimaryContainer : t.onSurface;
+      const starBg = isTop ? t.onPrimaryContainer : t.surfaceHigh;
+      const starBgOp = isTop ? "0.12" : "1";
+      const starFg = isTop ? t.onPrimaryContainer : t.onSurface;
+
+      const starLabel = `★ ${repo.stars || ""}`;
+      const starW = Math.max(54, measureLabelWidth(starLabel, 10.5) + 18);
+      const starX = rowX + rowW - starW - 6;
+
       return `
-        <rect x="${rowX + 0.5}" y="${ry + 0.5}" width="${rowW - 1}" height="${rowH - 1}" rx="9.5" fill="${t.wellBg}" stroke="${t.wellBorder}" stroke-width="1"/>
-        <rect x="${rowX + 7}" y="${ry + 5.5}" width="24" height="18" rx="6" fill="${medal.bg}" stroke="${medal.border}" stroke-width="0.8"/>
-        <text x="${rowX + 19}" y="${ry + 18}" text-anchor="middle" font-family="${FONT_TEXT}" font-size="9.5" font-weight="700" fill="${medal.text}">0${idx + 1}</text>
-        <text x="${rowX + 40}" y="${ry + 18.6}" font-family="${FONT_TEXT}" font-size="12" letter-spacing="-0.1"><tspan font-weight="500" fill="${t.inkTertiary}">${esc(owner)}</tspan><tspan font-weight="600" fill="${t.inkPrimary}">${esc(name)}</tspan></text>
-        <g transform="translate(${rowX + rowW - 54}, ${ry + 9})">
-          <path d="M5.5 0.5l1.48 3 3.31.48-2.4 2.34.57 3.3L5.5 8.06 2.54 9.62l.57-3.3L.71 3.98l3.31-.48z" fill="${medal.star}"/>
-        </g>
-        <text x="${rowX + rowW - 12}" y="${ry + 18.6}" text-anchor="end" font-family="${FONT_TEXT}" font-size="11.5" font-weight="600" fill="${t.inkPrimary}">${esc(repo.stars)}</text>`;
+    <rect x="${rowX}" y="${ry}" width="${rowW}" height="30" rx="15" fill="${rowBg}" fill-opacity="${rowOp}"/>
+    <rect x="${rowX + 5}" y="${ry + 4}" width="26" height="22" rx="11" fill="${badgeBg}"/>
+    <text x="${rowX + 18}" y="${ry + 18.5}" text-anchor="middle" font-family="${FONT_TEXT}" font-size="10" font-weight="700" fill="${badgeFg}">0${idx + 1}</text>
+    <text x="${rowX + 40}" y="${ry + 19}" font-family="${FONT_TEXT}" font-size="12" fill="${nameFg}"><tspan font-weight="500" fill="${ownerFg}" fill-opacity="${ownerOp}">${esc(owner)}</tspan><tspan font-weight="700">${esc(name)}</tspan></text>
+    <rect x="${starX}" y="${ry + 5}" width="${starW}" height="20" rx="10" fill="${starBg}" fill-opacity="${starBgOp}"/>
+    <text x="${(starX + starW / 2).toFixed(1)}" y="${ry + 18.5}" text-anchor="middle" font-family="${FONT_TEXT}" font-size="10.5" font-weight="700" fill="${starFg}">${esc(starLabel)}</text>`;
     })
     .join("");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" role="img" aria-label="Developer Impact — ${esc(score)}, ${esc(prCount)} merged PRs">
   <title>Developer Impact — ghfind.com</title>
-  <defs>
-    ${bentoTileDefs(id, t)}
-  </defs>
 
   <!-- Left Tile: Developer Score -->
-  ${bentoTileFrame({ x: 0, y: 0, w: leftW, h: H, id, t })}
-  <text x="24" y="31" font-family="${FONT_TEXT}" font-size="10" font-weight="600" letter-spacing="1.4" fill="${t.inkTertiary}">DEVELOPER SCORE</text>
+  <rect x="0" y="0" width="${leftW}" height="${H}" rx="${RADIUS_XL}" fill="${t.surfaceLow}"/>
+  <text x="24" y="33" font-family="${FONT_TEXT}" font-size="10.5" font-weight="700" letter-spacing="1" fill="${t.onSurfaceVariant}">DEVELOPER SCORE</text>
   ${
     tier
-      ? `<rect x="${tierX}" y="16" width="${tierW}" height="22" rx="11" fill="${t.accentPillBg}" stroke="${t.accentPillBorder}" stroke-width="1"/>
-         <text x="${tierX + tierW / 2}" y="30.6" text-anchor="middle" font-family="${FONT_TEXT}" font-size="10.5" font-weight="600" fill="${t.accent}">${esc(tier)}</text>`
+      ? `<rect x="${tierX}" y="17" width="${tierW}" height="24" rx="12" fill="${t.secondaryContainer}"/>
+  <text x="${(tierX + tierW / 2).toFixed(1)}" y="32.5" text-anchor="middle" font-family="${FONT_TEXT}" font-size="10.5" font-weight="700" fill="${t.onSecondaryContainer}">${esc(tier)}</text>`
       : ""
   }
 
-  <text x="23" y="83" font-family="${FONT_DISPLAY}" font-size="44" font-weight="700" letter-spacing="-1.8" fill="url(#${id}-title)">${esc(score)}</text>
+  <text x="23" y="85" font-family="${FONT_DISPLAY}" font-size="44" font-weight="700" letter-spacing="-1.6" fill="${t.onSurface}">${esc(score)}</text>
   ${
     delta
-      ? `<rect x="138" y="57" width="${deltaW}" height="21" rx="10.5" fill="${t.positiveBg}"/>
-         <text x="${138 + deltaW / 2}" y="71.3" text-anchor="middle" font-family="${FONT_TEXT}" font-size="10.5" font-weight="600" fill="${t.positive}">${esc(delta)}</text>`
+      ? `<rect x="${deltaX}" y="58" width="${deltaW}" height="23" rx="11.5" fill="${t.tertiaryContainer}"/>
+  <text x="${(deltaX + deltaW / 2).toFixed(1)}" y="73.2" text-anchor="middle" font-family="${FONT_TEXT}" font-size="10.5" font-weight="700" fill="${t.onTertiaryContainer}">${esc(delta)}</text>`
       : ""
   }
-  <text x="24" y="106" font-family="${FONT_TEXT}" font-size="11.5" font-weight="500" fill="${t.inkSecondary}">${esc(rankMeta)}</text>
-  <line x1="24" y1="118" x2="${leftW - 24}" y2="118" stroke="${t.divider}" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="24" y="109" font-family="${FONT_TEXT}" font-size="12" font-weight="500" fill="${t.onSurfaceVariant}">${esc(rankMeta)}</text>
   ${dimsSvg}
 
-  <!-- Right Tile: Open-Source PR Impact + Landed Projects -->
-  ${bentoTileFrame({ x: rightX, y: 0, w: rightW, h: H, id, t })}
-  <text x="${rowX}" y="31" font-family="${FONT_TEXT}" font-size="10" font-weight="600" letter-spacing="1.4" fill="${t.inkTertiary}">OPEN-SOURCE IMPACT</text>
-  <text x="${W - 22}" y="31" text-anchor="end" font-family="${FONT_TEXT}" font-size="10" font-weight="500" fill="${t.inkTertiary}">ghfind.com</text>
+  <!-- Right Tile: Open-Source PR Impact -->
+  <rect x="${rightX}" y="0" width="${rightW}" height="${H}" rx="${RADIUS_XL}" fill="${t.surfaceMid}"/>
+  <text x="${rowX}" y="33" font-family="${FONT_TEXT}" font-size="10.5" font-weight="700" letter-spacing="1" fill="${t.onSurfaceVariant}">OPEN-SOURCE IMPACT</text>
+  <text x="${W - 24}" y="33" text-anchor="end" font-family="${FONT_TEXT}" font-size="10.5" font-weight="600" fill="${t.outline}">ghfind.com</text>
 
-  <text x="${rowX - 1}" y="74" font-family="${FONT_DISPLAY}" font-size="38" font-weight="700" letter-spacing="-1.5" fill="url(#${id}-accent)">${esc(prCount)}<tspan dx="8" font-size="13.5" font-weight="500" letter-spacing="-0.1" fill="${t.inkSecondary}">merged PRs</tspan></text>
+  <text x="${rowX - 1}" y="75" font-family="${FONT_DISPLAY}" font-size="38" font-weight="700" letter-spacing="-1.4" fill="${t.primary}">${esc(prCount)}<tspan dx="8" font-size="13.5" font-weight="600" letter-spacing="0" fill="${t.onSurfaceVariant}">merged PRs</tspan></text>
 
-  <text x="${meterX}" y="58" font-family="${FONT_TEXT}" font-size="11" font-weight="600" fill="${t.inkPrimary}">${corePct}% core code</text>
-  <text x="${W - 22}" y="58" text-anchor="end" font-family="${FONT_TEXT}" font-size="10.5" font-weight="500" fill="${t.inkTertiary}">${esc(popText)}</text>
-  <rect x="${meterX}" y="67" width="${meterW}" height="7" rx="3.5" fill="${t.trackBg}"/>
-  <rect x="${meterX}" y="67" width="${meterFillW}" height="7" rx="3.5" fill="url(#${id}-accent)"/>
+  <text x="${meterX}" y="58" font-family="${FONT_TEXT}" font-size="11" font-weight="700" fill="${t.onSurface}">${corePct}% core code</text>
+  <text x="${W - 24}" y="58" text-anchor="end" font-family="${FONT_TEXT}" font-size="10.5" font-weight="500" fill="${t.onSurfaceVariant}">${esc(popText)}</text>
+
+  <!-- M3 Spec Linear Indicator with Gap & Stop Dot -->
+  <rect x="${meterX}" y="67" width="${activeW}" height="8" rx="4" fill="${t.primary}"/>
+  <rect x="${inactX}" y="67" width="${inactW}" height="8" rx="4" fill="${t.surfaceHighest}"/>
+  <circle cx="${meterX + meterW - 4}" cy="71" r="2.3" fill="${t.primary}"/>
 
   ${reposSvg}
 </svg>

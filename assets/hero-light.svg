@@ -1,169 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="176" viewBox="0 0 840 176" fill="none" role="img" aria-label="KiritoXD — Agent Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="180" viewBox="0 0 840 180" fill="none" role="img" aria-label="KiritoXD — Agent Engineer">
   <title>KiritoXD — Agent Engineer</title>
   <defs>
-    
-    <linearGradient id="hero-light-surf" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f7f7f9"/>
-      <stop offset="100%" stop-color="#f2f2f5"/>
-    </linearGradient>
-    <linearGradient id="hero-light-chamfer" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="78%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="hero-light-title" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1d1d1f"/>
-      <stop offset="100%" stop-color="#424245"/>
-    </linearGradient>
-    <linearGradient id="hero-light-accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0071e3"/>
-      <stop offset="100%" stop-color="#32ade6"/>
-    </linearGradient>
-    <radialGradient id="hero-light-glow-blue" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#0071e3" stop-opacity="0.085"/>
-      <stop offset="55%" stop-color="#0071e3" stop-opacity="0.024"/>
-      <stop offset="100%" stop-color="#0071e3" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="hero-light-glow-iris" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#5856d6" stop-opacity="0.055"/>
-      <stop offset="100%" stop-color="#5856d6" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="hero-light-prism" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0071e3"/>
-      <stop offset="55%" stop-color="#32ade6"/>
-      <stop offset="100%" stop-color="#5856d6"/>
-    </linearGradient>
-    <linearGradient id="hero-light-die-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#efeff4"/>
-    </linearGradient>
-    <linearGradient id="hero-light-trace-up" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0%" stop-color="#1d1d1f" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#1d1d1f" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="hero-light-trace-down" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1d1d1f" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#1d1d1f" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="hero-light-trace-left" x1="1" y1="0" x2="0" y2="0">
-      <stop offset="0%" stop-color="#1d1d1f" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#1d1d1f" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="hero-light-trace-right" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#1d1d1f" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#1d1d1f" stop-opacity="0"/>
-    </linearGradient>
+    <clipPath id="hero-light-clip">
+      <rect x="0" y="0" width="840" height="180" rx="28"/>
+    </clipPath>
   </defs>
 
-  
-    <defs>
-      <clipPath id="hero-light-clip-0-0">
-        <rect x="0.5" y="0.5" width="839" height="175" rx="22"/>
-      </clipPath>
-    </defs>
-    <g clip-path="url(#hero-light-clip-0-0)">
-      <rect x="0" y="0" width="840" height="176" fill="url(#hero-light-surf)"/>
-      
-    <ellipse cx="730" cy="104" rx="195" ry="130" fill="url(#hero-light-glow-blue)"/>
-    <ellipse cx="670" cy="124" rx="145" ry="95" fill="url(#hero-light-glow-iris)"/>
-      <line x1="24" y1="1" x2="816" y2="1" stroke="url(#hero-light-chamfer)" stroke-width="1"/>
-    </g>
-    <rect x="0.5" y="0.5" width="839" height="175" rx="22" stroke="#e5e5ea" stroke-width="1"/>
+  <!-- Borderless M3 Tonal Surface + Expressive Soft Geometry Backdrop -->
+  <g clip-path="url(#hero-light-clip)">
+    <rect x="0" y="0" width="840" height="180" fill="#F2F3FA"/>
+    <circle cx="748" cy="96" r="142" fill="#DCE3FF" fill-opacity="0.32"/>
+    <circle cx="640" cy="185" r="95" fill="#C2EFEA" fill-opacity="0.28"/>
+  </g>
 
-  <!-- Eyebrow -->
-  <circle cx="36" cy="31" r="6.8" fill="#0071e3" fill-opacity="0.18">
-    <animate attributeName="r" values="5.2;8.6;5.2" dur="2.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
-    <animate attributeName="fill-opacity" values="0.24;0.05;0.24" dur="2.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+  <!-- Top-left M3 Tonal Status Pill -->
+  <rect x="28" y="22" width="144" height="24" rx="12" fill="#DCE3FF"/>
+  <circle cx="43" cy="34" r="3.6" fill="#3B5BA9">
+    <animate attributeName="opacity" values="1;0.45;1" dur="2.6s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="36" cy="31" r="3.1" fill="#0071e3"/>
-  <text x="50" y="34.8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.65" fill="#0071e3">AGENT ENGINEER</text>
-  <text x="808" y="34.8" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="500" fill="#86868b">@KiritoXDone  ·  Synced Dec 7, 2026</text>
+  <text x="54" y="37.6" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#001946">AGENT ENGINEER</text>
 
-  <!-- Monumental Headline -->
-  <text x="32" y="92" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.6" fill="url(#hero-light-title)">KiritoXD.</text>
-  <text x="33" y="124" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="18.5" letter-spacing="-0.32"><tspan font-weight="600" fill="#1d1d1f">Building coding agents</tspan><tspan font-weight="500" fill="#6e6e73"> that reason, orchestrate, and ship.</tspan></text>
-  <text x="33" y="150" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="500" fill="#86868b">Agent Harnesses · MCP · TypeScript · Python · Kotlin · Go · Cloudflare Workers</text>
+  <!-- Top-right Sync Pill -->
+  <rect x="641" y="22" width="171" height="24" rx="12" fill="#E5E7F1"/>
+  <text x="726.5" y="37.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#45464F">@KiritoXDone · Dec 7, 2026</text>
 
-  <!-- Right Sculptural Apple Silicon Agent Core Die -->
+  <!-- Expressive Display Headline -->
+  <text x="28" y="95" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.4" fill="#1A1B21">KiritoXD<tspan fill="#3B5BA9">.</tspan></text>
+  <text x="29" y="122" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="16.5" font-weight="500" letter-spacing="-0.15" fill="#45464F"><tspan font-weight="600" fill="#1A1B21">Building coding agents</tspan> that reason, orchestrate, and ship.</text>
+
+  <!-- Bottom Tonal Stack Pills -->
+  
+    <rect x="28" y="138" width="102" height="24" rx="12" fill="#DAE2F9"/>
+    <text x="79.0" y="153.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#131C2B">Agent Harnesses</text>
+    <rect x="137" y="138" width="43" height="24" rx="12" fill="#E5E7F1"/>
+    <text x="158.5" y="153.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#45464F">MCP</text>
+    <rect x="187" y="138" width="105" height="24" rx="12" fill="#E5E7F1"/>
+    <text x="239.5" y="153.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#45464F">Kotlin / Compose</text>
+    <rect x="299" y="138" width="73" height="24" rx="12" fill="#E5E7F1"/>
+    <text x="335.5" y="153.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#45464F">TypeScript</text>
+    <rect x="379" y="138" width="54" height="24" rx="12" fill="#E5E7F1"/>
+    <text x="406.0" y="153.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#45464F">Python</text>
+    <rect x="440" y="138" width="33" height="24" rx="12" fill="#E5E7F1"/>
+    <text x="456.5" y="153.5" text-anchor="middle" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#45464F">Go</text>
+
+  <!-- Right M3 Expressive 12-Scallop Cookie Emblem ("Agent Core") -->
   <g aria-hidden="true">
-    <!-- 20 Symmetric Machined Bus Traces + Terminal Pins + Gliding Optical Photons -->
-    <rect x="711.35" y="48" width="1.3" height="22" rx="0.65" fill="url(#hero-light-trace-up)"/><rect x="720.35" y="48" width="1.3" height="22" rx="0.65" fill="url(#hero-light-trace-up)"/><rect x="729.35" y="48" width="1.3" height="22" rx="0.65" fill="url(#hero-light-trace-up)"/><rect x="738.35" y="48" width="1.3" height="22" rx="0.65" fill="url(#hero-light-trace-up)"/><rect x="747.35" y="48" width="1.3" height="22" rx="0.65" fill="url(#hero-light-trace-up)"/>
-    <rect x="711.35" y="138" width="1.3" height="22" rx="0.65" fill="url(#hero-light-trace-down)"/><rect x="720.35" y="138" width="1.3" height="22" rx="0.65" fill="url(#hero-light-trace-down)"/><rect x="729.35" y="138" width="1.3" height="22" rx="0.65" fill="url(#hero-light-trace-down)"/><rect x="738.35" y="138" width="1.3" height="22" rx="0.65" fill="url(#hero-light-trace-down)"/><rect x="747.35" y="138" width="1.3" height="22" rx="0.65" fill="url(#hero-light-trace-down)"/>
-    <rect x="674" y="85.35" width="22" height="1.3" rx="0.65" fill="url(#hero-light-trace-left)"/><rect x="674" y="94.35" width="22" height="1.3" rx="0.65" fill="url(#hero-light-trace-left)"/><rect x="674" y="103.35" width="22" height="1.3" rx="0.65" fill="url(#hero-light-trace-left)"/><rect x="674" y="112.35" width="22" height="1.3" rx="0.65" fill="url(#hero-light-trace-left)"/><rect x="674" y="121.35" width="22" height="1.3" rx="0.65" fill="url(#hero-light-trace-left)"/>
-    <rect x="764" y="85.35" width="22" height="1.3" rx="0.65" fill="url(#hero-light-trace-right)"/><rect x="764" y="94.35" width="22" height="1.3" rx="0.65" fill="url(#hero-light-trace-right)"/><rect x="764" y="103.35" width="22" height="1.3" rx="0.65" fill="url(#hero-light-trace-right)"/><rect x="764" y="112.35" width="22" height="1.3" rx="0.65" fill="url(#hero-light-trace-right)"/><rect x="764" y="121.35" width="22" height="1.3" rx="0.65" fill="url(#hero-light-trace-right)"/>
-    <rect x="710.5" y="68" width="3" height="2.4" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="719.5" y="68" width="3" height="2.4" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="728.5" y="68" width="3" height="2.4" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="737.5" y="68" width="3" height="2.4" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="746.5" y="68" width="3" height="2.4" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="710.5" y="137.6" width="3" height="2.4" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="719.5" y="137.6" width="3" height="2.4" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="728.5" y="137.6" width="3" height="2.4" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="737.5" y="137.6" width="3" height="2.4" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="746.5" y="137.6" width="3" height="2.4" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="694" y="84.5" width="2.4" height="3" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="694" y="93.5" width="2.4" height="3" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="694" y="102.5" width="2.4" height="3" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="694" y="111.5" width="2.4" height="3" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="694" y="120.5" width="2.4" height="3" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="763.6" y="84.5" width="2.4" height="3" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="763.6" y="93.5" width="2.4" height="3" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="763.6" y="102.5" width="2.4" height="3" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="763.6" y="111.5" width="2.4" height="3" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/><rect x="763.6" y="120.5" width="2.4" height="3" rx="0.8" fill="#aeaeb2" fill-opacity="0.45"/>
-    <rect x="674" y="94.0" width="8" height="2" rx="1" fill="#0071e3" opacity="0">
-          <animate attributeName="x" values="674;690" dur="2.8s" begin="0s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0.1 0.25 1"/>
-          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.18;0.78;1" dur="2.8s" begin="0s" repeatCount="indefinite"/>
-        </rect><rect x="674" y="112.0" width="8" height="2" rx="1" fill="#32ade6" opacity="0">
-          <animate attributeName="x" values="674;690" dur="3.4s" begin="1.3s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0.1 0.25 1"/>
-          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.18;0.78;1" dur="3.4s" begin="1.3s" repeatCount="indefinite"/>
-        </rect><rect x="738.0" y="48" width="2" height="8" rx="1" fill="#5856d6" opacity="0">
-        <animate attributeName="y" values="48;64" dur="3.2s" begin="0.7s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0.1 0.25 1"/>
-        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.18;0.78;1" dur="3.2s" begin="0.7s" repeatCount="indefinite"/>
-      </rect><rect x="764" y="103.0" width="8" height="2" rx="1" fill="#0071e3" opacity="0">
-          <animate attributeName="x" values="764;780" dur="2.6s" begin="0.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0.1 0.25 1"/>
-          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.18;0.78;1" dur="2.6s" begin="0.4s" repeatCount="indefinite"/>
-        </rect><rect x="764" y="85.0" width="8" height="2" rx="1" fill="#32ade6" opacity="0">
-          <animate attributeName="x" values="764;780" dur="3.8s" begin="1.9s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0.1 0.25 1"/>
-          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.18;0.78;1" dur="3.8s" begin="1.9s" repeatCount="indefinite"/>
-        </rect><rect x="720.0" y="138" width="2" height="8" rx="1" fill="#0071e3" opacity="0">
-        <animate attributeName="y" values="138;154" dur="3.3s" begin="1.1s" repeatCount="indefinite" calcMode="spline" keySplines="0.25 0.1 0.25 1"/>
-        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.18;0.78;1" dur="3.3s" begin="1.1s" repeatCount="indefinite"/>
-      </rect>
-
-    <!-- Subtle Outer Substrate Frame -->
-    <rect x="691" y="65" width="78" height="78" rx="19" stroke="#1d1d1f" stroke-opacity="0.07" stroke-width="1"/>
-
-    <!-- Machined Titanium Silicon Package -->
-    <rect x="696" y="70" width="68" height="68" rx="15.5" fill="url(#hero-light-die-fill)" stroke="#d2d2d7" stroke-width="1"/>
-    <!-- Full Closed 360° Subtle Breathing Prism Rim -->
-    <rect x="696.5" y="70.5" width="67" height="67" rx="15" stroke="url(#hero-light-prism)" stroke-width="1.2" stroke-opacity="0.38">
-      <animate attributeName="stroke-opacity" values="0.20;0.62;0.20" dur="4.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
-    </rect>
-    <!-- Top Chamfer Specular Catch -->
-    <line x1="710" y1="71" x2="750" y2="71" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1"/>
-
-    <!-- 3x3 Parallel Agent Compute Lattice -->
-    
-        <rect x="708.5" y="82.5" width="12" height="12" rx="3.2" fill="#1d1d1f" fill-opacity="0.045" stroke="#e5e5ea" stroke-width="0.75"/>
-        <rect x="708.5" y="82.5" width="12" height="12" rx="3.2" fill="#0071e3" fill-opacity="0.06">
-          <animate attributeName="fill-opacity" values="0.06;0.36;0.06" dur="3.6s" begin="0.0s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
-        </rect>
-        <rect x="724" y="82.5" width="12" height="12" rx="3.2" fill="#1d1d1f" fill-opacity="0.045" stroke="#e5e5ea" stroke-width="0.75"/>
-        <rect x="724" y="82.5" width="12" height="12" rx="3.2" fill="#32ade6" fill-opacity="0.06">
-          <animate attributeName="fill-opacity" values="0.06;0.28;0.06" dur="4.2s" begin="1.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
-        </rect>
-        <rect x="739.5" y="82.5" width="12" height="12" rx="3.2" fill="#1d1d1f" fill-opacity="0.045" stroke="#e5e5ea" stroke-width="0.75"/>
-        <rect x="739.5" y="82.5" width="12" height="12" rx="3.2" fill="#5856d6" fill-opacity="0.06">
-          <animate attributeName="fill-opacity" values="0.06;0.32;0.06" dur="3.4s" begin="2.0s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
-        </rect>
-        <rect x="708.5" y="98" width="12" height="12" rx="3.2" fill="#1d1d1f" fill-opacity="0.045" stroke="#e5e5ea" stroke-width="0.75"/>
-        <rect x="708.5" y="98" width="12" height="12" rx="3.2" fill="#32ade6" fill-opacity="0.06">
-          <animate attributeName="fill-opacity" values="0.06;0.3;0.06" dur="4.0s" begin="1.7s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
-        </rect>
-        <rect x="739.5" y="98" width="12" height="12" rx="3.2" fill="#1d1d1f" fill-opacity="0.045" stroke="#e5e5ea" stroke-width="0.75"/>
-        <rect x="739.5" y="98" width="12" height="12" rx="3.2" fill="#0071e3" fill-opacity="0.06">
-          <animate attributeName="fill-opacity" values="0.06;0.38;0.06" dur="3.2s" begin="0.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
-        </rect>
-        <rect x="708.5" y="113.5" width="12" height="12" rx="3.2" fill="#1d1d1f" fill-opacity="0.045" stroke="#e5e5ea" stroke-width="0.75"/>
-        <rect x="708.5" y="113.5" width="12" height="12" rx="3.2" fill="#5856d6" fill-opacity="0.06">
-          <animate attributeName="fill-opacity" values="0.06;0.28;0.06" dur="4.4s" begin="0.9s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
-        </rect>
-        <rect x="724" y="113.5" width="12" height="12" rx="3.2" fill="#1d1d1f" fill-opacity="0.045" stroke="#e5e5ea" stroke-width="0.75"/>
-        <rect x="724" y="113.5" width="12" height="12" rx="3.2" fill="#0071e3" fill-opacity="0.06">
-          <animate attributeName="fill-opacity" values="0.06;0.31;0.06" dur="3.8s" begin="2.3s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
-        </rect>
-        <rect x="739.5" y="113.5" width="12" height="12" rx="3.2" fill="#1d1d1f" fill-opacity="0.045" stroke="#e5e5ea" stroke-width="0.75"/>
-        <rect x="739.5" y="113.5" width="12" height="12" rx="3.2" fill="#32ade6" fill-opacity="0.06">
-          <animate attributeName="fill-opacity" values="0.06;0.34;0.06" dur="3.5s" begin="0.3s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
-        </rect>
-
-    <!-- Central Agent Orchestration Core -->
-    <rect x="724" y="98" width="12" height="12" rx="3.2" fill="#e6f1fc" stroke="url(#hero-light-prism)" stroke-width="0.9"/>
-    <path d="M 730 99.8 C 730.5 102.7 731.3 103.5 734.2 104 C 731.3 104.5 730.5 105.3 730 108.2 C 729.5 105.3 728.7 104.5 725.8 104 C 728.7 103.5 729.5 102.7 730 99.8 Z" fill="url(#hero-light-prism)">
-      <animate attributeName="opacity" values="0.72;1;0.72" dur="2.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+    <path d="M773.80 108.00 L773.24 110.15 L771.72 112.17 L769.61 114.00 L767.43 115.66 L765.70 117.24 L764.76 118.92 L764.73 120.84 L765.44 123.08 L766.50 125.60 L767.41 128.24 L767.72 130.76 L767.13 132.90 L765.57 134.48 L763.24 135.47 L760.49 136.00 L757.78 136.35 L755.49 136.85 L753.84 137.84 L752.85 139.49 L752.35 141.78 L752.00 144.49 L751.47 147.24 L750.48 149.57 L748.90 151.13 L746.76 151.72 L744.24 151.41 L741.60 150.50 L739.08 149.44 L736.84 148.73 L734.92 148.76 L733.24 149.70 L731.66 151.43 L730.00 153.61 L728.17 155.72 L726.15 157.24 L724.00 157.80 L721.85 157.24 L719.83 155.72 L718.00 153.61 L716.34 151.43 L714.76 149.70 L713.08 148.76 L711.16 148.73 L708.92 149.44 L706.40 150.50 L703.76 151.41 L701.24 151.72 L699.10 151.13 L697.52 149.57 L696.53 147.24 L696.00 144.49 L695.65 141.78 L695.15 139.49 L694.16 137.84 L692.51 136.85 L690.22 136.35 L687.51 136.00 L684.76 135.47 L682.43 134.48 L680.87 132.90 L680.28 130.76 L680.59 128.24 L681.50 125.60 L682.56 123.08 L683.27 120.84 L683.24 118.92 L682.30 117.24 L680.57 115.66 L678.39 114.00 L676.28 112.17 L674.76 110.15 L674.20 108.00 L674.76 105.85 L676.28 103.83 L678.39 102.00 L680.57 100.34 L682.30 98.76 L683.24 97.08 L683.27 95.16 L682.56 92.92 L681.50 90.40 L680.59 87.76 L680.28 85.24 L680.87 83.10 L682.43 81.52 L684.76 80.53 L687.51 80.00 L690.22 79.65 L692.51 79.15 L694.16 78.16 L695.15 76.51 L695.65 74.22 L696.00 71.51 L696.53 68.76 L697.52 66.43 L699.10 64.87 L701.24 64.28 L703.76 64.59 L706.40 65.50 L708.92 66.56 L711.16 67.27 L713.08 67.24 L714.76 66.30 L716.34 64.57 L718.00 62.39 L719.83 60.28 L721.85 58.76 L724.00 58.20 L726.15 58.76 L728.17 60.28 L730.00 62.39 L731.66 64.57 L733.24 66.30 L734.92 67.24 L736.84 67.27 L739.08 66.56 L741.60 65.50 L744.24 64.59 L746.76 64.28 L748.90 64.87 L750.48 66.43 L751.47 68.76 L752.00 71.51 L752.35 74.22 L752.85 76.51 L753.84 78.16 L755.49 79.15 L757.78 79.65 L760.49 80.00 L763.24 80.53 L765.57 81.52 L767.13 83.10 L767.72 85.24 L767.41 87.76 L766.50 90.40 L765.44 92.92 L764.73 95.16 L764.76 97.08 L765.70 98.76 L767.43 100.34 L769.61 102.00 L771.72 103.83 L773.24 105.85 Z" fill="#DCE3FF">
+      <animateTransform attributeName="transform" type="rotate" from="0 724 108" to="360 724 108" dur="48s" repeatCount="indefinite"/>
     </path>
+    <path d="M754.20 108.00 L754.04 109.31 L753.57 110.59 L752.85 111.80 L751.95 112.93 L750.96 113.98 L749.98 114.96 L749.10 115.91 L748.37 116.87 L747.84 117.87 L747.50 118.96 L747.34 120.15 L747.30 121.45 L747.29 122.84 L747.25 124.28 L747.09 125.71 L746.74 127.08 L746.17 128.31 L745.35 129.35 L744.31 130.17 L743.08 130.74 L741.71 131.09 L740.28 131.25 L738.84 131.29 L737.45 131.30 L736.15 131.34 L734.96 131.50 L733.87 131.84 L732.87 132.37 L731.91 133.10 L730.96 133.98 L729.98 134.96 L728.93 135.95 L727.80 136.85 L726.59 137.57 L725.31 138.04 L724.00 138.20 L722.69 138.04 L721.41 137.57 L720.20 136.85 L719.07 135.95 L718.02 134.96 L717.04 133.98 L716.09 133.10 L715.13 132.37 L714.13 131.84 L713.04 131.50 L711.85 131.34 L710.55 131.30 L709.16 131.29 L707.72 131.25 L706.29 131.09 L704.92 130.74 L703.69 130.17 L702.65 129.35 L701.83 128.31 L701.26 127.08 L700.91 125.71 L700.75 124.28 L700.71 122.84 L700.70 121.45 L700.66 120.15 L700.50 118.96 L700.16 117.87 L699.63 116.87 L698.90 115.91 L698.02 114.96 L697.04 113.98 L696.05 112.93 L695.15 111.80 L694.43 110.59 L693.96 109.31 L693.80 108.00 L693.96 106.69 L694.43 105.41 L695.15 104.20 L696.05 103.07 L697.04 102.02 L698.02 101.04 L698.90 100.09 L699.63 99.13 L700.16 98.13 L700.50 97.04 L700.66 95.85 L700.70 94.55 L700.71 93.16 L700.75 91.72 L700.91 90.29 L701.26 88.92 L701.83 87.69 L702.65 86.65 L703.69 85.83 L704.92 85.26 L706.29 84.91 L707.72 84.75 L709.16 84.71 L710.55 84.70 L711.85 84.66 L713.04 84.50 L714.13 84.16 L715.13 83.63 L716.09 82.90 L717.04 82.02 L718.02 81.04 L719.07 80.05 L720.20 79.15 L721.41 78.43 L722.69 77.96 L724.00 77.80 L725.31 77.96 L726.59 78.43 L727.80 79.15 L728.93 80.05 L729.98 81.04 L730.96 82.02 L731.91 82.90 L732.87 83.63 L733.87 84.16 L734.96 84.50 L736.15 84.66 L737.45 84.70 L738.84 84.71 L740.28 84.75 L741.71 84.91 L743.08 85.26 L744.31 85.83 L745.35 86.65 L746.17 87.69 L746.74 88.92 L747.09 90.29 L747.25 91.72 L747.29 93.16 L747.30 94.55 L747.34 95.85 L747.50 97.04 L747.84 98.13 L748.37 99.13 L749.10 100.09 L749.98 101.04 L750.96 102.02 L751.95 103.07 L752.85 104.20 L753.57 105.41 L754.04 106.69 Z" fill="#3B5BA9" fill-opacity="0.16">
+      <animateTransform attributeName="transform" type="rotate" from="360 724 108" to="0 724 108" dur="32s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="724" cy="108" r="20" fill="#3B5BA9"/>
+    <path d="M 724 98 C 725.4 105 727 106.6 734 108 C 727 109.4 725.4 111 724 118 C 722.6 111 721 109.4 714 108 C 721 106.6 722.6 105 724 98 Z" fill="#FFFFFF"/>
+    <rect x="662" y="76" width="17" height="9.5" rx="4.75" fill="#006A6A"/>
+    <circle cx="778" cy="84" r="5" fill="#565E71"/>
+    <rect x="766" y="138" width="21" height="9.5" rx="4.75" fill="#C2EFEA" stroke="#006A6A" stroke-width="1.5"/>
+    <circle cx="676" cy="142" r="4.2" fill="#3B5BA9" fill-opacity="0.55"/>
   </g>
 </svg>

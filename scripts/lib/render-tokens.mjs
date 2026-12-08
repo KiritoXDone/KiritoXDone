@@ -3,160 +3,146 @@ import {
   FONT_DISPLAY,
   FONT_TEXT,
   GUTTER,
-  bentoTileDefs,
-  bentoTileFrame,
+  RADIUS_LG,
+  RADIUS_XL,
   esc,
   estimatePillWidth,
   measureLabelWidth,
-  renderSpectrumBar,
+  renderM3SegmentedBar,
 } from "./theme.mjs";
 
 /**
- * Compact AI Agent Compute 2-Tile Apple Bento (840 x 214)
- *   - Left Tile (488 x 214): Massive 50px token figure, Global Rank pill, spend/sessions,
- *     and recessed 3-column Input / Output / Cache Read (+ efficiency badge) strip.
- *   - Right Tile (340 x 214): macOS Storage model mix bar + 4 aligned rows + active harness chips.
+ * Material 3 Expressive Agent Compute 2-Tile Bento (840 x 216, rx=28)
+ *   - Left Tile (488 x 216): Expressive primaryContainer hero card with filled primary
+ *     Global Rank badge and 3 nested surfaceLowest breakdown tiles (+ tertiaryContainer cache pill).
+ *   - Right Tile (340 x 216): surfaceLow Model Mix card with M3 segmented pill bar
+ *     and M3 Filter Chips (checkmark on primary harness).
  */
 export function renderTokensBento(t, data) {
   const W = CANVAS_W;
-  const H = 214;
-  const id = `tok-${t.name}`;
+  const H = 216;
 
   const leftW = 488;
   const rightX = leftW + GUTTER; // 500
-  const rightW = W - rightX;     // 340
+  const rightW = W - rightX; // 340
 
   const total = data.total || "0";
   const rankLabel = data.rank ? `Global ${data.rank}` : "";
-  const rankW = rankLabel ? estimatePillWidth(rankLabel, 11) : 0;
-  const rankX = leftW - 26 - rankW;
+  const rankW = rankLabel ? estimatePillWidth(rankLabel, 11, 24) : 0;
+  const rankX = leftW - 24 - rankW;
 
   const cost = data.cost || "";
-  const metaTail = [data.activeDays, data.sessions].filter(Boolean).join("  ·  ");
+  const metaTail = [data.activeDays, data.sessions].filter(Boolean).join(" · ");
 
   const input = data.breakdown?.input || "0";
   const output = data.breakdown?.output || "0";
   const cacheRead = data.breakdown?.cacheRead || "0";
   const cacheShare = data.breakdown?.cacheSharePct || "";
 
-  // Compact recessed 3-well tray inside Left Tile (y=134..192, h=58)
-  const wellY = 134;
+  const wellY = 136;
   const wellH = 58;
   const wells = [
-    { x: 26, w: 130, label: "INPUT", value: input, badge: "" },
-    { x: 166, w: 130, label: "OUTPUT", value: output, badge: "" },
-    { x: 306, w: 156, label: "CACHE READ", value: cacheRead, badge: cacheShare },
+    { x: 24, w: 132, label: "INPUT", value: input, badge: "" },
+    { x: 164, w: 132, label: "OUTPUT", value: output, badge: "" },
+    { x: 304, w: 160, label: "CACHE READ", value: cacheRead, badge: cacheShare },
   ];
 
   const wellsSvg = wells
     .map((w) => {
-      const badgeSvg = w.badge
-        ? `
-          <rect x="${w.x + w.w - 46}" y="${wellY + 9}" width="37" height="16" rx="8" fill="${t.positiveBg}"/>
-          <text x="${w.x + w.w - 27.5}" y="${wellY + 20.3}" text-anchor="middle" font-family="${FONT_TEXT}" font-size="9" font-weight="600" fill="${t.positive}">${esc(w.badge)}</text>`
-        : "";
+      let badgeSvg = "";
+      if (w.badge) {
+        const bw = Math.max(40, measureLabelWidth(w.badge, 9.5) + 14);
+        const bx = w.x + w.w - bw - 8;
+        badgeSvg = `
+      <rect x="${bx}" y="${wellY + 9}" width="${bw}" height="18" rx="9" fill="${t.tertiaryContainer}"/>
+      <text x="${(bx + bw / 2).toFixed(1)}" y="${wellY + 21.2}" text-anchor="middle" font-family="${FONT_TEXT}" font-size="9.5" font-weight="700" fill="${t.onTertiaryContainer}">${esc(w.badge)}</text>`;
+      }
       return `
-        <rect x="${w.x + 0.5}" y="${wellY + 0.5}" width="${w.w - 1}" height="${wellH - 1}" rx="12" fill="${t.wellBg}" stroke="${t.wellBorder}" stroke-width="1"/>
-        <text x="${w.x + 13}" y="${wellY + 20.5}" font-family="${FONT_TEXT}" font-size="9" font-weight="600" letter-spacing="1.05" fill="${t.inkTertiary}">${esc(w.label)}</text>
-        ${badgeSvg}
-        <text x="${w.x + 13}" y="${wellY + 45}" font-family="${FONT_DISPLAY}" font-size="19" font-weight="700" letter-spacing="-0.45" fill="${t.inkPrimary}">${esc(w.value)}</text>`;
+    <rect x="${w.x}" y="${wellY}" width="${w.w}" height="${wellH}" rx="${RADIUS_LG}" fill="${t.surfaceLowest}" fill-opacity="0.92"/>
+    <text x="${w.x + 14}" y="${wellY + 21}" font-family="${FONT_TEXT}" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="${t.onSurfaceVariant}">${esc(w.label)}</text>
+    ${badgeSvg}
+    <text x="${w.x + 14}" y="${wellY + 46}" font-family="${FONT_DISPLAY}" font-size="19.5" font-weight="700" letter-spacing="-0.4" fill="${t.onSurface}">${esc(w.value)}</text>`;
     })
     .join("");
 
-  // Right Tile: Model Mix + Harnesses
-  const barX = rightX + 22;
-  const barY = 48;
-  const barW = rightW - 44; // 296
-  const barH = 8;
+  // Right Tile: Model Mix + M3 Filter Chips
+  const barX = rightX + 24;
+  const barY = 50;
+  const barW = rightW - 48; // 292
 
   const models = (data.models || []).slice(0, 4);
-  const barItems = models.map((m, idx) => ({
-    pct: m.pct || 0,
-    color: t.modelPalette[idx % t.modelPalette.length],
-  }));
-  const spectrumBarSvg = renderSpectrumBar({
-    id,
+  const segBarSvg = renderM3SegmentedBar({
     x: barX,
     y: barY,
     w: barW,
-    h: barH,
-    items: barItems,
-    trackBg: t.trackBg,
-    seam: 2,
-    minBase: 9,
+    h: 10,
+    items: models.map((m, idx) => ({
+      pct: m.pct || 0,
+      color: t.modelPalette[idx % t.modelPalette.length],
+    })),
+    trackBg: t.surfaceHighest,
+    gap: 4,
+    minW: 12,
   });
 
   const modelRowsSvg = models
     .map((m, idx) => {
-      const ry = 78 + idx * 19.5;
+      const ry = 82 + idx * 20;
       const color = t.modelPalette[idx % t.modelPalette.length];
       return `
-        <circle cx="${barX + 4}" cy="${ry - 3.6}" r="3.6" fill="${color}"/>
-        <text x="${barX + 14}" y="${ry}" font-family="${FONT_TEXT}" font-size="11.5" font-weight="500" fill="${t.inkPrimary}">${esc(m.name)}</text>
-        <text x="${barX + barW}" y="${ry}" text-anchor="end" font-family="${FONT_TEXT}" font-size="11.5" font-weight="600" fill="${t.inkSecondary}">${esc(m.pctText)}</text>`;
+    <rect x="${barX}" y="${ry - 8.5}" width="10" height="10" rx="5" fill="${color}"/>
+    <text x="${barX + 18}" y="${ry}" font-family="${FONT_TEXT}" font-size="12" font-weight="500" fill="${t.onSurface}">${esc(m.name)}</text>
+    <text x="${barX + barW}" y="${ry}" text-anchor="end" font-family="${FONT_TEXT}" font-size="12" font-weight="700" fill="${t.onSurfaceVariant}">${esc(m.pctText)}</text>`;
     })
     .join("");
 
-  // Compact Active Harness Chips at bottom of Right Tile
   const clients = (data.clients || []).slice(0, 4);
   let chipX = barX;
   const chipY = 166;
   const chipsSvg = clients
     .map((client, idx) => {
-      const isPrimary = idx === 0;
-      const cw = Math.max(42, measureLabelWidth(client, 11) + 29);
+      const sel = idx === 0;
+      const cw = Math.max(44, measureLabelWidth(client, 11) + (sel ? 34 : 24));
       if (chipX + cw > W - 18) return "";
       const x = chipX;
-      chipX += cw + 7;
+      chipX += cw + 8;
+      if (sel) {
+        return `
+    <rect x="${x}" y="${chipY}" width="${cw}" height="28" rx="14" fill="${t.secondaryContainer}"/>
+    <path d="M ${x + 10} ${chipY + 14.5} L ${x + 13} ${chipY + 17.5} L ${x + 18.5} ${chipY + 11.2}" stroke="${t.onSecondaryContainer}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="${x + 23}" y="${chipY + 18}" font-family="${FONT_TEXT}" font-size="11" font-weight="600" fill="${t.onSecondaryContainer}">${esc(client)}</text>`;
+      }
       return `
-        <rect x="${x + 0.5}" y="${chipY + 0.5}" width="${cw - 1}" height="25" rx="8" fill="${t.wellBg}" stroke="${isPrimary ? t.accentPillBorder : t.wellBorder}" stroke-width="1"/>
-        <circle cx="${x + 10.5}" cy="${chipY + 13}" r="2.5" fill="${isPrimary ? t.accent : t.inkTertiary}"/>
-        <text x="${x + 19}" y="${chipY + 16.7}" font-family="${FONT_TEXT}" font-size="11" font-weight="600" fill="${t.inkPrimary}">${esc(client)}</text>`;
+    <rect x="${x}" y="${chipY}" width="${cw}" height="28" rx="14" fill="${t.surfaceHigh}"/>
+    <text x="${(x + cw / 2).toFixed(1)}" y="${chipY + 18}" text-anchor="middle" font-family="${FONT_TEXT}" font-size="11" font-weight="600" fill="${t.onSurfaceVariant}">${esc(client)}</text>`;
     })
     .join("");
 
-  const leftGlow = `
-    <ellipse cx="${leftW - 50}" cy="34" rx="195" ry="115" fill="url(#${id}-glow-blue)"/>
-    <ellipse cx="${leftW - 130}" cy="18" rx="135" ry="85" fill="url(#${id}-glow-iris)"/>`;
-
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" role="img" aria-label="Agent Compute — ${esc(total)} tokens, ${esc(rankLabel)}">
   <title>Agent Compute — tokens.ci</title>
-  <defs>
-    ${bentoTileDefs(id, t)}
-    <radialGradient id="${id}-glow-blue" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${t.accent}" stop-opacity="${t.studioBlueOpacity}"/>
-      <stop offset="100%" stop-color="${t.accent}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="${id}-glow-iris" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${t.accentIris}" stop-opacity="${t.studioIrisOpacity}"/>
-      <stop offset="100%" stop-color="${t.accentIris}" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
 
-  <!-- Tile A: Hero Compute -->
-  ${bentoTileFrame({ x: 0, y: 0, w: leftW, h: H, id, t, extraFill: leftGlow })}
-  <text x="26" y="31" font-family="${FONT_TEXT}" font-size="10" font-weight="600" letter-spacing="1.4" fill="${t.accent}">AGENT COMPUTE<tspan dx="8" font-weight="500" letter-spacing="0.2" fill="${t.inkTertiary}">·  tokens.ci</tspan></text>
+  <!-- Tile A: Expressive primaryContainer Hero Compute -->
+  <rect x="0" y="0" width="${leftW}" height="${H}" rx="${RADIUS_XL}" fill="${t.primaryContainer}"/>
+  <text x="24" y="33" font-family="${FONT_TEXT}" font-size="10.5" font-weight="700" letter-spacing="1" fill="${t.onPrimaryContainer}" fill-opacity="0.78">AGENT COMPUTE <tspan font-weight="500" letter-spacing="0.2" fill-opacity="0.65">· tokens.ci</tspan></text>
   ${
     rankLabel
-      ? `<rect x="${rankX}" y="16" width="${rankW}" height="22" rx="11" fill="${t.accentPillBg}" stroke="${t.accentPillBorder}" stroke-width="1"/>
-         <text x="${rankX + rankW / 2}" y="30.8" text-anchor="middle" font-family="${FONT_TEXT}" font-size="10.5" font-weight="600" fill="${t.accent}">${esc(rankLabel)}</text>`
+      ? `<rect x="${rankX}" y="17" width="${rankW}" height="24" rx="12" fill="${t.primary}"/>
+  <text x="${(rankX + rankW / 2).toFixed(1)}" y="32.6" text-anchor="middle" font-family="${FONT_TEXT}" font-size="11" font-weight="700" fill="${t.onPrimary}">${esc(rankLabel)}</text>`
       : ""
   }
 
-  <text x="25" y="90" font-family="${FONT_DISPLAY}" font-size="50" font-weight="700" letter-spacing="-2.1" fill="url(#${id}-title)">${esc(total)}<tspan dx="10" font-size="16" font-weight="500" letter-spacing="-0.2" fill="${t.inkSecondary}">tokens</tspan></text>
-  <text x="26" y="117" font-family="${FONT_TEXT}" font-size="12.5" font-weight="600" fill="${t.accent}">${esc(cost)}<tspan dx="8" font-weight="500" fill="${t.inkSecondary}">${metaTail ? `·  ${esc(metaTail)}` : ""}</tspan></text>
+  <text x="23" y="92" font-family="${FONT_DISPLAY}" font-size="50" font-weight="700" letter-spacing="-1.8" fill="${t.onPrimaryContainer}">${esc(total)}<tspan dx="10" font-size="16" font-weight="600" letter-spacing="0" fill-opacity="0.72">tokens</tspan></text>
+  <text x="25" y="119" font-family="${FONT_TEXT}" font-size="13" font-weight="700" fill="${t.onPrimaryContainer}">${esc(cost)}<tspan dx="8" font-weight="500" fill-opacity="0.75">${metaTail ? `· ${esc(metaTail)}` : ""}</tspan></text>
 
   ${wellsSvg}
 
-  <!-- Tile B: Model Mix + Harnesses -->
-  ${bentoTileFrame({ x: rightX, y: 0, w: rightW, h: H, id, t })}
-  <text x="${barX}" y="31" font-family="${FONT_TEXT}" font-size="10" font-weight="600" letter-spacing="1.4" fill="${t.inkTertiary}">MODEL MIX</text>
-  <text x="${barX + barW}" y="31" text-anchor="end" font-family="${FONT_TEXT}" font-size="10" font-weight="500" fill="${t.inkTertiary}">Top ${models.length}</text>
+  <!-- Tile B: Surface Container Low — Model Mix + Harnesses -->
+  <rect x="${rightX}" y="0" width="${rightW}" height="${H}" rx="${RADIUS_XL}" fill="${t.surfaceLow}"/>
+  <text x="${barX}" y="33" font-family="${FONT_TEXT}" font-size="10.5" font-weight="700" letter-spacing="1" fill="${t.onSurfaceVariant}">MODEL MIX</text>
+  <text x="${barX + barW}" y="33" text-anchor="end" font-family="${FONT_TEXT}" font-size="10.5" font-weight="600" fill="${t.outline}">Top ${models.length}</text>
 
-  ${spectrumBarSvg}
+  ${segBarSvg}
   ${modelRowsSvg}
-
-  <line x1="${barX}" y1="154" x2="${barX + barW}" y2="154" stroke="${t.divider}" stroke-opacity="0.6" stroke-width="1"/>
   ${chipsSvg}
 </svg>
 `;

@@ -1,122 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="162" viewBox="0 0 840 162" fill="none" role="img" aria-label="GitHub Overview — Rank A+, 2.6k commits">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="166" viewBox="0 0 840 166" fill="none" role="img" aria-label="GitHub Overview — Rank A+, 2.6k commits">
   <title>GitHub Overview — Stats &amp; Languages</title>
-  <defs>
-    
-    <linearGradient id="gh-dark-surf" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1a1a1d"/>
-      <stop offset="100%" stop-color="#141416"/>
-    </linearGradient>
-    <linearGradient id="gh-dark-chamfer" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.15"/>
-      <stop offset="78%" stop-color="#ffffff" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="gh-dark-title" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#c7c7cc"/>
-    </linearGradient>
-    <linearGradient id="gh-dark-accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#2997ff"/>
-      <stop offset="100%" stop-color="#64d2ff"/>
-    </linearGradient>
-    <linearGradient id="gh-dark-ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#2997ff"/>
-      <stop offset="100%" stop-color="#64d2ff"/>
-    </linearGradient>
-  </defs>
 
-  <!-- Tile 1: Watch Activity Ring -->
-  
-    <defs>
-      <clipPath id="gh-dark-clip-0-0">
-        <rect x="0.5" y="0.5" width="157" height="161" rx="22"/>
-      </clipPath>
-    </defs>
-    <g clip-path="url(#gh-dark-clip-0-0)">
-      <rect x="0" y="0" width="158" height="162" fill="url(#gh-dark-surf)"/>
-      
-      <line x1="24" y1="1" x2="134" y2="1" stroke="url(#gh-dark-chamfer)" stroke-width="1"/>
-    </g>
-    <rect x="0.5" y="0.5" width="157" height="161" rx="22" stroke="#2c2c30" stroke-width="1"/>
-  <text x="79" y="30" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#6e6e73">GITHUB RANK</text>
-  <g transform="translate(79, 94)">
-    <circle r="42" stroke="#27272c" stroke-width="8.5"/>
-    <circle r="42" stroke="url(#gh-dark-ring)" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="244.9 263.9" transform="rotate(-90)"/>
-    <text x="0" y="11" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.1" fill="url(#gh-dark-title)">A+</text>
+  <!-- Tile 1: Expressive tertiaryContainer Rank Card -->
+  <rect x="0" y="0" width="162" height="166" rx="28" fill="#134C4B"/>
+  <text x="81" y="32" text-anchor="middle" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#C2EFEA" fill-opacity="0.75">GITHUB RANK</text>
+  <g transform="translate(81, 96)">
+    <circle r="40" stroke="#C2EFEA" stroke-opacity="0.14" stroke-width="8.5"/>
+    <circle r="40" stroke="#7AD6D2" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="213.6 251.3" transform="rotate(-90)"/>
+    <circle cx="-18.2" cy="-35.6" r="3.4" fill="#7AD6D2"/>
+    <text x="0" y="11" text-anchor="middle" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="32" font-weight="700" letter-spacing="-1" fill="#C2EFEA">A+</text>
   </g>
 
-  <!-- Tile 2: Velocity Grid -->
+  <!-- Tile 2: GitHub Activity -->
+  <rect x="174" y="0" width="336" height="166" rx="28" fill="#191B22"/>
+  <text x="198" y="32" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1" fill="#C4C6D0">GITHUB ACTIVITY</text>
+  <text x="486" y="32" text-anchor="end" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#8E9099">35 repos</text>
   
-    <defs>
-      <clipPath id="gh-dark-clip-170-0">
-        <rect x="170.5" y="0.5" width="337" height="161" rx="22"/>
-      </clipPath>
-    </defs>
-    <g clip-path="url(#gh-dark-clip-170-0)">
-      <rect x="170" y="0" width="338" height="162" fill="url(#gh-dark-surf)"/>
-      
-      <line x1="194" y1="1" x2="484" y2="1" stroke="url(#gh-dark-chamfer)" stroke-width="1"/>
-    </g>
-    <rect x="170.5" y="0.5" width="337" height="161" rx="22" stroke="#2c2c30" stroke-width="1"/>
-  <text x="192" y="30" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#6e6e73">GITHUB ACTIVITY</text>
-  <text x="486" y="30" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="500" fill="#6e6e73">35 repos contributed</text>
-  
-        <rect x="192.5" y="44.5" width="142" height="45" rx="11" fill="#0f0f11" stroke="#26262a" stroke-width="1"/>
-        <text x="204" y="61.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1" fill="#6e6e73">COMMITS</text>
-        <text x="204" y="81.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.45" fill="#f5f5f7">2.6k</text>
-        <rect x="343.5" y="44.5" width="142" height="45" rx="11" fill="#0f0f11" stroke="#26262a" stroke-width="1"/>
-        <text x="355" y="61.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1" fill="#6e6e73">STARS</text>
-        <text x="355" y="81.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.45" fill="#f5f5f7">3k</text>
-        <rect x="192.5" y="98.5" width="142" height="45" rx="11" fill="#0f0f11" stroke="#26262a" stroke-width="1"/>
-        <text x="204" y="115.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1" fill="#6e6e73">PULL REQUESTS</text>
-        <text x="204" y="135.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.45" fill="#f5f5f7">228</text>
-        <rect x="343.5" y="98.5" width="142" height="45" rx="11" fill="#0f0f11" stroke="#26262a" stroke-width="1"/>
-        <text x="355" y="115.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1" fill="#6e6e73">ISSUES</text>
-        <text x="355" y="135.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.45" fill="#f5f5f7">111</text>
+    <rect x="198" y="46" width="140" height="48" rx="14" fill="#292B34"/>
+    <text x="211" y="64" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#C4C6D0">COMMITS</text>
+    <text x="211" y="85" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.4" fill="#E3E2E9">2.6k</text>
+    <rect x="346" y="46" width="140" height="48" rx="14" fill="#292B34"/>
+    <text x="359" y="64" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#C4C6D0">STARS</text>
+    <text x="359" y="85" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.4" fill="#E3E2E9">3k</text>
+    <rect x="198" y="102" width="140" height="48" rx="14" fill="#292B34"/>
+    <text x="211" y="120" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#C4C6D0">PULL REQUESTS</text>
+    <text x="211" y="141" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.4" fill="#E3E2E9">228</text>
+    <rect x="346" y="102" width="140" height="48" rx="14" fill="#292B34"/>
+    <text x="359" y="120" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#C4C6D0">ISSUES</text>
+    <text x="359" y="141" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.4" fill="#E3E2E9">111</text>
 
   <!-- Tile 3: Language Spectrum -->
-  
-    <defs>
-      <clipPath id="gh-dark-clip-520-0">
-        <rect x="520.5" y="0.5" width="319" height="161" rx="22"/>
-      </clipPath>
-    </defs>
-    <g clip-path="url(#gh-dark-clip-520-0)">
-      <rect x="520" y="0" width="320" height="162" fill="url(#gh-dark-surf)"/>
-      
-      <line x1="544" y1="1" x2="816" y2="1" stroke="url(#gh-dark-chamfer)" stroke-width="1"/>
-    </g>
-    <rect x="520.5" y="0.5" width="319" height="161" rx="22" stroke="#2c2c30" stroke-width="1"/>
-  <text x="542" y="30" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#6e6e73">LANGUAGES</text>
-  <text x="818" y="30" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="500" fill="#6e6e73">Top 6</text>
+  <rect x="522" y="0" width="318" height="166" rx="28" fill="#191B22"/>
+  <text x="546" y="32" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1" fill="#C4C6D0">LANGUAGES</text>
+  <text x="816" y="32" text-anchor="end" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#8E9099">Top 6</text>
 
+  <rect x="546.0" y="48" width="116.9" height="10" rx="5" fill="#F47C9C"/><rect x="666.4" y="48" width="39.0" height="10" rx="5" fill="#BFA2FF"/><rect x="709.0" y="48" width="35.4" height="10" rx="5" fill="#90A4AE"/><rect x="747.8" y="48" width="29.8" height="10" rx="5" fill="#6EA8DE"/><rect x="781.2" y="48" width="18.5" height="10" rx="5" fill="#68B5FA"/><rect x="803.1" y="48" width="12.9" height="10" rx="5" fill="#E6A254"/>
   
-    <defs>
-      <clipPath id="gh-dark-bar-clip">
-        <rect x="542" y="47" width="276" height="8" rx="4"/>
-      </clipPath>
-    </defs>
-    <g clip-path="url(#gh-dark-bar-clip)">
-      <rect x="542.0" y="47" width="129.1" height="8" fill="#f34b7d"/><rect x="673.1" y="47" width="40.9" height="8" fill="#A97BFF"/><rect x="716.0" y="47" width="36.7" height="8" fill="#555555"/><rect x="754.7" y="47" width="30.4" height="8" fill="#3572A5"/><rect x="787.2" y="47" width="17.6" height="8" fill="#3178c6"/><rect x="806.7" y="47" width="11.3" height="8" fill="#b07219"/>
-    </g>
-  
-        <circle cx="546" cy="76.4" r="3.6" fill="#f34b7d"/>
-        <text x="555" y="80" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#f5f5f7">C++</text>
-        <text x="672" y="80" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#a1a1a6">55.6%</text>
-        <circle cx="692" cy="76.4" r="3.6" fill="#A97BFF"/>
-        <text x="701" y="80" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#f5f5f7">Kotlin</text>
-        <text x="818" y="80" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#a1a1a6">15.1%</text>
-        <circle cx="546" cy="102.4" r="3.6" fill="#555555"/>
-        <text x="555" y="106" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#f5f5f7">C</text>
-        <text x="672" y="106" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#a1a1a6">13.2%</text>
-        <circle cx="692" cy="102.4" r="3.6" fill="#3572A5"/>
-        <text x="701" y="106" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#f5f5f7">Python</text>
-        <text x="818" y="106" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#a1a1a6">10.3%</text>
-        <circle cx="546" cy="128.4" r="3.6" fill="#3178c6"/>
-        <text x="555" y="132" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#f5f5f7">TypeScript</text>
-        <text x="672" y="132" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#a1a1a6">4.4%</text>
-        <circle cx="692" cy="128.4" r="3.6" fill="#b07219"/>
-        <text x="701" y="132" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#f5f5f7">Java</text>
-        <text x="818" y="132" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#a1a1a6">1.5%</text>
+    <rect x="546" y="74" width="9" height="9" rx="4.5" fill="#F47C9C"/>
+    <text x="561" y="82" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#E3E2E9">C++</text>
+    <text x="673.0" y="82" text-anchor="end" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="700" fill="#C4C6D0">55.6%</text>
+    <rect x="689" y="74" width="9" height="9" rx="4.5" fill="#BFA2FF"/>
+    <text x="704" y="82" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#E3E2E9">Kotlin</text>
+    <text x="816.0" y="82" text-anchor="end" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="700" fill="#C4C6D0">15.1%</text>
+    <rect x="546" y="100" width="9" height="9" rx="4.5" fill="#90A4AE"/>
+    <text x="561" y="108" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#E3E2E9">C</text>
+    <text x="673.0" y="108" text-anchor="end" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="700" fill="#C4C6D0">13.2%</text>
+    <rect x="689" y="100" width="9" height="9" rx="4.5" fill="#6EA8DE"/>
+    <text x="704" y="108" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#E3E2E9">Python</text>
+    <text x="816.0" y="108" text-anchor="end" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="700" fill="#C4C6D0">10.3%</text>
+    <rect x="546" y="126" width="9" height="9" rx="4.5" fill="#68B5FA"/>
+    <text x="561" y="134" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#E3E2E9">TypeScript</text>
+    <text x="673.0" y="134" text-anchor="end" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="700" fill="#C4C6D0">4.4%</text>
+    <rect x="689" y="126" width="9" height="9" rx="4.5" fill="#E6A254"/>
+    <text x="704" y="134" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#E3E2E9">Java</text>
+    <text x="816.0" y="134" text-anchor="end" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="700" fill="#C4C6D0">1.5%</text>
 </svg>

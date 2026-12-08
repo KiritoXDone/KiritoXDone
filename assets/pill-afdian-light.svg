@@ -1,41 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="201" height="46" viewBox="0 0 201 46" fill="none" role="img" aria-label="Afdian — Sponsor">
+<svg xmlns="http://www.w3.org/2000/svg" width="201" height="48" viewBox="0 0 201 48" fill="none" role="img" aria-label="Afdian — Sponsor">
   <title>Afdian (Sponsor)</title>
-  <defs>
-    
-    <linearGradient id="pill-afdian-light-surf" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f7f7f9"/>
-      <stop offset="100%" stop-color="#f2f2f5"/>
-    </linearGradient>
-    <linearGradient id="pill-afdian-light-chamfer" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="78%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="pill-afdian-light-title" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1d1d1f"/>
-      <stop offset="100%" stop-color="#424245"/>
-    </linearGradient>
-    <linearGradient id="pill-afdian-light-accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0071e3"/>
-      <stop offset="100%" stop-color="#32ade6"/>
-    </linearGradient>
-  </defs>
-  
-    <defs>
-      <clipPath id="pill-afdian-light-clip-0-0">
-        <rect x="0.5" y="0.5" width="200" height="45" rx="14"/>
-      </clipPath>
-    </defs>
-    <g clip-path="url(#pill-afdian-light-clip-0-0)">
-      <rect x="0" y="0" width="201" height="46" fill="url(#pill-afdian-light-surf)"/>
-      
-      <line x1="24" y1="1" x2="177" y2="1" stroke="url(#pill-afdian-light-chamfer)" stroke-width="1"/>
-    </g>
-    <rect x="0.5" y="0.5" width="200" height="45" rx="14" stroke="#e5e5ea" stroke-width="1"/>
-  <rect x="10" y="9" width="28" height="28" rx="8" fill="#e9e9ee"/>
-  <path d="M 25.1 16.8 L 19.4 23.7 H 23.6 L 22.4 29.2 L 28.1 22.3 H 23.9 L 25.1 16.8 Z" fill="#1d1d1f"/>
-  <text x="48" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600" letter-spacing="-0.15" fill="#1d1d1f">Afdian</text>
-  <text x="48" y="35" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="500" fill="#86868b">Sponsor</text>
-  <path d="M 179 26 L 185.2 19.8 M 180.4 19.8 H 185.2 V 24.6" stroke="#86868b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="0" y="0" width="201" height="48" rx="24" fill="#E5E7F1"/>
+  <circle cx="24" cy="24" r="15" fill="#DAE2F9" fill-opacity="1"/>
+  <path d="M 25.1 17.6 L 19.4 24.6 H 23.6 L 22.4 30.2 L 28.1 23.2 H 23.9 L 25.1 17.6 Z" fill="#131C2B"/>
+  <text x="48" y="22.5" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1A1B21">Afdian</text>
+  <text x="48" y="36" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="500" fill="#45464F" fill-opacity="1">Sponsor</text>
+  <path d="M 178 27 L 184.5 20.5 M 179.5 20.5 H 184.5 V 25.5" stroke="#45464F" stroke-opacity="0.78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

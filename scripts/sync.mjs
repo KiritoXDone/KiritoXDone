@@ -2,7 +2,7 @@
 /**
  * Fetches live telemetry SVGs from https://github-stats-extended-backend-sigma.vercel.app
  * (/api/tokens, /api/ghfind, /api/overview), parses structured metrics into data/snapshot.json,
- * and renders bespoke Apple Keynote Bento SVGs (Light & Dark) into assets/.
+ * and renders bespoke Material 3 Expressive Bento SVGs (Light & Dark) into assets/.
  *
  * Usage:
  *   node scripts/sync.mjs                 # Fetch live cards from Vercel backend & render all SVGs
@@ -179,7 +179,7 @@ function renderAllAssets(snapshot) {
     }
   }
 
-  console.log(`Rendered ${filesWritten.length} Apple Keynote Bento SVGs into ${ASSETS_DIR}`);
+  console.log(`Rendered ${filesWritten.length} Material 3 Expressive Bento SVGs into ${ASSETS_DIR}`);
 }
 
 async function main() {
