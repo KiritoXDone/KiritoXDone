@@ -1,44 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="216" viewBox="0 0 840 216" fill="none" role="img" aria-label="Agent Compute — 33.8B tokens, Global #235">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="216" viewBox="0 0 840 216" fill="none" role="img" aria-label="Agent Compute — 34.28B tokens, Global #231">
   <title>Agent Compute — tokens.ci</title>
 
   <!-- Tile A: Expressive primaryContainer Hero Compute -->
   <rect x="0" y="0" width="488" height="216" rx="28" fill="#233B78"/>
   <text x="24" y="33" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1" fill="#DCE3FF" fill-opacity="0.78">AGENT COMPUTE <tspan font-weight="500" letter-spacing="0.2" fill-opacity="0.65">· tokens.ci</tspan></text>
-  <rect x="379" y="17" width="85" height="24" rx="12" fill="#B2C5FF"/>
-  <text x="421.5" y="32.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="700" fill="#002C71">Global #235</text>
+  <rect x="381" y="17" width="83" height="24" rx="12" fill="#B2C5FF"/>
+  <text x="422.5" y="32.6" text-anchor="middle" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="700" fill="#002C71">Global #231</text>
 
-  <text x="23" y="92" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="50" font-weight="700" letter-spacing="-1.8" fill="#DCE3FF">33.8B<tspan dx="10" font-size="16" font-weight="600" letter-spacing="0" fill-opacity="0.72">tokens</tspan></text>
-  <text x="25" y="119" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#DCE3FF">$31,929.39<tspan dx="8" font-weight="500" fill-opacity="0.75">· 115d active · 4.2K sessions</tspan></text>
+  <text x="23" y="92" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="50" font-weight="700" letter-spacing="-1.8" fill="#DCE3FF">34.28B<tspan dx="10" font-size="16" font-weight="600" letter-spacing="0" fill-opacity="0.72">tokens</tspan></text>
+  <text x="25" y="119" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#DCE3FF">$32,134.76<tspan dx="8" font-weight="500" fill-opacity="0.75">· 116d active · 4.3K sessions</tspan></text>
 
   
     <rect x="24" y="136" width="132" height="58" rx="18" fill="#0D0E13" fill-opacity="0.92"/>
     <text x="38" y="157" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#C4C6D0">INPUT</text>
     
-    <text x="38" y="182" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.4" fill="#E3E2E9">761.9M</text>
+    <text x="38" y="182" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.4" fill="#E3E2E9">789.6M</text>
     <rect x="164" y="136" width="132" height="58" rx="18" fill="#0D0E13" fill-opacity="0.92"/>
     <text x="178" y="157" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#C4C6D0">OUTPUT</text>
     
-    <text x="178" y="182" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.4" fill="#E3E2E9">54.6M</text>
+    <text x="178" y="182" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.4" fill="#E3E2E9">55.7M</text>
     <rect x="304" y="136" width="160" height="58" rx="18" fill="#0D0E13" fill-opacity="0.92"/>
     <text x="318" y="157" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#C4C6D0">CACHE READ</text>
     
       <rect x="415" y="145" width="41" height="18" rx="9" fill="#134C4B"/>
-      <text x="435.5" y="157.2" text-anchor="middle" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#C2EFEA">97.5%</text>
-    <text x="318" y="182" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.4" fill="#E3E2E9">32.94B</text>
+      <text x="435.5" y="157.2" text-anchor="middle" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#C2EFEA">97.4%</text>
+    <text x="318" y="182" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.4" fill="#E3E2E9">33.39B</text>
 
   <!-- Tile B: Surface Container Low — Model Mix + Harnesses -->
   <rect x="500" y="0" width="340" height="216" rx="28" fill="#191B22"/>
   <text x="524" y="33" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1" fill="#C4C6D0">MODEL MIX</text>
   <text x="816" y="33" text-anchor="end" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#8E9099">Top 4</text>
 
-  <rect x="524.0" y="50" width="199.7" height="10" rx="5" fill="#B2C5FF"/><rect x="727.7" y="50" width="48.0" height="10" rx="5" fill="#E2BBDE"/><rect x="779.6" y="50" width="17.8" height="10" rx="5" fill="#7AD6D2"/><rect x="801.4" y="50" width="14.6" height="10" rx="5" fill="#F2BE78"/>
+  <rect x="524.0" y="50" width="199.6" height="10" rx="5" fill="#B2C5FF"/><rect x="727.6" y="50" width="47.9" height="10" rx="5" fill="#E2BBDE"/><rect x="779.6" y="50" width="17.8" height="10" rx="5" fill="#7AD6D2"/><rect x="801.3" y="50" width="14.7" height="10" rx="5" fill="#F2BE78"/>
   
     <rect x="524" y="73.5" width="10" height="10" rx="5" fill="#B2C5FF"/>
     <text x="542" y="82" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="500" fill="#E3E2E9">gpt-6-astra</text>
-    <text x="816" y="82" text-anchor="end" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" fill="#C4C6D0">78.3%</text>
+    <text x="816" y="82" text-anchor="end" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" fill="#C4C6D0">77.8%</text>
     <rect x="524" y="93.5" width="10" height="10" rx="5" fill="#E2BBDE"/>
     <text x="542" y="102" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="500" fill="#E3E2E9">gpt-5.6-sol</text>
-    <text x="816" y="102" text-anchor="end" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" fill="#C4C6D0">15.0%</text>
+    <text x="816" y="102" text-anchor="end" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" fill="#C4C6D0">14.9%</text>
     <rect x="524" y="113.5" width="10" height="10" rx="5" fill="#7AD6D2"/>
     <text x="542" y="122" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="500" fill="#E3E2E9">gpt-6.2-sol</text>
     <text x="816" y="122" text-anchor="end" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" fill="#C4C6D0">2.4%</text>

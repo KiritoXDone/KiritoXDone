@@ -1,19 +1,19 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-08T17:46:42.664Z",
+  "syncedAt": "2026-12-09T03:21:02.011Z",
   "tokens": {
-    "total": "33.8B",
-    "rank": "#235",
-    "cost": "$31,929.39",
-    "meta": "115d active · 4.2K sessions",
-    "activeDays": "115d active",
-    "sessions": "4.2K sessions",
+    "total": "34.28B",
+    "rank": "#231",
+    "cost": "$32,134.76",
+    "meta": "116d active · 4.3K sessions",
+    "activeDays": "116d active",
+    "sessions": "4.3K sessions",
     "breakdown": {
-      "input": "761.9M",
-      "output": "54.6M",
-      "cacheRead": "32.94B",
-      "cacheSharePct": "97.5%"
+      "input": "789.6M",
+      "output": "55.7M",
+      "cacheRead": "33.39B",
+      "cacheSharePct": "97.4%"
     },
     "clients": [
       "codex",
@@ -23,14 +23,14 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 78.3,
-        "pctText": "78.3%",
+        "pct": 77.8,
+        "pctText": "77.8%",
         "color": "#70a5fd"
       },
       {
         "name": "gpt-5.6-sol",
-        "pct": 15,
-        "pctText": "15.0%",
+        "pct": 14.9,
+        "pctText": "14.9%",
         "color": "#bf91f3"
       },
       {
@@ -46,15 +46,15 @@
         "color": "#f5b83d"
       }
     ],
-    "updated": "Dec 7, 2026"
+    "updated": "Dec 8, 2026"
   },
   "ghfind": {
     "score": "Lv.87",
     "weeklyDelta": "↑7 wk",
     "tier": "Body Integ.",
-    "rankLine": "@kiritoxdone · Top 4.9% · #1,532 / 31,517",
+    "rankLine": "@kiritoxdone · Top 4.9% · #1,529 / 31,534",
     "topPct": "Top 4.9%",
-    "rankRatio": "#1,532 / 31,517",
+    "rankRatio": "#1,529 / 31,534",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -120,15 +120,15 @@
       },
       "commits": {
         "label": "Total Commits",
-        "value": "2.7k"
+        "value": "2.8k"
       },
       "prs": {
         "label": "Total PRs",
-        "value": "230"
+        "value": "231"
       },
       "issues": {
         "label": "Total Issues",
-        "value": "111"
+        "value": "112"
       },
       "contribs": {
         "label": "Contributed To",
@@ -136,7 +136,7 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9293071161048689,
+    "rankProgress": 0.9307116104868914,
     "languages": [
       {
         "name": "C++",
