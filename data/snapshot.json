@@ -1,19 +1,19 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-09T13:57:58.542Z",
+  "syncedAt": "2026-12-09T20:05:15.599Z",
   "tokens": {
-    "total": "34.28B",
-    "rank": "#237",
-    "cost": "$32,134.76",
-    "meta": "116d active · 4.3K sessions",
-    "activeDays": "116d active",
-    "sessions": "4.3K sessions",
+    "total": "35.06B",
+    "rank": "#235",
+    "cost": "$32,462.94",
+    "meta": "117d active · 4.5K sessions",
+    "activeDays": "117d active",
+    "sessions": "4.5K sessions",
     "breakdown": {
-      "input": "789.6M",
-      "output": "55.7M",
-      "cacheRead": "33.39B",
-      "cacheSharePct": "97.4%"
+      "input": "826.6M",
+      "output": "57.6M",
+      "cacheRead": "34.13B",
+      "cacheSharePct": "97.3%"
     },
     "clients": [
       "codex",
@@ -23,14 +23,14 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 77.8,
-        "pctText": "77.8%",
+        "pct": 77,
+        "pctText": "77.0%",
         "color": "#70a5fd"
       },
       {
         "name": "gpt-5.6-sol",
-        "pct": 14.9,
-        "pctText": "14.9%",
+        "pct": 14.7,
+        "pctText": "14.7%",
         "color": "#bf91f3"
       },
       {
@@ -41,20 +41,20 @@
       },
       {
         "name": "gpt-6.1-terra",
-        "pct": 1.1,
-        "pctText": "1.1%",
+        "pct": 1,
+        "pctText": "1.0%",
         "color": "#f5b83d"
       }
     ],
-    "updated": "Dec 8, 2026"
+    "updated": "Dec 9, 2026"
   },
   "ghfind": {
     "score": "Lv.87",
-    "weeklyDelta": "↑7 wk",
+    "weeklyDelta": "↑3 wk",
     "tier": "Body Integ.",
-    "rankLine": "@kiritoxdone · Top 4.9% · #1,530 / 31,590",
+    "rankLine": "@kiritoxdone · Top 4.9% · #1,530 / 31,630",
     "topPct": "Top 4.9%",
-    "rankRatio": "#1,530 / 31,590",
+    "rankRatio": "#1,530 / 31,630",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -120,11 +120,11 @@
       },
       "commits": {
         "label": "Total Commits",
-        "value": "2.8k"
+        "value": "2.9k"
       },
       "prs": {
         "label": "Total PRs",
-        "value": "233"
+        "value": "236"
       },
       "issues": {
         "label": "Total Issues",
@@ -136,12 +136,12 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9325842696629213,
+    "rankProgress": 0.9344569288389513,
     "languages": [
       {
         "name": "C++",
-        "pctText": "55.3%",
-        "pct": 55.3,
+        "pctText": "55.2%",
+        "pct": 55.2,
         "color": "#f34b7d"
       },
       {
@@ -169,10 +169,10 @@
         "color": "#3178c6"
       },
       {
-        "name": "Java",
-        "pctText": "1.5%",
-        "pct": 1.5,
-        "color": "#b07219"
+        "name": "Rust",
+        "pctText": "1.6%",
+        "pct": 1.6,
+        "color": "#dea584"
       }
     ]
   }
