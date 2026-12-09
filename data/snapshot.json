@@ -1,10 +1,10 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-09T03:21:02.011Z",
+  "syncedAt": "2026-12-09T13:57:58.542Z",
   "tokens": {
     "total": "34.28B",
-    "rank": "#231",
+    "rank": "#237",
     "cost": "$32,134.76",
     "meta": "116d active · 4.3K sessions",
     "activeDays": "116d active",
@@ -52,9 +52,9 @@
     "score": "Lv.87",
     "weeklyDelta": "↑7 wk",
     "tier": "Body Integ.",
-    "rankLine": "@kiritoxdone · Top 4.9% · #1,529 / 31,534",
+    "rankLine": "@kiritoxdone · Top 4.9% · #1,530 / 31,590",
     "topPct": "Top 4.9%",
-    "rankRatio": "#1,529 / 31,534",
+    "rankRatio": "#1,530 / 31,590",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -116,7 +116,7 @@
     "stats": {
       "stars": {
         "label": "Total Stars",
-        "value": "3k"
+        "value": "3.1k"
       },
       "commits": {
         "label": "Total Commits",
@@ -124,7 +124,7 @@
       },
       "prs": {
         "label": "Total PRs",
-        "value": "231"
+        "value": "233"
       },
       "issues": {
         "label": "Total Issues",
@@ -132,22 +132,22 @@
       },
       "contribs": {
         "label": "Contributed To",
-        "value": "36"
+        "value": "37"
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9307116104868914,
+    "rankProgress": 0.9325842696629213,
     "languages": [
       {
         "name": "C++",
-        "pctText": "55.4%",
-        "pct": 55.4,
+        "pctText": "55.3%",
+        "pct": 55.3,
         "color": "#f34b7d"
       },
       {
         "name": "Kotlin",
-        "pctText": "15.4%",
-        "pct": 15.4,
+        "pctText": "15.5%",
+        "pct": 15.5,
         "color": "#A97BFF"
       },
       {
