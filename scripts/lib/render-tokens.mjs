@@ -1,149 +1,133 @@
 import {
   CANVAS_W,
-  FONT_DISPLAY,
-  FONT_TEXT,
-  GUTTER,
-  RADIUS_LG,
-  RADIUS_XL,
+  FONT_MONO,
+  FONT_SANS,
   esc,
-  estimatePillWidth,
-  measureLabelWidth,
-  renderM3SegmentedBar,
+  stitchCard,
+  stitchKpiLockup,
+  stitchProseLine,
+  stitchRingIcon,
 } from "./theme.mjs";
 
 /**
- * Material 3 Expressive Agent Compute 2-Tile Bento (840 x 216, rx=28)
- *   - Left Tile (488 x 216): Expressive primaryContainer hero card with filled primary
- *     Global Rank badge and 3 nested surfaceLowest breakdown tiles (+ tertiaryContainer cache pill).
- *   - Right Tile (340 x 216): surfaceLow Model Mix card with M3 segmented pill bar
- *     and M3 Filter Chips (checkmark on primary harness).
+ * Stitch Labs Expanded Wide Card: Agent Compute (840 x 232, rx=24)
+ * Directly mirrors Stitch Loop's expanded top card:
+ *   - Left: Cache-efficiency progress ring, relaxed headline, indigo mono category,
+ *     prose with inline harness pills, and monochrome token breakdown.
+ *   - Right: Monumental KPI lockup + Global Rank delta + 4 un-squished full-width Model Mix tracks.
  */
 export function renderTokensBento(t, data) {
   const W = CANVAS_W;
-  const H = 216;
-
-  const leftW = 488;
-  const rightX = leftW + GUTTER; // 500
-  const rightW = W - rightX; // 340
+  const H = 232;
 
   const total = data.total || "0";
-  const rankLabel = data.rank ? `Global ${data.rank}` : "";
-  const rankW = rankLabel ? estimatePillWidth(rankLabel, 11, 24) : 0;
-  const rankX = leftW - 24 - rankW;
-
+  const rank = data.rank || "";
   const cost = data.cost || "";
-  const metaTail = [data.activeDays, data.sessions].filter(Boolean).join(" · ");
-
+  const activeDays = data.activeDays || "";
+  const sessions = data.sessions || "";
   const input = data.breakdown?.input || "0";
   const output = data.breakdown?.output || "0";
   const cacheRead = data.breakdown?.cacheRead || "0";
-  const cacheShare = data.breakdown?.cacheSharePct || "";
+  const cacheShareText = data.breakdown?.cacheSharePct || "97.5%";
+  const cachePctNum = parseFloat(cacheShareText) / 100 || 0.975;
 
-  const wellY = 136;
-  const wellH = 58;
-  const wells = [
-    { x: 24, w: 132, label: "INPUT", value: input, badge: "" },
-    { x: 164, w: 132, label: "OUTPUT", value: output, badge: "" },
-    { x: 304, w: 160, label: "CACHE READ", value: cacheRead, badge: cacheShare },
+  const clients = (data.clients || []).slice(0, 3);
+  const models = (data.models || []).slice(0, 4);
+
+  const sparkGlyph = `
+    <path d="M 0 -7.5 C 0.9 -2.2 2.2 -0.9 7.5 0 C 2.2 0.9 0.9 2.2 0 7.5 C -0.9 2.2 -2.2 0.9 -7.5 0 C -2.2 -0.9 -0.9 -2.2 0 -7.5 Z" fill="${t.accent}"/>`;
+
+  // Prose line 1 with inline indigo entity pills for real active harnesses
+  const harnessItems = [{ text: "Orchestrating", gapAfter: 6 }];
+  clients.forEach((c, idx) => {
+    const isLast = idx === clients.length - 1;
+    const isPenultimate = idx === clients.length - 2;
+    harnessItems.push({ pill: c, gapAfter: isLast ? 6 : isPenultimate ? 6 : 1 });
+    if (isPenultimate) {
+      harnessItems.push({ text: "and", gapAfter: 6 });
+    } else if (!isLast) {
+      harnessItems.push({ text: ",", gapAfter: 6 });
+    }
+  });
+  harnessItems.push({ text: "at scale;", gapAfter: 0 });
+
+  const prose1 = stitchProseLine({ x: 32, y: 147, t, items: harnessItems });
+
+  // Clean 3-column recessed token telemetry strip on bottom-left
+  const trayY = 180;
+  const trayH = 36;
+  const trayW = 396;
+  const colW = trayW / 3; // 132
+  const breakdownItems = [
+    { label: "CACHE READ", val: cacheRead, accent: true },
+    { label: "INPUT", val: input, accent: false },
+    { label: "OUTPUT", val: output, accent: false },
   ];
 
-  const wellsSvg = wells
-    .map((w) => {
-      let badgeSvg = "";
-      if (w.badge) {
-        const bw = Math.max(40, measureLabelWidth(w.badge, 9.5) + 14);
-        const bx = w.x + w.w - bw - 8;
-        badgeSvg = `
-      <rect x="${bx}" y="${wellY + 9}" width="${bw}" height="18" rx="9" fill="${t.tertiaryContainer}"/>
-      <text x="${(bx + bw / 2).toFixed(1)}" y="${wellY + 21.2}" text-anchor="middle" font-family="${FONT_TEXT}" font-size="9.5" font-weight="700" fill="${t.onTertiaryContainer}">${esc(w.badge)}</text>`;
-      }
+  const breakdownSvg = breakdownItems
+    .map((item, idx) => {
+      const cx = 32 + idx * colW;
       return `
-    <rect x="${w.x}" y="${wellY}" width="${w.w}" height="${wellH}" rx="${RADIUS_LG}" fill="${t.surfaceLowest}" fill-opacity="0.92"/>
-    <text x="${w.x + 14}" y="${wellY + 21}" font-family="${FONT_TEXT}" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="${t.onSurfaceVariant}">${esc(w.label)}</text>
-    ${badgeSvg}
-    <text x="${w.x + 14}" y="${wellY + 46}" font-family="${FONT_DISPLAY}" font-size="19.5" font-weight="700" letter-spacing="-0.4" fill="${t.onSurface}">${esc(w.value)}</text>`;
+        ${idx > 0 ? `<line x1="${cx}" y1="${trayY + 7}" x2="${cx}" y2="${trayY + trayH - 7}" stroke="${t.divider}" stroke-width="1"/>` : ""}
+        <text x="${cx + 12}" y="${trayY + 14}" font-family="${FONT_MONO}" font-size="8.2" font-weight="500" letter-spacing="0.6" fill="${t.inkTertiary}">${item.label}</text>
+        <text x="${cx + 12}" y="${trayY + 29}" font-family="${FONT_SANS}" font-size="13" font-weight="600" letter-spacing="-0.25" fill="${item.accent ? t.accent : t.inkPrimary}">${esc(item.val)}</text>`;
     })
     .join("");
 
-  // Right Tile: Model Mix + M3 Filter Chips
-  const barX = rightX + 24;
-  const barY = 50;
-  const barW = rightW - 48; // 292
-
-  const models = (data.models || []).slice(0, 4);
-  const segBarSvg = renderM3SegmentedBar({
-    x: barX,
-    y: barY,
-    w: barW,
-    h: 10,
-    items: models.map((m, idx) => ({
-      pct: m.pct || 0,
-      color: t.modelPalette[idx % t.modelPalette.length],
-    })),
-    trackBg: t.surfaceHighest,
-    gap: 4,
-    minW: 12,
-  });
+  // Right Panel: Stitch KPI Lockup + Un-squished Full-Width Model Mix Tracks
+  const rx = 472;
+  const rW = W - rx - 32; // 336
 
   const modelRowsSvg = models
     .map((m, idx) => {
-      const ry = 82 + idx * 20;
-      const color = t.modelPalette[idx % t.modelPalette.length];
+      const ry = 109 + idx * 26;
+      const pct = Math.max(0, Math.min(100, Number(m.pct) || 0));
+      const fillW = Math.max(8, +((pct / 100) * rW).toFixed(1));
+      const isTop = idx === 0;
       return `
-    <rect x="${barX}" y="${ry - 8.5}" width="10" height="10" rx="5" fill="${color}"/>
-    <text x="${barX + 18}" y="${ry}" font-family="${FONT_TEXT}" font-size="12" font-weight="500" fill="${t.onSurface}">${esc(m.name)}</text>
-    <text x="${barX + barW}" y="${ry}" text-anchor="end" font-family="${FONT_TEXT}" font-size="12" font-weight="700" fill="${t.onSurfaceVariant}">${esc(m.pctText)}</text>`;
+        <text x="${rx}" y="${ry}" font-family="${FONT_SANS}" font-size="11.5" font-weight="${isTop ? 500 : 400}" fill="${isTop ? t.inkPrimary : t.inkSecondary}">${esc(m.name)}</text>
+        <text x="${rx + rW}" y="${ry}" text-anchor="end" font-family="${FONT_MONO}" font-size="10.5" font-weight="${isTop ? 600 : 500}" fill="${isTop ? t.accent : t.inkSecondary}">${esc(m.pctText)}</text>
+        <rect x="${rx}" y="${ry + 6}" width="${rW}" height="6" rx="3" fill="${t.barTrack}"/>
+        <rect x="${rx}" y="${ry + 6}" width="${fillW}" height="6" rx="3" fill="${isTop ? t.accent : t.accentMid}"/>`;
     })
     .join("");
 
-  const clients = (data.clients || []).slice(0, 4);
-  let chipX = barX;
-  const chipY = 166;
-  const chipsSvg = clients
-    .map((client, idx) => {
-      const sel = idx === 0;
-      const cw = Math.max(44, measureLabelWidth(client, 11) + (sel ? 34 : 24));
-      if (chipX + cw > W - 18) return "";
-      const x = chipX;
-      chipX += cw + 8;
-      if (sel) {
-        return `
-    <rect x="${x}" y="${chipY}" width="${cw}" height="28" rx="14" fill="${t.secondaryContainer}"/>
-    <path d="M ${x + 10} ${chipY + 14.5} L ${x + 13} ${chipY + 17.5} L ${x + 18.5} ${chipY + 11.2}" stroke="${t.onSecondaryContainer}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="${x + 23}" y="${chipY + 18}" font-family="${FONT_TEXT}" font-size="11" font-weight="600" fill="${t.onSecondaryContainer}">${esc(client)}</text>`;
-      }
-      return `
-    <rect x="${x}" y="${chipY}" width="${cw}" height="28" rx="14" fill="${t.surfaceHigh}"/>
-    <text x="${(x + cw / 2).toFixed(1)}" y="${chipY + 18}" text-anchor="middle" font-family="${FONT_TEXT}" font-size="11" font-weight="600" fill="${t.onSurfaceVariant}">${esc(client)}</text>`;
-    })
-    .join("");
+  const footerLeft = [cost, activeDays, sessions].filter(Boolean).join("  ·  ").toUpperCase();
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" role="img" aria-label="Agent Compute — ${esc(total)} tokens, ${esc(rankLabel)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" role="img" aria-label="Agent Compute — ${esc(total)} tokens, Global ${esc(rank)}">
   <title>Agent Compute — tokens.ci</title>
+  ${stitchCard({ x: 0, y: 0, w: W, h: H, t })}
 
-  <!-- Tile A: Expressive primaryContainer Hero Compute -->
-  <rect x="0" y="0" width="${leftW}" height="${H}" rx="${RADIUS_XL}" fill="${t.primaryContainer}"/>
-  <text x="24" y="33" font-family="${FONT_TEXT}" font-size="10.5" font-weight="700" letter-spacing="1" fill="${t.onPrimaryContainer}" fill-opacity="0.78">AGENT COMPUTE <tspan font-weight="500" letter-spacing="0.2" fill-opacity="0.65">· tokens.ci</tspan></text>
+  <!-- Left Half: Ring Icon + Title + Inline Harness Pills + Breakdown -->
+  ${stitchRingIcon({ cx: 53, cy: 48, r: 20, progress: cachePctNum, t, innerSvg: sparkGlyph })}
+
+  <text x="32" y="102" font-family="${FONT_SANS}" font-size="28" font-weight="500" letter-spacing="-0.65" fill="${t.inkPrimary}">Agent Compute</text>
+  <text x="33" y="121" font-family="${FONT_MONO}" font-size="10" font-weight="500" letter-spacing="0.95" fill="${t.accent}">TOKENS.CI / CACHE EFFICIENCY ${esc(cacheShareText)}</text>
+
+  ${prose1}
+  <text x="32" y="168" font-family="${FONT_MONO}" font-size="9.5" font-weight="500" letter-spacing="0.4" fill="${t.inkTertiary}">${esc(footerLeft)}</text>
+
+  <rect x="32.5" y="${trayY + 0.5}" width="${trayW - 1}" height="${trayH - 1}" rx="11" fill="${t.wellBg}" stroke="${t.wellBorder}" stroke-width="1"/>
+  ${breakdownSvg}
+
+  <!-- Right Half: Stitch KPI Lockup + Individual Full-Width Model Mix Bars -->
+  ${stitchKpiLockup({ x: rx, y: 54, value: total, line1: "TOTAL", line2: "TOKENS", t, valueSize: 30, gap: 15 })}
   ${
-    rankLabel
-      ? `<rect x="${rankX}" y="17" width="${rankW}" height="24" rx="12" fill="${t.primary}"/>
-  <text x="${(rankX + rankW / 2).toFixed(1)}" y="32.6" text-anchor="middle" font-family="${FONT_TEXT}" font-size="11" font-weight="700" fill="${t.onPrimary}">${esc(rankLabel)}</text>`
+    rank
+      ? `<text x="${rx + rW}" y="42" text-anchor="end" font-family="${FONT_MONO}" font-size="11.5" font-weight="600" letter-spacing="0.3" fill="${t.accent}">▲ ${esc(rank)}</text>`
       : ""
   }
 
-  <text x="23" y="92" font-family="${FONT_DISPLAY}" font-size="50" font-weight="700" letter-spacing="-1.8" fill="${t.onPrimaryContainer}">${esc(total)}<tspan dx="10" font-size="16" font-weight="600" letter-spacing="0" fill-opacity="0.72">tokens</tspan></text>
-  <text x="25" y="119" font-family="${FONT_TEXT}" font-size="13" font-weight="700" fill="${t.onPrimaryContainer}">${esc(cost)}<tspan dx="8" font-weight="500" fill-opacity="0.75">${metaTail ? `· ${esc(metaTail)}` : ""}</tspan></text>
+  <line x1="${rx}" y1="71" x2="${rx + rW}" y2="71" stroke="${t.divider}" stroke-width="1"/>
+  <text x="${rx}" y="87" font-family="${FONT_MONO}" font-size="9" font-weight="500" letter-spacing="0.8" fill="${t.inkTertiary}">MODEL DISTRIBUTION / TOP ${models.length}</text>
+  <text x="${rx + rW}" y="87" text-anchor="end" font-family="${FONT_MONO}" font-size="9" font-weight="500" fill="${t.inkTertiary}">SHARE</text>
 
-  ${wellsSvg}
-
-  <!-- Tile B: Surface Container Low — Model Mix + Harnesses -->
-  <rect x="${rightX}" y="0" width="${rightW}" height="${H}" rx="${RADIUS_XL}" fill="${t.surfaceLow}"/>
-  <text x="${barX}" y="33" font-family="${FONT_TEXT}" font-size="10.5" font-weight="700" letter-spacing="1" fill="${t.onSurfaceVariant}">MODEL MIX</text>
-  <text x="${barX + barW}" y="33" text-anchor="end" font-family="${FONT_TEXT}" font-size="10.5" font-weight="600" fill="${t.outline}">Top ${models.length}</text>
-
-  ${segBarSvg}
   ${modelRowsSvg}
-  ${chipsSvg}
+
+  <!-- Subtle bottom scale footer -->
+  <text x="${rx}" y="${H - 16}" font-family="${FONT_MONO}" font-size="9" font-weight="500" fill="${t.inkTertiary}">0%</text>
+  <text x="${rx + rW / 2}" y="${H - 16}" text-anchor="middle" font-family="${FONT_MONO}" font-size="9" font-weight="500" fill="${t.inkTertiary}">50%</text>
+  <text x="${rx + rW}" y="${H - 16}" text-anchor="end" font-family="${FONT_MONO}" font-size="9" font-weight="500" fill="${t.inkTertiary}">100%</text>
 </svg>
 `;
 }

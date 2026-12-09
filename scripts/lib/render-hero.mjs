@@ -1,102 +1,109 @@
 import {
   CANVAS_W,
-  FONT_DISPLAY,
-  FONT_TEXT,
-  RADIUS_XL,
-  cookiePath,
+  FONT_MONO,
+  FONT_SANS,
   esc,
-  measureLabelWidth,
+  stitchCard,
+  stitchProseLine,
+  stitchRingIcon,
 } from "./theme.mjs";
 
-const STACK_TAGS = [
-  "Agent Harnesses",
-  "MCP",
-  "Kotlin / Compose",
-  "TypeScript",
-  "Python",
-  "Go",
-];
-
 /**
- * Material 3 Expressive Hero Card (840 x 180, rx=28)
- * Features a borderless tonal surface, M3 status/sync chips, stack pills,
- * and a slowly rotating 12-petal M3 Expressive "Agent Core" scalloped emblem.
+ * Stitch Labs Identity & Tech Stack Masthead (840 x 186, rx=24)
+ *   - Left: Dashed Stitch Loop emblem (∞), relaxed-weight headline, indigo mono subtitle,
+ *     and pure tech stack rendered as Stitch inline entity pills.
+ *   - Right: Swiss hairline divider + 3 real-time telemetry KPI rows (Tokens / GHFind / GitHub).
  */
 export function renderHero(t, snapshot) {
   const W = CANVAS_W;
-  const H = 180;
-  const id = `hero-${t.name}`;
+  const H = 186;
 
-  const cx = 724;
-  const cy = 108;
-  const outerCookie = cookiePath(cx, cy, 46, 3.8, 12);
-  const innerCookie = cookiePath(cx, cy, 28, 2.2, 8);
+  const loopGlyph = `
+    <path d="M -9.2 0 C -9.2 -3.6 -6.2 -5.4 -3.4 -3.2 L 3.4 3.2 C 6.2 5.4 9.2 3.6 9.2 0 C 9.2 -3.6 6.2 -5.4 3.4 -3.2 L -3.4 3.2 C -6.2 5.4 -9.2 3.6 -9.2 0 Z" stroke="${t.accent}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+    </path>`;
 
-  const syncText = snapshot.tokens?.updated
-    ? `@KiritoXDone · ${snapshot.tokens.updated}`
-    : "@KiritoXDone";
-  const syncW = measureLabelWidth(syncText, 11) + 26;
+  const line1 = stitchProseLine({
+    x: 32,
+    y: 145,
+    t,
+    items: [
+      { text: "Building coding agents with", gapAfter: 6 },
+      { pill: "TypeScript", gapAfter: 5 },
+      { pill: "Python", gapAfter: 5 },
+      { pill: "Kotlin", gapAfter: 5 },
+      { text: "and", gapAfter: 5 },
+      { pill: "Go", gapAfter: 0 },
+    ],
+  });
 
-  let tx = 28;
-  const chipsSvg = STACK_TAGS.map((tag, i) => {
-    const tw = measureLabelWidth(tag, 10.5) + 20;
-    const x = tx;
-    tx += tw + 7;
-    const bg = i === 0 ? t.secondaryContainer : t.surfaceHigh;
-    const fg = i === 0 ? t.onSecondaryContainer : t.onSurfaceVariant;
-    return `
-    <rect x="${x}" y="138" width="${tw}" height="24" rx="12" fill="${bg}"/>
-    <text x="${(x + tw / 2).toFixed(1)}" y="153.5" text-anchor="middle" font-family="${FONT_TEXT}" font-size="10.5" font-weight="600" fill="${fg}">${esc(tag)}</text>`;
-  }).join("");
+  const line2 = stitchProseLine({
+    x: 32,
+    y: 169,
+    t,
+    items: [
+      { text: "across", gapAfter: 6 },
+      { pill: "Agent Harnesses", gapAfter: 1 },
+      { text: ",", gapAfter: 6 },
+      { pill: "MCP", gapAfter: 6 },
+      { text: "and", gapAfter: 6 },
+      { pill: "Cloudflare Workers", gapAfter: 1 },
+      { text: ".", gapAfter: 0 },
+    ],
+  });
+
+  const syncDate = snapshot.tokens?.updated || "LIVE";
+  const tokensTotal = snapshot.tokens?.total || "0";
+  const tokensRank = snapshot.tokens?.rank ? `GLOBAL ${snapshot.tokens.rank}` : "TOKENS.CI";
+  const devScore = snapshot.ghfind?.score || "Lv.0";
+  const devTop = snapshot.ghfind?.topPct ? snapshot.ghfind.topPct.toUpperCase() : "GHFIND";
+  const ghRank = snapshot.overview?.rankLevel || "A+";
+  const ghStars = snapshot.overview?.stats?.stars?.value
+    ? `${snapshot.overview.stats.stars.value.toUpperCase()} STARS`
+    : "GITHUB";
+
+  const rx = 562;
+  const rEnd = W - 28;
+  const kpiRows = [
+    { y: 80, val: tokensTotal, label: "TOTAL TOKENS", meta: tokensRank },
+    { y: 120, val: devScore, label: "DEV SCORE", meta: devTop },
+    { y: 160, val: ghRank, label: "GITHUB RANK", meta: ghStars },
+  ];
+
+  const kpiSvg = kpiRows
+    .map(
+      (row, idx) => `
+      ${idx > 0 ? `<line x1="${rx}" y1="${row.y - 25}" x2="${rEnd}" y2="${row.y - 25}" stroke="${t.divider}" stroke-width="1"/>` : ""}
+      <text x="${rx}" y="${row.y}" font-family="${FONT_SANS}" font-size="21" font-weight="500" letter-spacing="-0.6" fill="${t.inkPrimary}">${esc(row.val)}</text>
+      <text x="${rx + 84}" y="${row.y - 4}" font-family="${FONT_MONO}" font-size="9.2" font-weight="500" letter-spacing="0.5" fill="${t.inkTertiary}">${esc(row.label)}</text>
+      <text x="${rEnd}" y="${row.y - 4}" text-anchor="end" font-family="${FONT_MONO}" font-size="9.5" font-weight="600" letter-spacing="0.4" fill="${t.accent}">${esc(row.meta)}</text>`
+    )
+    .join("");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" role="img" aria-label="KiritoXD — Agent Engineer">
   <title>KiritoXD — Agent Engineer</title>
-  <defs>
-    <clipPath id="${id}-clip">
-      <rect x="0" y="0" width="${W}" height="${H}" rx="${RADIUS_XL}"/>
-    </clipPath>
-  </defs>
+  ${stitchCard({ x: 0, y: 0, w: W, h: H, t })}
 
-  <!-- Borderless M3 Tonal Surface + Expressive Soft Geometry Backdrop -->
-  <g clip-path="url(#${id}-clip)">
-    <rect x="0" y="0" width="${W}" height="${H}" fill="${t.surfaceLow}"/>
-    <circle cx="748" cy="96" r="142" fill="${t.primaryContainer}" fill-opacity="0.32"/>
-    <circle cx="640" cy="185" r="95" fill="${t.tertiaryContainer}" fill-opacity="0.28"/>
-  </g>
+  <!-- Left: Loop Emblem + Identity + Tech Stack Pills -->
+  ${stitchRingIcon({ cx: 53, cy: 48, r: 20, dashed: true, t, innerSvg: loopGlyph })}
 
-  <!-- Top-left M3 Tonal Status Pill -->
-  <rect x="28" y="22" width="144" height="24" rx="12" fill="${t.primaryContainer}"/>
-  <circle cx="43" cy="34" r="3.6" fill="${t.primary}">
-    <animate attributeName="opacity" values="1;0.45;1" dur="2.6s" repeatCount="indefinite"/>
+  <text x="32" y="102" font-family="${FONT_SANS}" font-size="33" font-weight="500" letter-spacing="-0.85" fill="${t.inkPrimary}">KiritoXD</text>
+  <text x="33" y="121" font-family="${FONT_MONO}" font-size="10" font-weight="500" letter-spacing="0.95" fill="${t.accent}">AGENT ENGINEER / ORCHESTRATION &amp; TOOLING</text>
+  ${line1}
+  ${line2}
+
+  <!-- Vertical Swiss Divider -->
+  <line x1="538" y1="26" x2="538" y2="${H - 26}" stroke="${t.divider}" stroke-width="1"/>
+
+  <!-- Right: Live Telemetry Readout -->
+  <circle cx="${rx + 4}" cy="34" r="3" fill="${t.accent}">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/>
   </circle>
-  <text x="54" y="37.6" font-family="${FONT_TEXT}" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="${t.onPrimaryContainer}">AGENT ENGINEER</text>
+  <text x="${rx + 14}" y="37.5" font-family="${FONT_MONO}" font-size="9.5" font-weight="600" letter-spacing="0.7" fill="${t.inkSecondary}">@KIRITOXDONE</text>
+  <text x="${rEnd}" y="37.5" text-anchor="end" font-family="${FONT_MONO}" font-size="9.5" font-weight="500" fill="${t.inkTertiary}">${esc(syncDate.toUpperCase())}</text>
+  <line x1="${rx}" y1="49" x2="${rEnd}" y2="49" stroke="${t.divider}" stroke-width="1"/>
 
-  <!-- Top-right Sync Pill -->
-  <rect x="${W - 28 - syncW}" y="22" width="${syncW}" height="24" rx="12" fill="${t.surfaceHigh}"/>
-  <text x="${(W - 28 - syncW / 2).toFixed(1)}" y="37.5" text-anchor="middle" font-family="${FONT_TEXT}" font-size="10.5" font-weight="500" fill="${t.onSurfaceVariant}">${esc(syncText)}</text>
-
-  <!-- Expressive Display Headline -->
-  <text x="28" y="95" font-family="${FONT_DISPLAY}" font-size="44" font-weight="700" letter-spacing="-1.4" fill="${t.onSurface}">KiritoXD<tspan fill="${t.primary}">.</tspan></text>
-  <text x="29" y="122" font-family="${FONT_DISPLAY}" font-size="16.5" font-weight="500" letter-spacing="-0.15" fill="${t.onSurfaceVariant}"><tspan font-weight="600" fill="${t.onSurface}">Building coding agents</tspan> that reason, orchestrate, and ship.</text>
-
-  <!-- Bottom Tonal Stack Pills -->
-  ${chipsSvg}
-
-  <!-- Right M3 Expressive 12-Scallop Cookie Emblem ("Agent Core") -->
-  <g aria-hidden="true">
-    <path d="${outerCookie}" fill="${t.primaryContainer}">
-      <animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="48s" repeatCount="indefinite"/>
-    </path>
-    <path d="${innerCookie}" fill="${t.primary}" fill-opacity="0.16">
-      <animateTransform attributeName="transform" type="rotate" from="360 ${cx} ${cy}" to="0 ${cx} ${cy}" dur="32s" repeatCount="indefinite"/>
-    </path>
-    <circle cx="${cx}" cy="${cy}" r="20" fill="${t.primary}"/>
-    <path d="M ${cx} ${cy - 10} C ${cx + 1.4} ${cy - 3} ${cx + 3} ${cy - 1.4} ${cx + 10} ${cy} C ${cx + 3} ${cy + 1.4} ${cx + 1.4} ${cy + 3} ${cx} ${cy + 10} C ${cx - 1.4} ${cy + 3} ${cx - 3} ${cy + 1.4} ${cx - 10} ${cy} C ${cx - 3} ${cy - 1.4} ${cx - 1.4} ${cy - 3} ${cx} ${cy - 10} Z" fill="${t.onPrimary}"/>
-    <rect x="${cx - 62}" y="${cy - 32}" width="17" height="9.5" rx="4.75" fill="${t.tertiary}"/>
-    <circle cx="${cx + 54}" cy="${cy - 24}" r="5" fill="${t.secondary}"/>
-    <rect x="${cx + 42}" y="${cy + 30}" width="21" height="9.5" rx="4.75" fill="${t.tertiaryContainer}" stroke="${t.tertiary}" stroke-width="1.5"/>
-    <circle cx="${cx - 48}" cy="${cy + 34}" r="4.2" fill="${t.primary}" fill-opacity="0.55"/>
-  </g>
+  ${kpiSvg}
 </svg>
 `;
 }

@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="201" height="48" viewBox="0 0 201 48" fill="none" role="img" aria-label="tokens.ci — AI Compute">
-  <title>tokens.ci (AI Compute)</title>
-  <rect x="0" y="0" width="201" height="48" rx="24" fill="#292B34"/>
-  <circle cx="24" cy="24" r="15" fill="#3E4759" fill-opacity="1"/>
-  <path d="M 24 17.5 C 24.7 21.5 26.4 23.2 30.4 24 C 26.4 24.8 24.7 26.5 24 30.5 C 23.3 26.5 21.6 24.8 17.6 24 C 21.6 23.2 23.3 21.5 24 17.5 Z" fill="#DAE2F9"/>
-  <text x="48" y="22.5" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#E3E2E9">tokens.ci</text>
-  <text x="48" y="36" font-family="'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="500" fill="#C4C6D0" fill-opacity="1">AI Compute</text>
-  <path d="M 178 27 L 184.5 20.5 M 179.5 20.5 H 184.5 V 25.5" stroke="#C4C6D0" stroke-opacity="0.78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="201" height="44" viewBox="0 0 201 44" fill="none" role="img" aria-label="tokens.ci — AI COMPUTE">
+  <title>tokens.ci (AI COMPUTE)</title>
+  <rect x="0.5" y="0.5" width="200" height="43" rx="22" fill="#17171c" stroke="#26262f" stroke-width="1"/>
+  <circle cx="23" cy="22" r="14" fill="#24224a"/>
+  <path d="M 23 16.2 C 23.6 19.8 25.2 21.4 28.8 22 C 25.2 22.6 23.6 24.2 23 27.8 C 22.4 24.2 20.8 22.6 17.2 22 C 20.8 21.4 22.4 19.8 23 16.2 Z" fill="#7a75ff"/>
+  <text x="46" y="20.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="500" letter-spacing="-0.15" fill="#f2f2f6">tokens.ci</text>
+  <text x="46" y="33" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="8.6" font-weight="500" letter-spacing="0.55" fill="#6e6e7c">AI COMPUTE</text>
+  <path d="M 178 25 L 184 19 M 179.5 19 H 184 V 23.5" stroke="#7a75ff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -19,19 +19,9 @@
 <p align="center">
   <a href="https://ghfind.com/u/kiritoxdone?ref=badge">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-ghfind-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/bento-ghfind-light.svg">
-      <img width="100%" alt="Developer Impact — ghfind.com" src="./assets/bento-ghfind-light.svg">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/KiritoXDone">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-github-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/bento-github-light.svg">
-      <img width="100%" alt="GitHub Overview — Activity &amp; Languages" src="./assets/bento-github-light.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-trio-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/bento-trio-light.svg">
+      <img width="100%" alt="Developer Score, Open-Source Impact &amp; GitHub Overview" src="./assets/bento-trio-light.svg">
     </picture>
   </a>
 </p>

@@ -1,96 +1,57 @@
 /**
- * Material 3 Expressive Dual-Theme Design Token System (Dynamic Indigo Seed)
- * 840px Master Bento Grid · Borderless Tonal Surface Hierarchy (rx=28 Extra Large).
- *   - Light: Material You Indigo Tonal Surfaces on Pure GitHub Light Canvas
- *   - Dark:  Material You Deep Indigo Tonal Surfaces on GitHub Dark Canvas
+ * Google Stitch / Swiss Functionalism Dual-Theme Design Token System (840px Master Grid, rx=24).
+ *   - Light: Matte Alabaster & Warm Stone Tonal Layering + Electric Indigo (#4338f6)
+ *   - Dark:  Matte Obsidian Carbon Tonal Layering + Luminous Indigo (#7873ff)
+ *   - Typography: Relaxed-weight Sans display + ALL-CAPS Monospace technical labels (100% native <text>)
  */
 
 export const CANVAS_W = 840;
 export const GUTTER = 12;
-export const RADIUS_XL = 28;
-export const RADIUS_LG = 18;
-export const RADIUS_MD = 14;
+export const RADIUS = 24;
 
-export const FONT_DISPLAY =
-  "'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif";
-export const FONT_TEXT =
-  "'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif";
+export const FONT_SANS =
+  "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif";
+export const FONT_MONO =
+  "ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace";
 
 export const THEMES = {
   light: {
     name: "light",
-    surface: "#FAF8FF",
-    surfaceLowest: "#FFFFFF",
-    surfaceLow: "#F2F3FA",
-    surfaceMid: "#ECEDF6",
-    surfaceHigh: "#E5E7F1",
-    surfaceHighest: "#DFE1EC",
-    primary: "#3B5BA9",
-    onPrimary: "#FFFFFF",
-    primaryContainer: "#DCE3FF",
-    onPrimaryContainer: "#001946",
-    secondary: "#565E71",
-    secondaryContainer: "#DAE2F9",
-    onSecondaryContainer: "#131C2B",
-    tertiary: "#006A6A",
-    tertiaryContainer: "#C2EFEA",
-    onTertiaryContainer: "#002020",
-    onSurface: "#1A1B21",
-    onSurfaceVariant: "#45464F",
-    outline: "#757780",
-    outlineVariant: "#C5C6D0",
-    // Harmonized M3 categorical palettes
-    modelPalette: ["#3B5BA9", "#745470", "#006A6A", "#9B5B14", "#4E6629", "#565E71"],
-    langPalette: ["#D84A73", "#7E57C2", "#607D8B", "#3B6FA0", "#2B74B9", "#B86E1D"],
-    langColors: {
-      "C++": "#D84A73",
-      Kotlin: "#7E57C2",
-      C: "#607D8B",
-      Python: "#3B6FA0",
-      TypeScript: "#2B74B9",
-      Java: "#B86E1D",
-      Go: "#00798C",
-      Rust: "#B55233",
-      JavaScript: "#B38600",
-      Shell: "#3E7A48",
-    },
+    surface: "#efeff2",
+    surfaceBorder: "#e0e0e7",
+    wellBg: "#ffffff",
+    wellAlt: "#e6e6ec",
+    wellBorder: "#e2e2e9",
+    divider: "#dcdce4",
+    inkPrimary: "#111114",
+    inkSecondary: "#52525b",
+    inkTertiary: "#767682",
+    accent: "#4338f6",
+    accentMid: "#b5b1f9",
+    accentSoftBg: "#dddafc",
+    accentSoftText: "#3a2fe0",
+    ringTrack: "#d5d5de",
+    barTrack: "#e2e2ea",
+    ruler: "#18181b",
   },
   dark: {
     name: "dark",
-    surface: "#121318",
-    surfaceLowest: "#0D0E13",
-    surfaceLow: "#191B22",
-    surfaceMid: "#1F2129",
-    surfaceHigh: "#292B34",
-    surfaceHighest: "#343741",
-    primary: "#B2C5FF",
-    onPrimary: "#002C71",
-    primaryContainer: "#233B78",
-    onPrimaryContainer: "#DCE3FF",
-    secondary: "#BEC6DC",
-    secondaryContainer: "#3E4759",
-    onSecondaryContainer: "#DAE2F9",
-    tertiary: "#7AD6D2",
-    tertiaryContainer: "#134C4B",
-    onTertiaryContainer: "#C2EFEA",
-    onSurface: "#E3E2E9",
-    onSurfaceVariant: "#C4C6D0",
-    outline: "#8E9099",
-    outlineVariant: "#44464F",
-    modelPalette: ["#B2C5FF", "#E2BBDE", "#7AD6D2", "#F2BE78", "#B1D18A", "#BEC6DC"],
-    langPalette: ["#F47C9C", "#BFA2FF", "#90A4AE", "#6EA8DE", "#68B5FA", "#E6A254"],
-    langColors: {
-      "C++": "#F47C9C",
-      Kotlin: "#BFA2FF",
-      C: "#90A4AE",
-      Python: "#6EA8DE",
-      TypeScript: "#68B5FA",
-      Java: "#E6A254",
-      Go: "#67D0E0",
-      Rust: "#F09778",
-      JavaScript: "#F0CF65",
-      Shell: "#8ED095",
-    },
+    surface: "#17171c",
+    surfaceBorder: "#26262f",
+    wellBg: "#111115",
+    wellAlt: "#202028",
+    wellBorder: "#272731",
+    divider: "#262630",
+    inkPrimary: "#f2f2f6",
+    inkSecondary: "#a0a0ad",
+    inkTertiary: "#6e6e7c",
+    accent: "#7a75ff",
+    accentMid: "#524da8",
+    accentSoftBg: "#24224a",
+    accentSoftText: "#b3afff",
+    ringTrack: "#2c2c38",
+    barTrack: "#22222c",
+    ruler: "#dcdce6",
   },
 };
 
@@ -103,66 +64,46 @@ export function esc(s) {
 }
 
 /**
- * Smooth M3 Expressive scalloped "Cookie" path (MaterialShapes.Cookie12Sided / 8Sided).
+ * Matte Stitch Bento surface: flat tonal slab with ultra-clean 1px hairline rim, zero glossy gradients.
  */
-export function cookiePath(cx, cy, radius, amp, lobes = 12, steps = 144) {
-  let d = "";
-  for (let i = 0; i < steps; i++) {
-    const a = (i / steps) * Math.PI * 2;
-    const r = radius + amp * Math.cos(lobes * a);
-    const x = cx + r * Math.cos(a);
-    const y = cy + r * Math.sin(a);
-    d += `${i === 0 ? "M" : "L"}${x.toFixed(2)} ${y.toFixed(2)} `;
-  }
-  return `${d}Z`;
+export function stitchCard({ x, y, w, h, r = RADIUS, t }) {
+  return `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="${r}" fill="${t.surface}" stroke="${t.surfaceBorder}" stroke-width="1"/>`;
 }
 
 /**
- * M3 Expressive Segmented Pill Bar:
- * Each segment is an individually pill-rounded capsule separated by crisp M3 gaps,
- * with a monotonic minimum floor so small-share items stay legible.
+ * Stitch signature circular progress / dashed loop icon badge (top-left of every card).
  */
-export function renderM3SegmentedBar({
-  x,
-  y,
-  w,
-  h = 10,
-  items = [],
-  trackBg,
-  gap = 4,
-  minW = 12,
+export function stitchRingIcon({
+  cx,
+  cy,
+  r = 21,
+  progress = 0.72,
+  dashed = false,
+  t,
+  innerSvg = "",
 }) {
-  const r = +(h / 2).toFixed(1);
-  if (!items.length) {
-    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${trackBg}"/>`;
+  const circ = 2 * Math.PI * r;
+  if (dashed) {
+    return `
+      <g transform="translate(${cx}, ${cy})">
+        <circle r="${r}" stroke="${t.accent}" stroke-width="2.4" stroke-dasharray="6.8 5.4" stroke-linecap="round"/>
+        ${innerSvg}
+      </g>`;
   }
-
-  const n = items.length;
-  const totalGap = Math.max(0, n - 1) * gap;
-  const usable = Math.max(0, w - totalGap);
-  const base = Math.min(minW, usable / (n * 1.4));
-  const flex = Math.max(0, usable - n * base);
-  const weights = items.map((it) => Math.max(0.01, Number(it.pct) || 0.01));
-  const sum = weights.reduce((a, b) => a + b, 0) || 1;
-
-  let cx = x;
-  return items
-    .map((it, i) => {
-      const sw =
-        i === n - 1
-          ? Math.max(h, x + w - cx)
-          : base + flex * (weights[i] / sum);
-      const seg = `<rect x="${cx.toFixed(1)}" y="${y}" width="${sw.toFixed(1)}" height="${h}" rx="${r}" fill="${it.color}"/>`;
-      cx += sw + gap;
-      return seg;
-    })
-    .join("");
+  const clamped = Math.max(0.08, Math.min(0.99, progress));
+  const dash = +(circ * clamped).toFixed(1);
+  return `
+    <g transform="translate(${cx}, ${cy})">
+      <circle r="${r}" stroke="${t.ringTrack}" stroke-width="2.4"/>
+      <circle r="${r}" stroke="${t.accent}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="${dash} ${circ.toFixed(1)}" transform="rotate(-110)"/>
+      ${innerSvg}
+    </g>`;
 }
 
 /**
- * Character-aware proportional width estimator for Google Sans / Roboto labels.
+ * Proportional width estimator for SF Pro / Inter / Segoe UI labels (used for inline pill flow).
  */
-export function measureLabelWidth(text, fontSize = 11.5) {
+export function measureSansWidth(text, fontSize = 12) {
   let units = 0;
   for (const ch of String(text ?? "")) {
     if ("ilI1tjfr.,:;!'| ".includes(ch)) {
@@ -171,18 +112,79 @@ export function measureLabelWidth(text, fontSize = 11.5) {
       units += 0.42;
     } else if ("mwMW@%".includes(ch)) {
       units += 0.84;
+    } else if (/[0-9]/.test(ch)) {
+      units += 0.61;
     } else if (/[A-Z]/.test(ch)) {
-      units += 0.66;
+      units += 0.68;
     } else {
-      units += 0.55;
+      units += 0.54;
     }
   }
   return Math.round(units * fontSize);
 }
 
 /**
- * Balanced proportional width estimator for M3 stadium pills.
+ * Stitch inline entity pill (mirrors "Gemini 4 Carbon" / "CodeMender" pills in prose).
  */
-export function estimatePillWidth(text, fontSize = 11, padX = 24) {
-  return Math.max(44, measureLabelWidth(text, fontSize) + padX);
+export function stitchInlinePill({ x, y, text, t, fontSize = 11.5, h = 21, padX = 16 }) {
+  const w = Math.max(34, measureSansWidth(text, fontSize) + padX);
+  const r = +(h / 2).toFixed(1);
+  const textY = +(y + h * 0.69).toFixed(1);
+  const svg = `
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${t.accentSoftBg}"/>
+    <text x="${(x + w / 2).toFixed(1)}" y="${textY}" text-anchor="middle" font-family="${FONT_SANS}" font-size="${fontSize}" font-weight="500" fill="${t.accentSoftText}">${esc(text)}</text>`;
+  return { svg, w };
+}
+
+/**
+ * Renders a horizontal flow line mixing plain prose runs and Stitch inline indigo pills.
+ */
+export function stitchProseLine({ x, y, items, t, fontSize = 12.5, pillFontSize = 11.5 }) {
+  let curX = x;
+  const parts = [];
+  const pillH = 21;
+  const pillY = +(y - 14.5).toFixed(1);
+
+  for (const item of items) {
+    if (item.pill) {
+      const { svg, w } = stitchInlinePill({
+        x: Math.round(curX),
+        y: pillY,
+        text: item.pill,
+        t,
+        fontSize: pillFontSize,
+        h: pillH,
+        padX: 16,
+      });
+      parts.push(svg);
+      curX += w + (item.gapAfter ?? 5);
+    } else if (item.text) {
+      parts.push(
+        `<text x="${curX.toFixed(1)}" y="${y}" font-family="${FONT_SANS}" font-size="${fontSize}" font-weight="400" fill="${t.inkSecondary}">${esc(item.text)}</text>`
+      );
+      curX += measureSansWidth(item.text, fontSize) + (item.gapAfter ?? 5);
+    }
+  }
+  return parts.join("");
+}
+
+/**
+ * Compact uppercase monospace KPI block (mirrors Stitch's "4 KNOWN VULNERABILITIES" lockup).
+ */
+export function stitchKpiLockup({
+  x,
+  y,
+  value,
+  line1,
+  line2,
+  t,
+  valueSize = 28,
+  gap = 10,
+}) {
+  const valW = measureSansWidth(value, valueSize);
+  const labelX = +(x + valW + gap).toFixed(1);
+  return `
+    <text x="${x}" y="${y}" font-family="${FONT_SANS}" font-size="${valueSize}" font-weight="500" letter-spacing="-0.9" fill="${t.inkPrimary}">${esc(value)}</text>
+    <text x="${labelX}" y="${y - 11.5}" font-family="${FONT_MONO}" font-size="9.2" font-weight="500" letter-spacing="0.5" fill="${t.inkPrimary}">${esc(line1)}</text>
+    <text x="${labelX}" y="${y - 0.5}" font-family="${FONT_MONO}" font-size="9.2" font-weight="500" letter-spacing="0.5" fill="${t.inkSecondary}">${esc(line2)}</text>`;
 }

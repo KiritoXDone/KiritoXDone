@@ -2,7 +2,7 @@
 /**
  * Fetches live telemetry SVGs from https://github-stats-extended-backend-sigma.vercel.app
  * (/api/tokens, /api/ghfind, /api/overview), parses structured metrics into data/snapshot.json,
- * and renders bespoke Material 3 Expressive Bento SVGs (Light & Dark) into assets/.
+ * and renders bespoke Apple Keynote Bento SVGs (Light & Dark) into assets/.
  *
  * Usage:
  *   node scripts/sync.mjs                 # Fetch live cards from Vercel backend & render all SVGs
@@ -19,11 +19,10 @@ import {
   parseOverviewSvg,
   parseTokensSvg,
 } from "./lib/parse-cards.mjs";
-import { renderGhfindBento } from "./lib/render-ghfind.mjs";
-import { renderGithubBento } from "./lib/render-github.mjs";
 import { renderHero } from "./lib/render-hero.mjs";
 import { PILL_SPECS, renderPill } from "./lib/render-sections.mjs";
 import { renderTokensBento } from "./lib/render-tokens.mjs";
+import { renderTrioBento } from "./lib/render-trio.mjs";
 import { THEMES } from "./lib/theme.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -165,8 +164,10 @@ function renderAllAssets(snapshot) {
     const outputs = {
       [`hero-${mode}.svg`]: renderHero(theme, snapshot),
       [`bento-tokens-${mode}.svg`]: renderTokensBento(theme, snapshot.tokens),
-      [`bento-ghfind-${mode}.svg`]: renderGhfindBento(theme, snapshot.ghfind),
-      [`bento-github-${mode}.svg`]: renderGithubBento(theme, snapshot.overview),
+      [`bento-trio-${mode}.svg`]: renderTrioBento(theme, {
+        ghfind: snapshot.ghfind,
+        overview: snapshot.overview,
+      }),
     };
 
     for (const spec of PILL_SPECS) {
@@ -179,7 +180,7 @@ function renderAllAssets(snapshot) {
     }
   }
 
-  console.log(`Rendered ${filesWritten.length} Material 3 Expressive Bento SVGs into ${ASSETS_DIR}`);
+  console.log(`Rendered ${filesWritten.length} Stitch Labs Bento SVGs into ${ASSETS_DIR}`);
 }
 
 async function main() {
