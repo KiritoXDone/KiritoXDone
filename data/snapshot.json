@@ -1,10 +1,10 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-09T20:05:15.599Z",
+  "syncedAt": "2026-12-10T13:21:49.809Z",
   "tokens": {
     "total": "35.06B",
-    "rank": "#235",
+    "rank": "#243",
     "cost": "$32,462.94",
     "meta": "117d active · 4.5K sessions",
     "activeDays": "117d active",
@@ -52,9 +52,9 @@
     "score": "Lv.87",
     "weeklyDelta": "↑3 wk",
     "tier": "Body Integ.",
-    "rankLine": "@kiritoxdone · Top 4.9% · #1,530 / 31,630",
-    "topPct": "Top 4.9%",
-    "rankRatio": "#1,530 / 31,630",
+    "rankLine": "@kiritoxdone · Top 4.7% · #1,476 / 31,983",
+    "topPct": "Top 4.7%",
+    "rankRatio": "#1,476 / 31,983",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -93,18 +93,18 @@
         "total": 6
       }
     ],
-    "prCount": "84",
-    "prSummary": "66 into popular repos · 88% core code",
-    "popularPrCount": "66",
+    "prCount": "87",
+    "prSummary": "69 into popular repos · 88% core code",
+    "popularPrCount": "69",
     "coreCodePct": 88,
     "prRepos": [
       {
         "name": "pingdotgg/t3code",
-        "stars": "91k"
+        "stars": "95k"
       },
       {
         "name": "getpaseo/paseo",
-        "stars": "27k"
+        "stars": "28k"
       },
       {
         "name": "jlcodes99/cockpit-tools",
@@ -120,11 +120,11 @@
       },
       "commits": {
         "label": "Total Commits",
-        "value": "2.9k"
+        "value": "3k"
       },
       "prs": {
         "label": "Total PRs",
-        "value": "236"
+        "value": "241"
       },
       "issues": {
         "label": "Total Issues",
@@ -136,7 +136,7 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9344569288389513,
+    "rankProgress": 0.9363295880149813,
     "languages": [
       {
         "name": "C++",
@@ -146,8 +146,8 @@
       },
       {
         "name": "Kotlin",
-        "pctText": "15.5%",
-        "pct": 15.5,
+        "pctText": "15.6%",
+        "pct": 15.6,
         "color": "#A97BFF"
       },
       {
