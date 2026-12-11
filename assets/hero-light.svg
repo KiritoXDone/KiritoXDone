@@ -39,18 +39,18 @@
     <animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/>
   </circle>
   <text x="576" y="37.5" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="600" letter-spacing="0.7" fill="#52525b">@KIRITOXDONE</text>
-  <text x="812" y="37.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="500" fill="#767682">DEC 9, 2026</text>
+  <text x="812" y="37.5" text-anchor="end" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="500" fill="#767682">DEC 11, 2026</text>
   <line x1="562" y1="49" x2="812" y2="49" stroke="#dcdce4" stroke-width="1"/>
 
   
       
-      <text x="562" y="80" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="21" font-weight="500" letter-spacing="-0.6" fill="#111114">35.06B</text>
+      <text x="562" y="80" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="21" font-weight="500" letter-spacing="-0.6" fill="#111114">35.3B</text>
       <text x="646" y="76" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.2" font-weight="500" letter-spacing="0.5" fill="#767682">TOTAL TOKENS</text>
-      <text x="812" y="76" text-anchor="end" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="600" letter-spacing="0.4" fill="#4338f6">GLOBAL #243</text>
+      <text x="812" y="76" text-anchor="end" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="600" letter-spacing="0.4" fill="#4338f6">GLOBAL #241</text>
       <line x1="562" y1="95" x2="812" y2="95" stroke="#dcdce4" stroke-width="1"/>
       <text x="562" y="120" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="21" font-weight="500" letter-spacing="-0.6" fill="#111114">Lv.87</text>
       <text x="646" y="116" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.2" font-weight="500" letter-spacing="0.5" fill="#767682">DEV SCORE</text>
-      <text x="812" y="116" text-anchor="end" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="600" letter-spacing="0.4" fill="#4338f6">TOP 4.7%</text>
+      <text x="812" y="116" text-anchor="end" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="600" letter-spacing="0.4" fill="#4338f6">TOP 4.6%</text>
       <line x1="562" y1="135" x2="812" y2="135" stroke="#dcdce4" stroke-width="1"/>
       <text x="562" y="160" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="21" font-weight="500" letter-spacing="-0.6" fill="#111114">A+</text>
       <text x="646" y="156" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.2" font-weight="500" letter-spacing="0.5" fill="#767682">GITHUB RANK</text>

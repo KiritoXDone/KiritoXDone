@@ -1,18 +1,18 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-10T13:21:49.809Z",
+  "syncedAt": "2026-12-11T08:57:12.634Z",
   "tokens": {
-    "total": "35.06B",
-    "rank": "#243",
-    "cost": "$32,462.94",
-    "meta": "117d active · 4.5K sessions",
-    "activeDays": "117d active",
+    "total": "35.3B",
+    "rank": "#241",
+    "cost": "$32,559.01",
+    "meta": "118d active · 4.5K sessions",
+    "activeDays": "118d active",
     "sessions": "4.5K sessions",
     "breakdown": {
-      "input": "826.6M",
-      "output": "57.6M",
-      "cacheRead": "34.13B",
+      "input": "837.1M",
+      "output": "58.2M",
+      "cacheRead": "34.36B",
       "cacheSharePct": "97.3%"
     },
     "clients": [
@@ -23,8 +23,8 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 77,
-        "pctText": "77.0%",
+        "pct": 76.8,
+        "pctText": "76.8%",
         "color": "#70a5fd"
       },
       {
@@ -46,15 +46,15 @@
         "color": "#f5b83d"
       }
     ],
-    "updated": "Dec 9, 2026"
+    "updated": "Dec 11, 2026"
   },
   "ghfind": {
     "score": "Lv.87",
-    "weeklyDelta": "↑3 wk",
+    "weeklyDelta": "↑1 wk",
     "tier": "Body Integ.",
-    "rankLine": "@kiritoxdone · Top 4.7% · #1,476 / 31,983",
-    "topPct": "Top 4.7%",
-    "rankRatio": "#1,476 / 31,983",
+    "rankLine": "@kiritoxdone · Top 4.6% · #1,471 / 32,099",
+    "topPct": "Top 4.6%",
+    "rankRatio": "#1,471 / 32,099",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -120,11 +120,11 @@
       },
       "commits": {
         "label": "Total Commits",
-        "value": "3k"
+        "value": "3.1k"
       },
       "prs": {
         "label": "Total PRs",
-        "value": "241"
+        "value": "244"
       },
       "issues": {
         "label": "Total Issues",
@@ -136,30 +136,30 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9363295880149813,
+    "rankProgress": 0.9382022471910113,
     "languages": [
       {
         "name": "C++",
-        "pctText": "55.2%",
-        "pct": 55.2,
+        "pctText": "55.5%",
+        "pct": 55.5,
         "color": "#f34b7d"
       },
       {
         "name": "Kotlin",
-        "pctText": "15.6%",
-        "pct": 15.6,
+        "pctText": "15.5%",
+        "pct": 15.5,
         "color": "#A97BFF"
       },
       {
         "name": "C",
-        "pctText": "13.1%",
-        "pct": 13.1,
+        "pctText": "13.0%",
+        "pct": 13,
         "color": "#555555"
       },
       {
         "name": "Python",
-        "pctText": "10.3%",
-        "pct": 10.3,
+        "pctText": "10.2%",
+        "pct": 10.2,
         "color": "#3572A5"
       },
       {
