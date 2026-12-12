@@ -1,10 +1,10 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-12T05:17:34.093Z",
+  "syncedAt": "2026-12-12T21:42:21.492Z",
   "tokens": {
     "total": "35.66B",
-    "rank": "#242",
+    "rank": "#244",
     "cost": "$32,686.25",
     "meta": "119d active · 4.6K sessions",
     "activeDays": "119d active",
@@ -50,11 +50,11 @@
   },
   "ghfind": {
     "score": "Lv.87",
-    "weeklyDelta": "↑1 wk",
+    "weeklyDelta": "",
     "tier": "Body Integ.",
-    "rankLine": "@kiritoxdone · Top 4.6% · #1,461 / 32,331",
-    "topPct": "Top 4.6%",
-    "rankRatio": "#1,461 / 32,331",
+    "rankLine": "@kiritoxdone · Top 4.5% · #1,465 / 32,958",
+    "topPct": "Top 4.5%",
+    "rankRatio": "#1,465 / 32,958",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -136,7 +136,7 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9386704119850188,
+    "rankProgress": 0.9391385767790262,
     "languages": [
       {
         "name": "C++",
