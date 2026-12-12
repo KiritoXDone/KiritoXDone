@@ -1,18 +1,18 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-11T08:57:12.634Z",
+  "syncedAt": "2026-12-12T05:17:34.093Z",
   "tokens": {
-    "total": "35.3B",
-    "rank": "#241",
-    "cost": "$32,559.01",
-    "meta": "118d active · 4.5K sessions",
-    "activeDays": "118d active",
-    "sessions": "4.5K sessions",
+    "total": "35.66B",
+    "rank": "#242",
+    "cost": "$32,686.25",
+    "meta": "119d active · 4.6K sessions",
+    "activeDays": "119d active",
+    "sessions": "4.6K sessions",
     "breakdown": {
-      "input": "837.1M",
-      "output": "58.2M",
-      "cacheRead": "34.36B",
+      "input": "852.9M",
+      "output": "58.9M",
+      "cacheRead": "34.7B",
       "cacheSharePct": "97.3%"
     },
     "clients": [
@@ -23,14 +23,14 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 76.8,
-        "pctText": "76.8%",
+        "pct": 76.5,
+        "pctText": "76.5%",
         "color": "#70a5fd"
       },
       {
         "name": "gpt-5.6-sol",
-        "pct": 14.7,
-        "pctText": "14.7%",
+        "pct": 14.6,
+        "pctText": "14.6%",
         "color": "#bf91f3"
       },
       {
@@ -46,15 +46,15 @@
         "color": "#f5b83d"
       }
     ],
-    "updated": "Dec 11, 2026"
+    "updated": "Dec 12, 2026"
   },
   "ghfind": {
     "score": "Lv.87",
     "weeklyDelta": "↑1 wk",
     "tier": "Body Integ.",
-    "rankLine": "@kiritoxdone · Top 4.6% · #1,471 / 32,099",
+    "rankLine": "@kiritoxdone · Top 4.6% · #1,461 / 32,331",
     "topPct": "Top 4.6%",
-    "rankRatio": "#1,471 / 32,099",
+    "rankRatio": "#1,461 / 32,331",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -93,14 +93,14 @@
         "total": 6
       }
     ],
-    "prCount": "87",
-    "prSummary": "69 into popular repos · 88% core code",
-    "popularPrCount": "69",
-    "coreCodePct": 88,
+    "prCount": "88",
+    "prSummary": "70 into popular repos · 89% core code",
+    "popularPrCount": "70",
+    "coreCodePct": 89,
     "prRepos": [
       {
         "name": "pingdotgg/t3code",
-        "stars": "95k"
+        "stars": "97k"
       },
       {
         "name": "getpaseo/paseo",
@@ -120,7 +120,7 @@
       },
       "commits": {
         "label": "Total Commits",
-        "value": "3.1k"
+        "value": "3.2k"
       },
       "prs": {
         "label": "Total PRs",
@@ -136,7 +136,7 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9382022471910113,
+    "rankProgress": 0.9386704119850188,
     "languages": [
       {
         "name": "C++",
