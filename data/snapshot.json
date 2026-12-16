@@ -1,18 +1,18 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-16T01:58:42.375Z",
+  "syncedAt": "2026-12-16T16:46:43.891Z",
   "tokens": {
-    "total": "36.33B",
-    "rank": "#249",
-    "cost": "$32,999.44",
-    "meta": "122d active · 4.7K sessions",
-    "activeDays": "122d active",
-    "sessions": "4.7K sessions",
+    "total": "36.77B",
+    "rank": "#248",
+    "cost": "$33,278.45",
+    "meta": "123d active · 4.8K sessions",
+    "activeDays": "123d active",
+    "sessions": "4.8K sessions",
     "breakdown": {
-      "input": "882.3M",
-      "output": "60.4M",
-      "cacheRead": "35.34B",
+      "input": "892M",
+      "output": "61.5M",
+      "cacheRead": "35.77B",
       "cacheSharePct": "97.3%"
     },
     "clients": [
@@ -23,14 +23,14 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 75.8,
-        "pctText": "75.8%",
+        "pct": 75.2,
+        "pctText": "75.2%",
         "color": "#70a5fd"
       },
       {
         "name": "gpt-5.6-sol",
-        "pct": 14.5,
-        "pctText": "14.5%",
+        "pct": 14.4,
+        "pctText": "14.4%",
         "color": "#bf91f3"
       },
       {
@@ -46,15 +46,15 @@
         "color": "#f5b83d"
       }
     ],
-    "updated": "Dec 15, 2026"
+    "updated": "Dec 16, 2026"
   },
   "ghfind": {
     "score": "Lv.88",
     "weeklyDelta": "↑1 wk",
     "tier": "Body Integ.",
-    "rankLine": "@kiritoxdone · Top 3.8% · #1,407 / 37,179",
+    "rankLine": "@kiritoxdone · Top 3.8% · #1,408 / 37,337",
     "topPct": "Top 3.8%",
-    "rankRatio": "#1,407 / 37,179",
+    "rankRatio": "#1,408 / 37,337",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -116,15 +116,15 @@
     "stats": {
       "stars": {
         "label": "Total Stars",
-        "value": "3.1k"
+        "value": "3.2k"
       },
       "commits": {
         "label": "Total Commits",
-        "value": "3.5k"
+        "value": "3.7k"
       },
       "prs": {
         "label": "Total PRs",
-        "value": "253"
+        "value": "254"
       },
       "issues": {
         "label": "Total Issues",
@@ -136,18 +136,18 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9442883895131086,
+    "rankProgress": 0.9456928838951311,
     "languages": [
       {
         "name": "C++",
-        "pctText": "55.5%",
-        "pct": 55.5,
+        "pctText": "55.4%",
+        "pct": 55.4,
         "color": "#f34b7d"
       },
       {
         "name": "Kotlin",
-        "pctText": "15.5%",
-        "pct": 15.5,
+        "pctText": "15.6%",
+        "pct": 15.6,
         "color": "#A97BFF"
       },
       {
