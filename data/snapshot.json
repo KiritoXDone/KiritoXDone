@@ -1,18 +1,18 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-15T00:47:58.992Z",
+  "syncedAt": "2026-12-16T01:58:42.375Z",
   "tokens": {
-    "total": "35.84B",
+    "total": "36.33B",
     "rank": "#249",
-    "cost": "$32,753.06",
-    "meta": "121d active · 4.6K sessions",
-    "activeDays": "121d active",
-    "sessions": "4.6K sessions",
+    "cost": "$32,999.44",
+    "meta": "122d active · 4.7K sessions",
+    "activeDays": "122d active",
+    "sessions": "4.7K sessions",
     "breakdown": {
-      "input": "860.6M",
-      "output": "59.3M",
-      "cacheRead": "34.88B",
+      "input": "882.3M",
+      "output": "60.4M",
+      "cacheRead": "35.34B",
       "cacheSharePct": "97.3%"
     },
     "clients": [
@@ -23,14 +23,14 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 76.4,
-        "pctText": "76.4%",
+        "pct": 75.8,
+        "pctText": "75.8%",
         "color": "#70a5fd"
       },
       {
         "name": "gpt-5.6-sol",
-        "pct": 14.6,
-        "pctText": "14.6%",
+        "pct": 14.5,
+        "pctText": "14.5%",
         "color": "#bf91f3"
       },
       {
@@ -46,15 +46,15 @@
         "color": "#f5b83d"
       }
     ],
-    "updated": "Dec 14, 2026"
+    "updated": "Dec 15, 2026"
   },
   "ghfind": {
-    "score": "Lv.87",
-    "weeklyDelta": "",
+    "score": "Lv.88",
+    "weeklyDelta": "↑1 wk",
     "tier": "Body Integ.",
-    "rankLine": "@kiritoxdone · Top 4.3% · #1,468 / 34,599",
-    "topPct": "Top 4.3%",
-    "rankRatio": "#1,468 / 34,599",
+    "rankLine": "@kiritoxdone · Top 3.8% · #1,407 / 37,179",
+    "topPct": "Top 3.8%",
+    "rankRatio": "#1,407 / 37,179",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -100,7 +100,7 @@
     "prRepos": [
       {
         "name": "pingdotgg/t3code",
-        "stars": "98k"
+        "stars": "101k"
       },
       {
         "name": "getpaseo/paseo",
@@ -108,7 +108,7 @@
       },
       {
         "name": "jlcodes99/cockpit-tools",
-        "stars": "21k"
+        "stars": "22k"
       }
     ]
   },
@@ -124,19 +124,19 @@
       },
       "prs": {
         "label": "Total PRs",
-        "value": "249"
+        "value": "253"
       },
       "issues": {
         "label": "Total Issues",
-        "value": "112"
+        "value": "114"
       },
       "contribs": {
         "label": "Contributed To",
-        "value": "37"
+        "value": "38"
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9428838951310862,
+    "rankProgress": 0.9442883895131086,
     "languages": [
       {
         "name": "C++",
