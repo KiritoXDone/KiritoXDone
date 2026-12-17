@@ -1,10 +1,10 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-16T23:48:48.809Z",
+  "syncedAt": "2026-12-17T04:53:50.515Z",
   "tokens": {
     "total": "36.77B",
-    "rank": "#248",
+    "rank": "#249",
     "cost": "$33,278.45",
     "meta": "123d active · 4.8K sessions",
     "activeDays": "123d active",
@@ -52,9 +52,9 @@
     "score": "Lv.88",
     "weeklyDelta": "↑1 wk",
     "tier": "Body Integ.",
-    "rankLine": "@kiritoxdone · Top 3.8% · #1,409 / 37,473",
+    "rankLine": "@kiritoxdone · Top 3.8% · #1,412 / 37,489",
     "topPct": "Top 3.8%",
-    "rankRatio": "#1,409 / 37,473",
+    "rankRatio": "#1,412 / 37,489",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -140,20 +140,20 @@
     "languages": [
       {
         "name": "C++",
-        "pctText": "55.4%",
-        "pct": 55.4,
+        "pctText": "55.3%",
+        "pct": 55.3,
         "color": "#f34b7d"
       },
       {
         "name": "Kotlin",
-        "pctText": "15.6%",
-        "pct": 15.6,
+        "pctText": "15.7%",
+        "pct": 15.7,
         "color": "#A97BFF"
       },
       {
         "name": "C",
-        "pctText": "13.0%",
-        "pct": 13,
+        "pctText": "12.9%",
+        "pct": 12.9,
         "color": "#555555"
       },
       {
