@@ -1,7 +1,7 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-17T12:30:58.506Z",
+  "syncedAt": "2026-12-17T21:50:59.350Z",
   "tokens": {
     "total": "36.77B",
     "rank": "#250",
@@ -49,12 +49,12 @@
     "updated": "Dec 16, 2026"
   },
   "ghfind": {
-    "score": "Lv.88",
-    "weeklyDelta": "↑1 wk",
+    "score": "Lv.89",
+    "weeklyDelta": "",
     "tier": "Body Integ.",
-    "rankLine": "@kiritoxdone · Top 3.8% · #1,415 / 37,585",
-    "topPct": "Top 3.8%",
-    "rankRatio": "#1,415 / 37,585",
+    "rankLine": "@kiritoxdone · Top 3.4% · #1,262 / 37,604",
+    "topPct": "Top 3.4%",
+    "rankRatio": "#1,262 / 37,604",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -71,7 +71,7 @@
       {
         "key": "contribution_quality",
         "label": "Contribs",
-        "filled": 5,
+        "filled": 6,
         "total": 6
       },
       {
@@ -93,14 +93,14 @@
         "total": 6
       }
     ],
-    "prCount": "88",
-    "prSummary": "70 into popular repos · 89% core code",
-    "popularPrCount": "70",
+    "prCount": "100",
+    "prSummary": "80 into popular repos · 89% core code",
+    "popularPrCount": "80",
     "coreCodePct": 89,
     "prRepos": [
       {
         "name": "pingdotgg/t3code",
-        "stars": "101k"
+        "stars": "104k"
       },
       {
         "name": "getpaseo/paseo",
@@ -120,11 +120,11 @@
       },
       "commits": {
         "label": "Total Commits",
-        "value": "3.7k"
+        "value": "3.9k"
       },
       "prs": {
         "label": "Total PRs",
-        "value": "264"
+        "value": "275"
       },
       "issues": {
         "label": "Total Issues",
@@ -136,7 +136,7 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9470973782771537,
+    "rankProgress": 0.9499063670411986,
     "languages": [
       {
         "name": "C++",
