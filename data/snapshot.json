@@ -1,18 +1,18 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-19T20:56:41.539Z",
+  "syncedAt": "2026-12-20T03:54:14.689Z",
   "tokens": {
-    "total": "41.57B",
-    "rank": "#229",
-    "cost": "$36,132.31",
-    "meta": "126d active · 5.2K sessions",
-    "activeDays": "126d active",
-    "sessions": "5.2K sessions",
+    "total": "42.94B",
+    "rank": "#223",
+    "cost": "$37,005.29",
+    "meta": "127d active · 5.4K sessions",
+    "activeDays": "127d active",
+    "sessions": "5.4K sessions",
     "breakdown": {
-      "input": "984.4M",
-      "output": "72.2M",
-      "cacheRead": "40.46B",
+      "input": "1.01B",
+      "output": "74.9M",
+      "cacheRead": "41.8B",
       "cacheSharePct": "97.3%"
     },
     "clients": [
@@ -23,38 +23,38 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 69.2,
-        "pctText": "69.2%",
+        "pct": 67.6,
+        "pctText": "67.6%",
         "color": "#70a5fd"
       },
       {
-        "name": "gpt-5.6-sol",
-        "pct": 13.2,
-        "pctText": "13.2%",
+        "name": "gpt-6.3-astra",
+        "pct": 10.6,
+        "pctText": "10.6%",
         "color": "#bf91f3"
       },
       {
-        "name": "gpt-6.2-sol",
-        "pct": 2.2,
-        "pctText": "2.2%",
+        "name": "gpt-5.6-sol",
+        "pct": 12.9,
+        "pctText": "12.9%",
         "color": "#38bdae"
       },
       {
-        "name": "gpt-6.1-terra",
-        "pct": 0.9,
-        "pctText": "0.9%",
+        "name": "gpt-6.2-sol",
+        "pct": 2.1,
+        "pctText": "2.1%",
         "color": "#f5b83d"
       }
     ],
-    "updated": "Dec 19, 2026"
+    "updated": "Dec 20, 2026"
   },
   "ghfind": {
     "score": "Lv.90",
     "weeklyDelta": "",
     "tier": "Grand Asc.",
-    "rankLine": "@kiritoxdone · Top 3.1% · #1,153 / 37,933",
+    "rankLine": "@kiritoxdone · Top 3.1% · #1,155 / 37,935",
     "topPct": "Top 3.1%",
-    "rankRatio": "#1,153 / 37,933",
+    "rankRatio": "#1,155 / 37,935",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -120,11 +120,11 @@
       },
       "commits": {
         "label": "Total Commits",
-        "value": "4.8k"
+        "value": "4.9k"
       },
       "prs": {
         "label": "Total PRs",
-        "value": "326"
+        "value": "331"
       },
       "issues": {
         "label": "Total Issues",
@@ -136,7 +136,7 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9597378277153559,
+    "rankProgress": 0.9606741573033708,
     "languages": [
       {
         "name": "C++",
