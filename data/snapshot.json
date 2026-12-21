@@ -1,19 +1,19 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-20T21:11:08.467Z",
+  "syncedAt": "2026-12-21T04:20:20.410Z",
   "tokens": {
-    "total": "42.94B",
+    "total": "43.08B",
     "rank": "#224",
-    "cost": "$37,005.29",
-    "meta": "127d active · 5.4K sessions",
-    "activeDays": "127d active",
+    "cost": "$37,093.55",
+    "meta": "128d active · 5.4K sessions",
+    "activeDays": "128d active",
     "sessions": "5.4K sessions",
     "breakdown": {
       "input": "1.01B",
-      "output": "74.9M",
-      "cacheRead": "41.8B",
-      "cacheSharePct": "97.3%"
+      "output": "75.2M",
+      "cacheRead": "41.95B",
+      "cacheSharePct": "97.4%"
     },
     "clients": [
       "codex",
@@ -23,14 +23,14 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 67.6,
-        "pctText": "67.6%",
+        "pct": 67.4,
+        "pctText": "67.4%",
         "color": "#70a5fd"
       },
       {
         "name": "gpt-6.3-astra",
-        "pct": 10.6,
-        "pctText": "10.6%",
+        "pct": 10.8,
+        "pctText": "10.8%",
         "color": "#bf91f3"
       },
       {
@@ -46,15 +46,15 @@
         "color": "#f5b83d"
       }
     ],
-    "updated": "Dec 20, 2026"
+    "updated": "Dec 21, 2026"
   },
   "ghfind": {
     "score": "Lv.90",
     "weeklyDelta": "",
     "tier": "Grand Asc.",
-    "rankLine": "@kiritoxdone · Top 3.1% · #1,158 / 38,028",
-    "topPct": "Top 3.1%",
-    "rankRatio": "#1,158 / 38,028",
+    "rankLine": "@kiritoxdone · Top 3.0% · #1,154 / 38,432",
+    "topPct": "Top 3.0%",
+    "rankRatio": "#1,154 / 38,432",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -120,7 +120,7 @@
       },
       "commits": {
         "label": "Total Commits",
-        "value": "5.4k"
+        "value": "5.6k"
       },
       "prs": {
         "label": "Total PRs",
@@ -136,7 +136,7 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9625468164794008,
+    "rankProgress": 0.9630149812734082,
     "languages": [
       {
         "name": "C++",
