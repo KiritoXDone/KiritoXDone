@@ -1,10 +1,10 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-21T04:20:20.410Z",
+  "syncedAt": "2026-12-21T14:27:20.146Z",
   "tokens": {
     "total": "43.08B",
-    "rank": "#224",
+    "rank": "#225",
     "cost": "$37,093.55",
     "meta": "128d active · 5.4K sessions",
     "activeDays": "128d active",
@@ -52,9 +52,9 @@
     "score": "Lv.90",
     "weeklyDelta": "",
     "tier": "Grand Asc.",
-    "rankLine": "@kiritoxdone · Top 3.0% · #1,154 / 38,432",
-    "topPct": "Top 3.0%",
-    "rankRatio": "#1,154 / 38,432",
+    "rankLine": "@kiritoxdone · Top 2.8% · #1,074 / 38,820",
+    "topPct": "Top 2.8%",
+    "rankRatio": "#1,074 / 38,820",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -93,18 +93,18 @@
         "total": 6
       }
     ],
-    "prCount": "128",
-    "prSummary": "106 into popular repos · 71% core code",
-    "popularPrCount": "106",
-    "coreCodePct": 71,
+    "prCount": "154",
+    "prSummary": "132 into popular repos · 63% core code",
+    "popularPrCount": "132",
+    "coreCodePct": 63,
     "prRepos": [
       {
         "name": "pingdotgg/t3code",
-        "stars": "106k"
+        "stars": "107k"
       },
       {
         "name": "getpaseo/paseo",
-        "stars": "28k"
+        "stars": "29k"
       },
       {
         "name": "jlcodes99/cockpit-tools",
@@ -120,15 +120,15 @@
       },
       "commits": {
         "label": "Total Commits",
-        "value": "5.6k"
+        "value": "5.9k"
       },
       "prs": {
         "label": "Total PRs",
-        "value": "338"
+        "value": "356"
       },
       "issues": {
         "label": "Total Issues",
-        "value": "138"
+        "value": "149"
       },
       "contribs": {
         "label": "Contributed To",
@@ -136,7 +136,7 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9630149812734082,
+    "rankProgress": 0.9648876404494382,
     "languages": [
       {
         "name": "C++",
