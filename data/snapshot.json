@@ -1,18 +1,18 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-22T00:07:44.061Z",
+  "syncedAt": "2026-12-22T13:36:55.566Z",
   "tokens": {
-    "total": "43.08B",
-    "rank": "#225",
-    "cost": "$37,093.55",
-    "meta": "128d active · 5.4K sessions",
-    "activeDays": "128d active",
+    "total": "44.07B",
+    "rank": "#223",
+    "cost": "$37,612.85",
+    "meta": "130d active · 5.4K sessions",
+    "activeDays": "130d active",
     "sessions": "5.4K sessions",
     "breakdown": {
-      "input": "1.01B",
-      "output": "75.2M",
-      "cacheRead": "41.95B",
+      "input": "1.03B",
+      "output": "76.8M",
+      "cacheRead": "42.91B",
       "cacheSharePct": "97.4%"
     },
     "clients": [
@@ -23,20 +23,20 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 67.4,
-        "pctText": "67.4%",
+        "pct": 66.5,
+        "pctText": "66.5%",
         "color": "#70a5fd"
       },
       {
         "name": "gpt-6.3-astra",
-        "pct": 10.8,
-        "pctText": "10.8%",
+        "pct": 11.8,
+        "pctText": "11.8%",
         "color": "#bf91f3"
       },
       {
         "name": "gpt-5.6-sol",
-        "pct": 12.9,
-        "pctText": "12.9%",
+        "pct": 12.7,
+        "pctText": "12.7%",
         "color": "#38bdae"
       },
       {
@@ -46,15 +46,15 @@
         "color": "#f5b83d"
       }
     ],
-    "updated": "Dec 21, 2026"
+    "updated": "Dec 22, 2026"
   },
   "ghfind": {
     "score": "Lv.90",
     "weeklyDelta": "",
     "tier": "Grand Asc.",
-    "rankLine": "@kiritoxdone · Top 2.8% · #1,075 / 38,898",
+    "rankLine": "@kiritoxdone · Top 2.8% · #1,082 / 38,970",
     "topPct": "Top 2.8%",
-    "rankRatio": "#1,075 / 38,898",
+    "rankRatio": "#1,082 / 38,970",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -120,15 +120,15 @@
       },
       "commits": {
         "label": "Total Commits",
-        "value": "6.2k"
+        "value": "6.8k"
       },
       "prs": {
         "label": "Total PRs",
-        "value": "356"
+        "value": "361"
       },
       "issues": {
         "label": "Total Issues",
-        "value": "149"
+        "value": "151"
       },
       "contribs": {
         "label": "Contributed To",
@@ -136,7 +136,7 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9653558052434457,
+    "rankProgress": 0.9662921348314607,
     "languages": [
       {
         "name": "C++",
@@ -146,8 +146,8 @@
       },
       {
         "name": "Kotlin",
-        "pctText": "16.1%",
-        "pct": 16.1,
+        "pctText": "16.2%",
+        "pct": 16.2,
         "color": "#A97BFF"
       },
       {
@@ -164,8 +164,8 @@
       },
       {
         "name": "TypeScript",
-        "pctText": "4.3%",
-        "pct": 4.3,
+        "pctText": "4.2%",
+        "pct": 4.2,
         "color": "#3178c6"
       },
       {
