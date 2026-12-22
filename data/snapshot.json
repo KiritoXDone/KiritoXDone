@@ -1,18 +1,18 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-22T13:36:55.566Z",
+  "syncedAt": "2026-12-22T22:47:42.888Z",
   "tokens": {
-    "total": "44.07B",
-    "rank": "#223",
-    "cost": "$37,612.85",
+    "total": "44.27B",
+    "rank": "#222",
+    "cost": "$37,733.89",
     "meta": "130d active · 5.4K sessions",
     "activeDays": "130d active",
     "sessions": "5.4K sessions",
     "breakdown": {
       "input": "1.03B",
-      "output": "76.8M",
-      "cacheRead": "42.91B",
+      "output": "77.1M",
+      "cacheRead": "43.11B",
       "cacheSharePct": "97.4%"
     },
     "clients": [
@@ -23,14 +23,14 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 66.5,
-        "pctText": "66.5%",
+        "pct": 66.4,
+        "pctText": "66.4%",
         "color": "#70a5fd"
       },
       {
         "name": "gpt-6.3-astra",
-        "pct": 11.8,
-        "pctText": "11.8%",
+        "pct": 12,
+        "pctText": "12.0%",
         "color": "#bf91f3"
       },
       {
@@ -52,9 +52,9 @@
     "score": "Lv.90",
     "weeklyDelta": "",
     "tier": "Grand Asc.",
-    "rankLine": "@kiritoxdone · Top 2.8% · #1,082 / 38,970",
+    "rankLine": "@kiritoxdone · Top 2.8% · #1,084 / 38,981",
     "topPct": "Top 2.8%",
-    "rankRatio": "#1,082 / 38,970",
+    "rankRatio": "#1,084 / 38,981",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -116,15 +116,15 @@
     "stats": {
       "stars": {
         "label": "Total Stars",
-        "value": "3.2k"
+        "value": "3.3k"
       },
       "commits": {
         "label": "Total Commits",
-        "value": "6.8k"
+        "value": "7k"
       },
       "prs": {
         "label": "Total PRs",
-        "value": "361"
+        "value": "364"
       },
       "issues": {
         "label": "Total Issues",
@@ -136,42 +136,42 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9662921348314607,
+    "rankProgress": 0.9672284644194756,
     "languages": [
       {
         "name": "C++",
-        "pctText": "55.0%",
-        "pct": 55,
+        "pctText": "52.6%",
+        "pct": 52.6,
         "color": "#f34b7d"
       },
       {
         "name": "Kotlin",
-        "pctText": "16.2%",
-        "pct": 16.2,
+        "pctText": "19.8%",
+        "pct": 19.8,
         "color": "#A97BFF"
       },
       {
         "name": "C",
-        "pctText": "12.9%",
-        "pct": 12.9,
+        "pctText": "12.3%",
+        "pct": 12.3,
         "color": "#555555"
       },
       {
         "name": "Python",
-        "pctText": "10.2%",
-        "pct": 10.2,
+        "pctText": "9.7%",
+        "pct": 9.7,
         "color": "#3572A5"
       },
       {
         "name": "TypeScript",
-        "pctText": "4.2%",
-        "pct": 4.2,
+        "pctText": "4.1%",
+        "pct": 4.1,
         "color": "#3178c6"
       },
       {
         "name": "Rust",
-        "pctText": "1.6%",
-        "pct": 1.6,
+        "pctText": "1.5%",
+        "pct": 1.5,
         "color": "#dea584"
       }
     ]
