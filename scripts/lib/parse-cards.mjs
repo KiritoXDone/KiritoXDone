@@ -37,6 +37,13 @@ function matchTestIdText(svg, testId) {
   return m ? decodeEntities(m[1]) : "";
 }
 
+// Older Extended cards have only a rounded display label.
+function exactCount(svg, testId) {
+  const tag = svg.match(new RegExp(`<[^<>]*data-testid="${testId}"[^<>]*>`))?.[0];
+  const count = Number(tag?.match(/\bdata-total="(\d+)"/)?.[1]);
+  return Number.isSafeInteger(count) ? count : undefined;
+}
+
 function extractGroup(svg, testId) {
   const startRe = new RegExp(`<g[^>]*data-testid="${testId}"[^>]*>`, "i");
   const startMatch = startRe.exec(svg);
@@ -121,6 +128,7 @@ export function parseTokensSvg(svg) {
 
   return {
     total,
+    count: exactCount(svg, "tokens-total"),
     rank,
     cost,
     meta: metaRaw,
@@ -230,7 +238,8 @@ export function parseOverviewSvg(svg) {
     const labelMatch = g.match(/class="ov-stat-label"[^>]*>([^<]+)</);
     stats[id] = {
       label: labelMatch ? decodeEntities(labelMatch[1]) : id,
-      value: valMatch ? decodeEntities(valMatch[1]) : "0",
+      value: valMatch ? decodeEntities(valMatch[1]) : "",
+      count: exactCount(g, `overview-stat-${id}`),
     };
   }
 

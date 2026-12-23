@@ -37,19 +37,35 @@ function strand(u) {
   return path + "Z";
 }
 
-export function renderHero(theme, compact = false) {
+export function renderWordmark(theme, compact = false) {
+  const dark = theme.name === "dark";
+  const ink = dark ? "#f5f5f6" : "#101012";
+  const muted = dark ? "#aaaab0" : "#58585d";
+  const [w, h] = compact ? [221, 101] : [351, 158];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" role="img" aria-labelledby="name">
+  <title id="name">KiritoXD — Agent Engineer</title>
+  <g fill="${ink}" transform="${compact ? "translate(1 16) scale(.65)" : "translate(2 32) scale(.96)"}">${wordmark}
+  </g>
+  <g transform="${compact ? "translate(2 79)" : "translate(3 129)"}">
+    <path d="m0 10 7-18h5L5 10Zm10 0 7-18h5l-7 18Z" fill="${ink}"/>
+    <text x="36" y="8" fill="${muted}" font-family="${FONT_MONO}" font-size="${compact ? 17 : 19}" letter-spacing="${compact ? 1.35 : 2.5}" font-weight="500">AGENT ENGINEER</text>
+  </g>
+</svg>
+`;
+}
+
+export function renderOrbit(theme, compact = false) {
   const dark = theme.name === "dark";
   const ink = dark ? "#f5f5f6" : "#101012";
   const muted = dark ? "#aaaab0" : "#58585d";
   const tones = dark ? ["#717177", "#fafafa", "#97979e", "#eeeeef"] : ["#aaaab0", "#161619", "#707076", "#101012"];
-  const [w, h] = compact ? [560, 146] : [960, 224];
+  const [w, h] = compact ? [303, 146] : [563, 223];
   const count = compact ? 19 : 33;
   const threads = Array.from({ length: count }, (_, i) =>
     `      <path d="${strand(i / (count - 1))}"/>`
   ).join("\n");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" role="img" aria-labelledby="name">
-  <title id="name">KiritoXD — Agent Engineer</title>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" aria-hidden="true">
   <style>
     .trace { display: none }
     @media (prefers-reduced-motion: no-preference) {
@@ -64,13 +80,7 @@ export function renderHero(theme, compact = false) {
       <stop offset=".55" stop-color="${tones[2]}"/><stop offset="1" stop-color="${tones[3]}"/>
     </linearGradient>
   </defs>
-  <g fill="${ink}" transform="${compact ? "translate(2 33) scale(.65)" : "translate(2 56) scale(.96)"}">${wordmark}
-  </g>
-  <g transform="${compact ? "translate(2 96)" : "translate(3 153)"}">
-    <path d="m0 10 7-18h5L5 10Zm10 0 7-18h5l-7 18Z" fill="${ink}"/>
-    <text x="36" y="8" fill="${muted}" font-family="${FONT_MONO}" font-size="${compact ? 17 : 19}" letter-spacing="${compact ? 1.35 : 2.5}" font-weight="500">AGENT ENGINEER</text>
-  </g>
-  <g transform="${compact ? "translate(404 73) scale(.54)" : "translate(674 111)"}">
+  <g transform="${compact ? "translate(152 73) scale(.54)" : "translate(281 111)"}">
     <path d="M-271-94v14m-7-7h14m536 171v14m-7-7h14" stroke="${muted}" opacity=".55" stroke-width="${compact ? 2 : 1}"/>
     <g stroke="url(#wire)" stroke-width="${compact ? 1.6 : 1.04}" stroke-opacity=".92">
 ${threads}

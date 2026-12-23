@@ -5,9 +5,9 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { renderActivity, updateHistory } from "../scripts/lib/render-activity.mjs";
+import { updateHistory } from "../scripts/lib/history.mjs";
+import { parseOverviewSvg, parseTokensSvg } from "../scripts/lib/parse-cards.mjs";
 import { renderStats } from "../scripts/lib/render-stats.mjs";
-import { THEMES } from "../scripts/lib/theme.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (base, name) => fs.readFileSync(path.join(base, name), "utf8");
@@ -33,21 +33,50 @@ test("a refresh replaces today's values, trims the UTC window and never fills ga
   ]);
 });
 
-test("new, constant and partial series render without invented points", () => {
-  const snapshot = { ...sample, syncedAt: "2026-12-23T05:00:00Z", history: [] };
-  for (const theme of Object.values(THEMES)) {
-    for (const compact of [false, true]) {
-      assert.doesNotMatch(renderActivity(theme, snapshot, compact), /<circle/);
-      const history = [
-        { date: "2026-12-10", stars: "3K" },
-        { date: "2026-12-23", stars: "3K", tokens: "1B" },
-      ];
-      const chart = renderActivity(theme, { ...snapshot, history }, compact);
-      assert.doesNotMatch(chart, /NaN|undefined|Infinity/);
-      assert.equal(chart.match(/<circle/g)?.length, 1);
-      assert.ok(chart.includes(compact ? "M0 14L116 14" : "M0 19L106 19"));
+test("the archive keeps Extended labels alongside exact chart data, including zero", () => {
+  const overview = parseOverviewSvg(`<svg><text data-testid="overview-rank">A+</text>
+    <g data-testid="overview-stat-stars" data-total="0"><text class="ov-stat-val">0</text></g>
+    <g data-testid="overview-stat-commits" data-total="7011"><text class="ov-stat-val">7k</text></g></svg>`);
+  const tokens = parseTokensSvg(`<svg><text data-testid="tokens-total" data-total="44461543193">44.46B</text></svg>`);
+  const syncedAt = "2026-12-23T05:00:00Z";
+  const history = updateHistory([], { syncedAt, overview, tokens });
+  assert.deepEqual(history, [{
+    date: "2026-12-23", stars: "0", commits: "7k", tokens: "44.46B",
+    counts: { stars: 0, commits: 7011, tokens: 44_461_543_193 },
+  }]);
+  assert.match(renderStats({ ...sample, history }), /\| 0 \| 7k \| 44\.46B \|/);
+  const oldCard = parseTokensSvg('<svg><text data-testid="tokens-total">45B</text></svg>');
+  const revised = updateHistory(history, { syncedAt, tokens: oldCard });
+  assert.deepEqual(revised[0].counts, { stars: 0, commits: 7011 });
+  assert.equal(history[0].counts.tokens, 44_461_543_193);
+  assert.deepEqual(updateHistory([], { syncedAt }), []);
+});
+
+test("rank badges follow the wordmark and both live images cover each layout and theme", () => {
+  const md = read(root, "README.md");
+  const urls = Array.from(md.matchAll(/(?:src|srcset)="(https:[^"]+)"/g),
+    ([, url]) => new URL(url.replaceAll("&amp;", "&")));
+  assert.equal(urls.length, 8);
+  const variants = new Set();
+  for (const url of urls) {
+    assert.equal(url.origin, sample.source);
+    assert.equal(url.pathname, "/api/activity");
+    assert.equal(url.searchParams.get("username"), sample.username);
+    variants.add([
+      url.searchParams.get("view") ?? "totals",
+      url.searchParams.get("layout") ?? "wide",
+      url.searchParams.get("theme"),
+    ].join("/"));
+  }
+  for (const view of ["badges", "totals"]) {
+    for (const layout of ["compact", "wide"]) {
+      for (const theme of ["dark", "light"]) {
+        assert.ok(variants.has(`${view}/${layout}/${theme}`));
+      }
     }
   }
+  assert.match(md, /Agent Engineer">\s*<\/picture><br>\s*<picture>[\s\S]*?view=badges/);
+  assert.doesNotMatch(md, /assets\/activity-/);
 });
 
 test("model names cannot insert markup or new table rows", () => {

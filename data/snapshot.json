@@ -1,18 +1,19 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-23T06:45:54.439Z",
+  "syncedAt": "2026-12-23T07:44:29.287Z",
   "tokens": {
-    "total": "44.4B",
+    "total": "44.48B",
+    "count": 44480466132,
     "rank": "#221",
-    "cost": "$37,815.54",
+    "cost": "$37,870.36",
     "meta": "131d active · 5.4K sessions",
     "activeDays": "131d active",
     "sessions": "5.4K sessions",
     "breakdown": {
-      "input": "1.03B",
-      "output": "77.6M",
-      "cacheRead": "43.23B",
+      "input": "1.04B",
+      "output": "77.8M",
+      "cacheRead": "43.31B",
       "cacheSharePct": "97.4%"
     },
     "clients": [
@@ -23,14 +24,14 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 66.1,
-        "pctText": "66.1%",
+        "pct": 66,
+        "pctText": "66.0%",
         "color": "#70a5fd"
       },
       {
         "name": "gpt-6.3-astra",
-        "pct": 12.3,
-        "pctText": "12.3%",
+        "pct": 12.4,
+        "pctText": "12.4%",
         "color": "#bf91f3"
       },
       {
@@ -52,9 +53,9 @@
     "score": "Lv.90",
     "weeklyDelta": "",
     "tier": "Grand Asc.",
-    "rankLine": "@kiritoxdone · Top 2.7% · #1,047 / 38,992",
+    "rankLine": "@kiritoxdone · Top 2.7% · #1,047 / 38,995",
     "topPct": "Top 2.7%",
-    "rankRatio": "#1,047 / 38,992",
+    "rankRatio": "#1,047 / 38,995",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -116,23 +117,28 @@
     "stats": {
       "stars": {
         "label": "Total Stars",
-        "value": "3.3k"
+        "value": "3.3k",
+        "count": 3277
       },
       "commits": {
         "label": "Total Commits",
-        "value": "7.1k"
+        "value": "7.1k",
+        "count": 7116
       },
       "prs": {
         "label": "Total PRs",
-        "value": "365"
+        "value": "365",
+        "count": 365
       },
       "issues": {
         "label": "Total Issues",
-        "value": "152"
+        "value": "152",
+        "count": 152
       },
       "contribs": {
         "label": "Contributed To",
-        "value": "41"
+        "value": "41",
+        "count": 41
       }
     },
     "rankLevel": "A+",
@@ -146,8 +152,8 @@
       },
       {
         "name": "Kotlin",
-        "pctText": "19.8%",
-        "pct": 19.8,
+        "pctText": "19.9%",
+        "pct": 19.9,
         "color": "#A97BFF"
       },
       {
@@ -259,7 +265,12 @@
       "date": "2026-12-23",
       "stars": "3.3k",
       "commits": "7.1k",
-      "tokens": "44.4B"
+      "tokens": "44.48B",
+      "counts": {
+        "stars": 3277,
+        "commits": 7116,
+        "tokens": 44480466132
+      }
     }
   ]
 }

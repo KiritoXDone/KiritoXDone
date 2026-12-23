@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="351" height="158" viewBox="0 0 351 158" fill="none" role="img" aria-labelledby="name">
+  <title id="name">KiritoXD — Agent Engineer</title>
+  <g fill="#f5f5f6" transform="translate(2 32) scale(.96)">
+  <path d="M0 0h12v31L39 0h15L29 28l26 38H40L21 37l-9 10v19H0Z"/>
+  <path d="M59 18h11v48H59ZM78 18h11v8c3-6 8-9 16-9v11c-10-1-16 4-16 14v24H78ZM111 18h11v48h-11Z"/>
+  <circle cx="64.5" cy="5.5" r="6.5"/><circle cx="116.5" cy="5.5" r="6.5"/>
+  <path d="M135 5h11v13h11v9h-11v23q0 7 7 7h4v9q-3 1-7 1-15 0-15-16V27h-7v-9h7Z"/>
+  <path fill-rule="evenodd" d="M185 17c14 0 24 10 24 25s-10 25-24 25-24-10-24-25 10-25 24-25Zm0 9.5c-8 0-12.5 6-12.5 15.5s4.5 15.5 12.5 15.5 12.5-6 12.5-15.5-4.5-15.5-12.5-15.5Z"/>
+  <path d="M209 0h14l15 23 15-23h14l-22 32 23 34h-14l-16-24-16 24h-14l23-34Z"/>
+  <path fill-rule="evenodd" d="M273 0h23c21 0 33 12 33 33s-12 33-33 33h-23Zm12 10.5v45h10c14 0 21.5-7.5 21.5-22.5S309 10.5 295 10.5Z"/>
+  </g>
+  <g transform="translate(3 129)">
+    <path d="m0 10 7-18h5L5 10Zm10 0 7-18h5l-7 18Z" fill="#f5f5f6"/>
+    <text x="36" y="8" fill="#aaaab0" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="19" letter-spacing="2.5" font-weight="500">AGENT ENGINEER</text>
+  </g>
+</svg>

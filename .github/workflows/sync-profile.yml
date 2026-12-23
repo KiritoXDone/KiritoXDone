@@ -1,9 +1,9 @@
-name: Refresh profile stats
+name: Archive daily profile stats
 
 on:
   schedule:
-    # Refresh every 6 hours UTC
-    - cron: "0 */6 * * *"
+    # The homepage refreshes on demand. Save one reading per UTC day.
+    - cron: "17 22 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Refresh the snapshot, charts and stats page
+      - name: Record daily totals and render the archive
         run: node scripts/sync.mjs
 
       - name: Commit updated snapshot and assets
@@ -37,5 +37,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/snapshot.json assets/ STATS.md
-          git commit -m "chore(telemetry): refresh profile charts and stats [skip ci]"
+          git commit -m "chore(profile): archive daily activity totals [skip ci]"
           git push

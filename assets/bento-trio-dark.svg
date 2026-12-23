@@ -41,7 +41,7 @@
         <rect x="194" y="148" width="20" height="74" rx="6.5" fill="#f4f4f5"/>
         <text x="204" y="238" text-anchor="middle" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="8.8" font-weight="500" fill="#eeeeef">AUT</text>
 
-  <text x="24" y="266" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="500" fill="#9999a1">#1,047 / 38,992</text>
+  <text x="24" y="266" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="500" fill="#9999a1">#1,047 / 38,995</text>
   <text x="248" y="266" text-anchor="end" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9" font-weight="500" fill="#9999a1">GHFIND</text>
 
   <!-- CARD 2: OPEN-SOURCE IMPACT -->
@@ -113,9 +113,9 @@
         <rect x="592" y="209" width="105" height="4.5" rx="2.25" fill="#22222c"/>
         <rect x="592" y="209" width="55.2" height="4.5" rx="2.25" fill="#f4f4f5"/>
         <text x="711" y="204" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#aaaab2">Kotlin</text>
-        <text x="816" y="204" text-anchor="end" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="500" fill="#9999a1">19.8%</text>
+        <text x="816" y="204" text-anchor="end" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="500" fill="#9999a1">19.9%</text>
         <rect x="711" y="209" width="105" height="4.5" rx="2.25" fill="#22222c"/>
-        <rect x="711" y="209" width="20.8" height="4.5" rx="2.25" fill="#85858f"/>
+        <rect x="711" y="209" width="20.9" height="4.5" rx="2.25" fill="#85858f"/>
         <text x="592" y="228" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#aaaab2">C</text>
         <text x="697" y="228" text-anchor="end" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="9.5" font-weight="500" fill="#9999a1">12.3%</text>
         <rect x="592" y="233" width="105" height="4.5" rx="2.25" fill="#22222c"/>

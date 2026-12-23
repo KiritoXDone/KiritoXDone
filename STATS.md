@@ -3,7 +3,9 @@
 
 [← KiritoXD](./README.md) &nbsp;·&nbsp; [Source data](./data/snapshot.json)
 
-The profile charts track cumulative totals over 14 days. Each uses its own scale and the last available reading for each UTC day. The sources round some counts.
+Daily archive · 2026-12-23 07:44 UTC
+
+The profile shows the latest totals alongside 14-day trends. This page records one snapshot per UTC day. Counts are rounded for display.
 
 <details>
 <summary>Daily totals in UTC</summary>
@@ -23,7 +25,7 @@ The profile charts track cumulative totals over 14 days. Each uses its own scale
 | 2026-12-20 | 3.2k | 5.4k | 42.94B |
 | 2026-12-21 | 3.2k | 5.9k | 43.08B |
 | 2026-12-22 | 3.3k | 7k | 44.27B |
-| 2026-12-23 | 3.3k | 7.1k | 44.4B |
+| 2026-12-23 | 3.3k | 7.1k | 44.48B |
 
 </details>
 
@@ -36,7 +38,7 @@ GitHub totals include personal projects, organization repositories, and collabor
 | Language | Share |
 | --- | ---: |
 | C++ | 52.6% |
-| Kotlin | 19.8% |
+| Kotlin | 19.9% |
 | C | 12.3% |
 | Python | 9.7% |
 | TypeScript | 4.1% |
@@ -54,15 +56,15 @@ GitHub totals include personal projects, organization repositories, and collabor
 
 ### Coding agents
 
-[**44.4B tokens**](https://tokens.ci/u/KiritoXDone) · 5.4K sessions · 131d active
+[**44.48B tokens**](https://tokens.ci/u/KiritoXDone) · 5.4K sessions · 131d active
 
-Cache reads account for 43.23B tokens (97.4% of the total).
+Cache reads account for 43.31B tokens (97.4% of the total).
 
 | Model | Share |
 | --- | ---: |
-| gpt-6-astra | 66.1% |
+| gpt-6-astra | 66.0% |
 | gpt-5.6-sol | 12.6% |
-| gpt-6.3-astra | 12.3% |
+| gpt-6.3-astra | 12.4% |
 | gpt-6.2-sol | 2.1% |
 
 <details>

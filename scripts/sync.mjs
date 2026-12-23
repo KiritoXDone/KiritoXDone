@@ -19,8 +19,8 @@ import {
   parseOverviewSvg,
   parseTokensSvg,
 } from "./lib/parse-cards.mjs";
-import { renderActivity, updateHistory } from "./lib/render-activity.mjs";
-import { renderHero } from "./lib/render-hero.mjs";
+import { updateHistory } from "./lib/history.mjs";
+import { renderOrbit, renderWordmark } from "./lib/render-hero.mjs";
 import { renderStats } from "./lib/render-stats.mjs";
 import { renderTokensBento } from "./lib/render-tokens.mjs";
 import { renderTrioBento } from "./lib/render-trio.mjs";
@@ -175,10 +175,10 @@ function renderAllAssets(snapshot) {
 
   for (const [mode, theme] of Object.entries(THEMES)) {
     const outputs = {
-      [`hero-${mode}.svg`]: renderHero(theme),
-      [`hero-compact-${mode}.svg`]: renderHero(theme, true),
-      [`activity-${mode}.svg`]: renderActivity(theme, snapshot),
-      [`activity-compact-${mode}.svg`]: renderActivity(theme, snapshot, true),
+      [`orbit-${mode}.svg`]: renderOrbit(theme),
+      [`orbit-compact-${mode}.svg`]: renderOrbit(theme, true),
+      [`wordmark-${mode}.svg`]: renderWordmark(theme),
+      [`wordmark-compact-${mode}.svg`]: renderWordmark(theme, true),
       [`bento-tokens-${mode}.svg`]: renderTokensBento(theme, snapshot.tokens),
       [`bento-trio-${mode}.svg`]: renderTrioBento(theme, {
         ghfind: snapshot.ghfind,
