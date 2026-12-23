@@ -1,31 +1,29 @@
-<p align="center">
+<p>
   <picture>
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero-compact-dark.svg#still">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/hero-compact-light.svg#still">
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg#still">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-light.svg#still">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero-compact-dark.svg">
+    <source media="(max-width: 600px)" srcset="./assets/hero-compact-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-    <img width="100%" alt="KiritoXD — Agent Engineer" src="./assets/hero-light.svg">
+    <img width="100%" src="./assets/hero-light.svg" alt="KiritoXD — Agent Engineer">
   </picture>
 </p>
 
-<p align="center">
-  <a href="https://tokens.ci/u/KiritoXDone">
+Current work focuses on **coding agents** and **MCP tools** in TypeScript and Python.
+
+Open-source contributions include [AstraGram](https://github.com/Kindness-Net/AstraGram-Desktop), [Only Player](https://github.com/Kindness-Kismet/only_player), [c001apk](https://github.com/KiritoXDone/c001apk), and [Miaopu](https://github.com/KiritoXDone/Miaopu).
+
+<p>
+  <a href="./STATS.md" title="View totals and 14-day trends">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-tokens-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/bento-tokens-light.svg">
-      <img width="100%" alt="Agent Compute — tokens.ci" src="./assets/bento-tokens-light.svg">
+      <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/activity-compact-dark.svg">
+      <source media="(max-width: 600px)" srcset="./assets/activity-compact-light.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
+      <img width="100%" src="./assets/activity-light.svg" alt="GitHub stars, commits and agent tokens with 14-day trends. Open detailed stats.">
     </picture>
   </a>
 </p>
 
-<p align="center">
-  <a href="https://ghfind.com/u/kiritoxdone?ref=badge">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-trio-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/bento-trio-light.svg">
-      <img width="100%" alt="Developer Score, Open-Source Impact &amp; GitHub Overview" src="./assets/bento-trio-light.svg">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://t.me/kiritoxd"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-telegram-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-telegram-light.svg"><img width="24.3%" alt="Telegram @kiritoxd" src="./assets/pill-telegram-light.svg"></picture></a>&nbsp;<a href="https://tokens.ci/u/KiritoXDone"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-tokens-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-tokens-light.svg"><img width="24.3%" alt="tokens.ci AI Compute" src="./assets/pill-tokens-light.svg"></picture></a>&nbsp;<a href="https://ghfind.com/u/kiritoxdone"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-ghfind-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-ghfind-light.svg"><img width="24.3%" alt="ghfind Dev Score" src="./assets/pill-ghfind-light.svg"></picture></a>&nbsp;<a href="https://afdian.com/a/KiritoXD"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-afdian-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-afdian-light.svg"><img width="24.3%" alt="Afdian Sponsor" src="./assets/pill-afdian-light.svg"></picture></a>
-</p>
+[Telegram](https://t.me/kiritoxd) &nbsp;·&nbsp; [Sponsor](https://afdian.com/a/KiritoXD) &nbsp;·&nbsp; [Stats](./STATS.md)

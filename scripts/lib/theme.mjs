@@ -1,9 +1,4 @@
-/**
- * Google Stitch / Swiss Functionalism Dual-Theme Design Token System (840px Master Grid, rx=24).
- *   - Light: Matte Alabaster & Warm Stone Tonal Layering + Electric Indigo (#4338f6)
- *   - Dark:  Matte Obsidian Carbon Tonal Layering + Luminous Indigo (#7873ff)
- *   - Typography: Relaxed-weight Sans display + ALL-CAPS Monospace technical labels (100% native <text>)
- */
+// Shared typography and grayscale surfaces for the profile and detailed charts.
 
 export const CANVAS_W = 840;
 export const GUTTER = 12;
@@ -17,38 +12,38 @@ export const FONT_MONO =
 export const THEMES = {
   light: {
     name: "light",
-    surface: "#efeff2",
+    surface: "#f8f8f9",
     surfaceBorder: "#e0e0e7",
     wellBg: "#ffffff",
     wellAlt: "#e6e6ec",
     wellBorder: "#e2e2e9",
     divider: "#dcdce4",
-    inkPrimary: "#111114",
-    inkSecondary: "#52525b",
-    inkTertiary: "#767682",
-    accent: "#4338f6",
-    accentMid: "#b5b1f9",
-    accentSoftBg: "#dddafc",
-    accentSoftText: "#3a2fe0",
+    inkPrimary: "#18181b",
+    inkSecondary: "#55555e",
+    inkTertiary: "#64646c",
+    accent: "#202024",
+    accentMid: "#8d8d96",
+    accentSoftBg: "#e8e8eb",
+    accentSoftText: "#29292d",
     ringTrack: "#d5d5de",
     barTrack: "#e2e2ea",
     ruler: "#18181b",
   },
   dark: {
     name: "dark",
-    surface: "#17171c",
-    surfaceBorder: "#26262f",
+    surface: "#161619",
+    surfaceBorder: "#303037",
     wellBg: "#111115",
     wellAlt: "#202028",
     wellBorder: "#272731",
     divider: "#262630",
-    inkPrimary: "#f2f2f6",
-    inkSecondary: "#a0a0ad",
-    inkTertiary: "#6e6e7c",
-    accent: "#7a75ff",
-    accentMid: "#524da8",
-    accentSoftBg: "#24224a",
-    accentSoftText: "#b3afff",
+    inkPrimary: "#eeeeef",
+    inkSecondary: "#aaaab2",
+    inkTertiary: "#9999a1",
+    accent: "#f4f4f5",
+    accentMid: "#85858f",
+    accentSoftBg: "#2c2c31",
+    accentSoftText: "#e4e4e7",
     ringTrack: "#2c2c38",
     barTrack: "#22222c",
     ruler: "#dcdce6",

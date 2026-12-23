@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="201" height="44" viewBox="0 0 201 44" fill="none" role="img" aria-label="Telegram — @KIRITOXD">
-  <title>Telegram (@KIRITOXD)</title>
-  <rect x="0.5" y="0.5" width="200" height="43" rx="22" fill="#efeff2" stroke="#e0e0e7" stroke-width="1"/>
-  <circle cx="23" cy="22" r="14" fill="#dddafc"/>
-  <path d="M 28.4 17.6 L 26.6 25.8 C 26.46 26.38 26.12 26.52 25.67 26.25 L 23.06 24.34 L 21.8 25.52 C 21.66 25.66 21.55 25.78 21.28 25.78 L 21.47 23.12 L 26.28 18.8 C 26.5 18.62 26.24 18.52 25.95 18.71 L 20.0 22.43 L 17.44 21.65 C 16.88 21.48 16.87 21.1 17.55 20.83 L 27.64 16.96 C 28.11 16.79 28.52 17.07 28.4 17.6 Z" fill="#4338f6"/>
-  <text x="46" y="20.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="500" letter-spacing="-0.15" fill="#111114">Telegram</text>
-  <text x="46" y="33" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace" font-size="8.6" font-weight="500" letter-spacing="0.55" fill="#767682">@KIRITOXD</text>
-  <path d="M 178 25 L 184 19 M 179.5 19 H 184 V 23.5" stroke="#4338f6" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>

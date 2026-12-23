@@ -1,4 +1,4 @@
-name: Sync MD3 Bento Profile Telemetry
+name: Refresh profile stats
 
 on:
   schedule:
@@ -25,17 +25,17 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Fetch live card telemetry and render Material 3 Expressive Bento SVGs
+      - name: Refresh the snapshot, charts and stats page
         run: node scripts/sync.mjs
 
       - name: Commit updated snapshot and assets
         run: |
-          if [ -z "$(git status --porcelain data assets)" ]; then
+          if [ -z "$(git status --porcelain data/snapshot.json assets STATS.md)" ]; then
             echo "No telemetry changes detected."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshot.json assets/
-          git commit -m "chore(telemetry): sync live profile bento assets [skip ci]"
+          git add data/snapshot.json assets/ STATS.md
+          git commit -m "chore(telemetry): refresh profile charts and stats [skip ci]"
           git push

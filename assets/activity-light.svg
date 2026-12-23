@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="112" viewBox="0 0 960 112" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Stars 3.3k · Commits 7.1k · Agent tokens 44.4B</title>
+  <desc id="desc">Totals and their independently scaled trends over the last 14 days.</desc>
+  <defs>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="#18181b" stop-opacity=".12"/><stop offset="1" stop-color="#18181b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="959" height="111" rx="15" stroke="#e0e0e7"/>
+  <path d="M320 23V89M640 23V89" stroke="#e0e0e7"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, sans-serif" style="font-variant-numeric:tabular-nums">
+    <g transform="translate(28 0)">
+      <text y="39" font-size="18" font-weight="500" fill="#55555e">Stars</text>
+      <text y="81" font-size="34" font-weight="600" letter-spacing="-1" fill="#18181b">3.3k</text>
+      <g transform="translate(151 37)">
+      <path d="M0 38L8.2 38L16.3 38L24.5 38L32.6 38L40.8 38L48.9 19L57.1 19L65.2 19L73.4 19L81.5 19L89.7 19L97.8 0L106 0V44H0Z" fill="url(#fade)"/>
+      <path d="M0 38L8.2 38L16.3 38L24.5 38L32.6 38L40.8 38L48.9 19L57.1 19L65.2 19L73.4 19L81.5 19L89.7 19L97.8 0L106 0" stroke="#18181b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="106" cy="0" r="3" fill="#18181b"/>
+      </g>
+    </g>
+    <g transform="translate(348 0)">
+      <text y="39" font-size="18" font-weight="500" fill="#55555e">Commits</text>
+      <text y="81" font-size="34" font-weight="600" letter-spacing="-1" fill="#18181b">7.1k</text>
+      <g transform="translate(151 37)">
+      <path d="M0 38L8.2 37.1L16.3 36.1L24.5 36.1L32.6 34.3L40.8 33.4L48.9 31.5L57.1 29.7L65.2 26L73.4 21.3L81.5 15.8L89.7 11.1L97.8 0.9L106 0V44H0Z" fill="url(#fade)"/>
+      <path d="M0 38L8.2 37.1L16.3 36.1L24.5 36.1L32.6 34.3L40.8 33.4L48.9 31.5L57.1 29.7L65.2 26L73.4 21.3L81.5 15.8L89.7 11.1L97.8 0.9L106 0" stroke="#18181b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="106" cy="0" r="3" fill="#18181b"/>
+      </g>
+    </g>
+    <g transform="translate(668 0)">
+      <text y="39" font-size="18" font-weight="500" fill="#55555e">Agent tokens</text>
+      <text y="81" font-size="34" font-weight="600" letter-spacing="-1" fill="#18181b">44.4B</text>
+      <g transform="translate(151 37)">
+      <path d="M0 38L8.2 37L16.3 35.6L24.5 35.4L32.6 35.4L40.8 34.8L48.9 31L57.1 31L65.2 23.8L73.4 11.5L81.5 5.9L89.7 5.4L97.8 0.5L106 0V44H0Z" fill="url(#fade)"/>
+      <path d="M0 38L8.2 37L16.3 35.6L24.5 35.4L32.6 35.4L40.8 34.8L48.9 31L57.1 31L65.2 23.8L73.4 11.5L81.5 5.9L89.7 5.4L97.8 0.5L106 0" stroke="#18181b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="106" cy="0" r="3" fill="#18181b"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,109 +1,82 @@
-import {
-  CANVAS_W,
-  FONT_MONO,
-  FONT_SANS,
-  esc,
-  stitchCard,
-  stitchProseLine,
-  stitchRingIcon,
-} from "./theme.mjs";
+import { FONT_MONO } from "./theme.mjs";
 
-/**
- * Stitch Labs Identity & Tech Stack Masthead (840 x 186, rx=24)
- *   - Left: Dashed Stitch Loop emblem (∞), relaxed-weight headline, indigo mono subtitle,
- *     and pure tech stack rendered as Stitch inline entity pills.
- *   - Right: Swiss hairline divider + 3 real-time telemetry KPI rows (Tokens / GHFind / GitHub).
- */
-export function renderHero(t, snapshot) {
-  const W = CANVAS_W;
-  const H = 186;
+// The outline keeps the custom wordmark and kerning identical across platforms.
+const wordmark = `
+  <path d="M0 0h12v31L39 0h15L29 28l26 38H40L21 37l-9 10v19H0Z"/>
+  <path d="M59 18h11v48H59ZM78 18h11v8c3-6 8-9 16-9v11c-10-1-16 4-16 14v24H78ZM111 18h11v48h-11Z"/>
+  <circle cx="64.5" cy="5.5" r="6.5"/><circle cx="116.5" cy="5.5" r="6.5"/>
+  <path d="M135 5h11v13h11v9h-11v23q0 7 7 7h4v9q-3 1-7 1-15 0-15-16V27h-7v-9h7Z"/>
+  <path fill-rule="evenodd" d="M185 17c14 0 24 10 24 25s-10 25-24 25-24-10-24-25 10-25 24-25Zm0 9.5c-8 0-12.5 6-12.5 15.5s4.5 15.5 12.5 15.5 12.5-6 12.5-15.5-4.5-15.5-12.5-15.5Z"/>
+  <path d="M209 0h14l15 23 15-23h14l-22 32 23 34h-14l-16-24-16 24h-14l23-34Z"/>
+  <path fill-rule="evenodd" d="M273 0h23c21 0 33 12 33 33s-12 33-33 33h-23Zm12 10.5v45h10c14 0 21.5-7.5 21.5-22.5S309 10.5 295 10.5Z"/>`;
 
-  const loopGlyph = `
-    <path d="M -9.2 0 C -9.2 -3.6 -6.2 -5.4 -3.4 -3.2 L 3.4 3.2 C 6.2 5.4 9.2 3.6 9.2 0 C 9.2 -3.6 6.2 -5.4 3.4 -3.2 L -3.4 3.2 C -6.2 5.4 -9.2 3.6 -9.2 0 Z" stroke="${t.accent}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-      <animate attributeName="opacity" values="0.72;1;0.72" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
-    </path>`;
+const point = (x, y) => `${+x.toFixed(1)} ${+y.toFixed(1)}`;
 
-  const line1 = stitchProseLine({
-    x: 32,
-    y: 145,
-    t,
-    items: [
-      { text: "Building coding agents with", gapAfter: 6 },
-      { pill: "TypeScript", gapAfter: 5 },
-      { pill: "Python", gapAfter: 5 },
-      { pill: "Kotlin", gapAfter: 5 },
-      { text: "and", gapAfter: 5 },
-      { pill: "Go", gapAfter: 0 },
-    ],
-  });
+// Each strand is a phase-shifted figure eight. Use its tangent at each end
+// of a segment for continuous cubic curves without a dense polygon mesh.
+function strand(u) {
+  const step = Math.PI / 8;
+  const sample = (i) => {
+    const t = i * step;
+    const a = t + .44 * u;
+    const b = t + 1.4 * u + .05;
+    const c = 2 * t + .11 + 1.68 * u;
+    const d = t + 2 * u + .4;
+    const x = 180 * Math.cos(a) + 70 * Math.cos(b);
+    const y = 70 * Math.sin(c) + 26 * Math.cos(d);
+    const dx = (-180 * Math.sin(a) - 70 * Math.sin(b)) * step / 3;
+    const dy = (140 * Math.cos(c) - 26 * Math.sin(d)) * step / 3;
+    return [point(x - dx, y - dy), point(x, y), point(x + dx, y + dy)];
+  };
+  const [, start, handle] = sample(0);
+  let path = `M${start}C${handle}`;
+  for (let i = 1; i <= 16; i++) {
+    const [control, end] = sample(i);
+    path += `${i === 1 ? " " : "S"}${control} ${end}`;
+  }
+  return path + "Z";
+}
 
-  const line2 = stitchProseLine({
-    x: 32,
-    y: 169,
-    t,
-    items: [
-      { text: "across", gapAfter: 6 },
-      { pill: "Agent Harnesses", gapAfter: 1 },
-      { text: ",", gapAfter: 6 },
-      { pill: "MCP", gapAfter: 6 },
-      { text: "and", gapAfter: 6 },
-      { pill: "Cloudflare Workers", gapAfter: 1 },
-      { text: ".", gapAfter: 0 },
-    ],
-  });
+export function renderHero(theme, compact = false) {
+  const dark = theme.name === "dark";
+  const ink = dark ? "#f5f5f6" : "#101012";
+  const muted = dark ? "#aaaab0" : "#58585d";
+  const tones = dark ? ["#717177", "#fafafa", "#97979e", "#eeeeef"] : ["#aaaab0", "#161619", "#707076", "#101012"];
+  const [w, h] = compact ? [560, 146] : [960, 224];
+  const count = compact ? 19 : 33;
+  const threads = Array.from({ length: count }, (_, i) =>
+    `      <path d="${strand(i / (count - 1))}"/>`
+  ).join("\n");
 
-  const syncDate = snapshot.tokens?.updated || "LIVE";
-  const tokensTotal = snapshot.tokens?.total || "0";
-  const tokensRank = snapshot.tokens?.rank ? `GLOBAL ${snapshot.tokens.rank}` : "TOKENS.CI";
-  const devScore = snapshot.ghfind?.score || "Lv.0";
-  const devTop = snapshot.ghfind?.topPct ? snapshot.ghfind.topPct.toUpperCase() : "GHFIND";
-  const ghRank = snapshot.overview?.rankLevel || "A+";
-  const ghStars = snapshot.overview?.stats?.stars?.value
-    ? `${snapshot.overview.stats.stars.value.toUpperCase()} STARS`
-    : "GITHUB";
-
-  const rx = 562;
-  const rEnd = W - 28;
-  const kpiRows = [
-    { y: 80, val: tokensTotal, label: "TOTAL TOKENS", meta: tokensRank },
-    { y: 120, val: devScore, label: "DEV SCORE", meta: devTop },
-    { y: 160, val: ghRank, label: "GITHUB RANK", meta: ghStars },
-  ];
-
-  const kpiSvg = kpiRows
-    .map(
-      (row, idx) => `
-      ${idx > 0 ? `<line x1="${rx}" y1="${row.y - 25}" x2="${rEnd}" y2="${row.y - 25}" stroke="${t.divider}" stroke-width="1"/>` : ""}
-      <text x="${rx}" y="${row.y}" font-family="${FONT_SANS}" font-size="21" font-weight="500" letter-spacing="-0.6" fill="${t.inkPrimary}">${esc(row.val)}</text>
-      <text x="${rx + 84}" y="${row.y - 4}" font-family="${FONT_MONO}" font-size="9.2" font-weight="500" letter-spacing="0.5" fill="${t.inkTertiary}">${esc(row.label)}</text>
-      <text x="${rEnd}" y="${row.y - 4}" text-anchor="end" font-family="${FONT_MONO}" font-size="9.5" font-weight="600" letter-spacing="0.4" fill="${t.accent}">${esc(row.meta)}</text>`
-    )
-    .join("");
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none" role="img" aria-label="KiritoXD — Agent Engineer">
-  <title>KiritoXD — Agent Engineer</title>
-  ${stitchCard({ x: 0, y: 0, w: W, h: H, t })}
-
-  <!-- Left: Loop Emblem + Identity + Tech Stack Pills -->
-  ${stitchRingIcon({ cx: 53, cy: 48, r: 20, dashed: true, t, innerSvg: loopGlyph })}
-
-  <text x="32" y="102" font-family="${FONT_SANS}" font-size="33" font-weight="500" letter-spacing="-0.85" fill="${t.inkPrimary}">KiritoXD</text>
-  <text x="33" y="121" font-family="${FONT_MONO}" font-size="10" font-weight="500" letter-spacing="0.95" fill="${t.accent}">AGENT ENGINEER / ORCHESTRATION &amp; TOOLING</text>
-  ${line1}
-  ${line2}
-
-  <!-- Vertical Swiss Divider -->
-  <line x1="538" y1="26" x2="538" y2="${H - 26}" stroke="${t.divider}" stroke-width="1"/>
-
-  <!-- Right: Live Telemetry Readout -->
-  <circle cx="${rx + 4}" cy="34" r="3" fill="${t.accent}">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/>
-  </circle>
-  <text x="${rx + 14}" y="37.5" font-family="${FONT_MONO}" font-size="9.5" font-weight="600" letter-spacing="0.7" fill="${t.inkSecondary}">@KIRITOXDONE</text>
-  <text x="${rEnd}" y="37.5" text-anchor="end" font-family="${FONT_MONO}" font-size="9.5" font-weight="500" fill="${t.inkTertiary}">${esc(syncDate.toUpperCase())}</text>
-  <line x1="${rx}" y1="49" x2="${rEnd}" y2="49" stroke="${t.divider}" stroke-width="1"/>
-
-  ${kpiSvg}
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" role="img" aria-labelledby="name">
+  <title id="name">KiritoXD — Agent Engineer</title>
+  <style>
+    .trace { display: none }
+    @media (prefers-reduced-motion: no-preference) {
+      .trace { display: inline; animation: orbit 22s linear infinite }
+    }
+    #still:target { display: none }
+    @keyframes orbit { to { stroke-dashoffset: -100 } }
+  </style>
+  <defs>
+    <linearGradient id="wire" x1="0" x2="1" y1=".3" y2=".5">
+      <stop stop-color="${tones[0]}"/><stop offset=".32" stop-color="${tones[1]}"/>
+      <stop offset=".55" stop-color="${tones[2]}"/><stop offset="1" stop-color="${tones[3]}"/>
+    </linearGradient>
+  </defs>
+  <g fill="${ink}" transform="${compact ? "translate(2 33) scale(.65)" : "translate(2 56) scale(.96)"}">${wordmark}
+  </g>
+  <g transform="${compact ? "translate(2 96)" : "translate(3 153)"}">
+    <path d="m0 10 7-18h5L5 10Zm10 0 7-18h5l-7 18Z" fill="${ink}"/>
+    <text x="36" y="8" fill="${muted}" font-family="${FONT_MONO}" font-size="${compact ? 17 : 19}" letter-spacing="${compact ? 1.35 : 2.5}" font-weight="500">AGENT ENGINEER</text>
+  </g>
+  <g transform="${compact ? "translate(404 73) scale(.54)" : "translate(674 111)"}">
+    <path d="M-271-94v14m-7-7h14m536 171v14m-7-7h14" stroke="${muted}" opacity=".55" stroke-width="${compact ? 2 : 1}"/>
+    <g stroke="url(#wire)" stroke-width="${compact ? 1.6 : 1.04}" stroke-opacity=".92">
+${threads}
+    </g>
+    <path id="still" class="trace" d="${strand(.5)}" pathLength="100" stroke="${ink}" stroke-linecap="round" stroke-width="${compact ? 8 : 5}" stroke-dasharray=".01 99.99"/>
+  </g>
 </svg>
 `;
 }

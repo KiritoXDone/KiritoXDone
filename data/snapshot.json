@@ -1,18 +1,18 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-23T05:00:11.206Z",
+  "syncedAt": "2026-12-23T06:45:54.439Z",
   "tokens": {
-    "total": "44.35B",
+    "total": "44.4B",
     "rank": "#221",
-    "cost": "$37,784.28",
+    "cost": "$37,815.54",
     "meta": "131d active · 5.4K sessions",
     "activeDays": "131d active",
     "sessions": "5.4K sessions",
     "breakdown": {
       "input": "1.03B",
-      "output": "77.3M",
-      "cacheRead": "43.18B",
+      "output": "77.6M",
+      "cacheRead": "43.23B",
       "cacheSharePct": "97.4%"
     },
     "clients": [
@@ -23,14 +23,14 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 66.2,
-        "pctText": "66.2%",
+        "pct": 66.1,
+        "pctText": "66.1%",
         "color": "#70a5fd"
       },
       {
         "name": "gpt-6.3-astra",
-        "pct": 12.2,
-        "pctText": "12.2%",
+        "pct": 12.3,
+        "pctText": "12.3%",
         "color": "#bf91f3"
       },
       {
@@ -52,9 +52,9 @@
     "score": "Lv.90",
     "weeklyDelta": "",
     "tier": "Grand Asc.",
-    "rankLine": "@kiritoxdone · Top 2.7% · #1,047 / 38,986",
+    "rankLine": "@kiritoxdone · Top 2.7% · #1,047 / 38,992",
     "topPct": "Top 2.7%",
-    "rankRatio": "#1,047 / 38,986",
+    "rankRatio": "#1,047 / 38,992",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -175,5 +175,91 @@
         "color": "#dea584"
       }
     ]
-  }
+  },
+  "history": [
+    {
+      "date": "2026-12-10",
+      "stars": "3.1k",
+      "commits": "3k",
+      "tokens": "35.06B"
+    },
+    {
+      "date": "2026-12-11",
+      "stars": "3.1k",
+      "commits": "3.1k",
+      "tokens": "35.3B"
+    },
+    {
+      "date": "2026-12-12",
+      "stars": "3.1k",
+      "commits": "3.2k",
+      "tokens": "35.66B"
+    },
+    {
+      "date": "2026-12-13",
+      "stars": "3.1k",
+      "commits": "3.2k",
+      "tokens": "35.7B"
+    },
+    {
+      "date": "2026-12-14",
+      "stars": "3.1k",
+      "commits": "3.4k",
+      "tokens": "35.7B"
+    },
+    {
+      "date": "2026-12-15",
+      "stars": "3.1k",
+      "commits": "3.5k",
+      "tokens": "35.84B"
+    },
+    {
+      "date": "2026-12-16",
+      "stars": "3.2k",
+      "commits": "3.7k",
+      "tokens": "36.77B"
+    },
+    {
+      "date": "2026-12-17",
+      "stars": "3.2k",
+      "commits": "3.9k",
+      "tokens": "36.77B"
+    },
+    {
+      "date": "2026-12-18",
+      "stars": "3.2k",
+      "commits": "4.3k",
+      "tokens": "38.56B"
+    },
+    {
+      "date": "2026-12-19",
+      "stars": "3.2k",
+      "commits": "4.8k",
+      "tokens": "41.57B"
+    },
+    {
+      "date": "2026-12-20",
+      "stars": "3.2k",
+      "commits": "5.4k",
+      "tokens": "42.94B"
+    },
+    {
+      "date": "2026-12-21",
+      "stars": "3.2k",
+      "commits": "5.9k",
+      "tokens": "43.08B"
+    },
+    {
+      "date": "2026-12-22",
+      "stars": "3.3k",
+      "commits": "7k",
+      "tokens": "44.27B"
+    },
+    {
+      "date": "2026-12-23",
+      "stars": "3.3k",
+      "commits": "7.1k",
+      "tokens": "44.4B"
+    }
+  ]
 }

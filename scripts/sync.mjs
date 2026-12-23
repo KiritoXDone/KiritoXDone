@@ -2,11 +2,11 @@
 /**
  * Fetches live telemetry SVGs from https://github-stats-extended-backend-sigma.vercel.app
  * (/api/tokens, /api/ghfind, /api/overview), parses structured metrics into data/snapshot.json,
- * and renders bespoke Apple Keynote Bento SVGs (Light & Dark) into assets/.
+ * and renders the profile artwork, activity charts and detailed stats.
  *
  * Usage:
- *   node scripts/sync.mjs                 # Fetch live cards from Vercel backend & render all SVGs
- *   node scripts/sync.mjs --render-only   # Re-render SVGs from existing data/snapshot.json
+ *   node scripts/sync.mjs                 # Fetch live cards and render the profile
+ *   node scripts/sync.mjs --render-only   # Render SVGs and STATS.md from data/snapshot.json
  *   node scripts/sync.mjs --from-dir /tmp # Parse SVGs from local directory (for testing)
  */
 
@@ -19,8 +19,9 @@ import {
   parseOverviewSvg,
   parseTokensSvg,
 } from "./lib/parse-cards.mjs";
+import { renderActivity, updateHistory } from "./lib/render-activity.mjs";
 import { renderHero } from "./lib/render-hero.mjs";
-import { PILL_SPECS, renderPill } from "./lib/render-sections.mjs";
+import { renderStats } from "./lib/render-stats.mjs";
 import { renderTokensBento } from "./lib/render-tokens.mjs";
 import { renderTrioBento } from "./lib/render-trio.mjs";
 import { THEMES } from "./lib/theme.mjs";
@@ -135,6 +136,11 @@ async function resolveSnapshot(args) {
   const parsedGhfind = raw.ghfind ? parseGhfindSvg(raw.ghfind) : null;
   const parsedOverview = raw.overview ? parseOverviewSvg(raw.overview) : null;
 
+  if (!parsedTokens && !parsedGhfind && !parsedOverview && existing.syncedAt) {
+    console.warn("No fresh measurements. Keeping the last snapshot and its timestamp.");
+    return existing;
+  }
+
   const next = {
     username: USERNAME,
     source: BACKEND_BASE,
@@ -150,6 +156,13 @@ async function resolveSnapshot(args) {
     );
   }
 
+  // Only record fresh measurements. Failed endpoints retain their last totals.
+  next.history = updateHistory(existing.history, {
+    syncedAt: next.syncedAt,
+    overview: parsedOverview,
+    tokens: parsedTokens,
+  });
+
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(SNAPSHOT_PATH, JSON.stringify(next, null, 2) + "\n", "utf8");
   console.log(`Updated ${SNAPSHOT_PATH}`);
@@ -162,7 +175,10 @@ function renderAllAssets(snapshot) {
 
   for (const [mode, theme] of Object.entries(THEMES)) {
     const outputs = {
-      [`hero-${mode}.svg`]: renderHero(theme, snapshot),
+      [`hero-${mode}.svg`]: renderHero(theme),
+      [`hero-compact-${mode}.svg`]: renderHero(theme, true),
+      [`activity-${mode}.svg`]: renderActivity(theme, snapshot),
+      [`activity-compact-${mode}.svg`]: renderActivity(theme, snapshot, true),
       [`bento-tokens-${mode}.svg`]: renderTokensBento(theme, snapshot.tokens),
       [`bento-trio-${mode}.svg`]: renderTrioBento(theme, {
         ghfind: snapshot.ghfind,
@@ -170,17 +186,14 @@ function renderAllAssets(snapshot) {
       }),
     };
 
-    for (const spec of PILL_SPECS) {
-      outputs[`pill-${spec.id}-${mode}.svg`] = renderPill(theme, spec);
-    }
-
     for (const [filename, svg] of Object.entries(outputs)) {
-      fs.writeFileSync(path.join(ASSETS_DIR, filename), svg, "utf8");
+      fs.writeFileSync(path.join(ASSETS_DIR, filename), svg.replace(/[ \t]+$/gm, ""), "utf8");
       filesWritten.push(filename);
     }
   }
 
-  console.log(`Rendered ${filesWritten.length} Stitch Labs Bento SVGs into ${ASSETS_DIR}`);
+  fs.writeFileSync(path.join(ROOT_DIR, "STATS.md"), renderStats(snapshot), "utf8");
+  console.log(`Rendered STATS.md and ${filesWritten.length} profile SVGs`);
 }
 
 async function main() {

@@ -37,21 +37,10 @@ export function renderTokensBento(t, data) {
   const sparkGlyph = `
     <path d="M 0 -7.5 C 0.9 -2.2 2.2 -0.9 7.5 0 C 2.2 0.9 0.9 2.2 0 7.5 C -0.9 2.2 -2.2 0.9 -7.5 0 C -2.2 -0.9 -0.9 -2.2 0 -7.5 Z" fill="${t.accent}"/>`;
 
-  // Prose line 1 with inline indigo entity pills for real active harnesses
-  const harnessItems = [{ text: "Orchestrating", gapAfter: 6 }];
-  clients.forEach((c, idx) => {
-    const isLast = idx === clients.length - 1;
-    const isPenultimate = idx === clients.length - 2;
-    harnessItems.push({ pill: c, gapAfter: isLast ? 6 : isPenultimate ? 6 : 1 });
-    if (isPenultimate) {
-      harnessItems.push({ text: "and", gapAfter: 6 });
-    } else if (!isLast) {
-      harnessItems.push({ text: ",", gapAfter: 6 });
-    }
+  const prose1 = stitchProseLine({
+    x: 32, y: 147, t,
+    items: clients.map((client) => ({ pill: client, gapAfter: 6 })),
   });
-  harnessItems.push({ text: "at scale;", gapAfter: 0 });
-
-  const prose1 = stitchProseLine({ x: 32, y: 147, t, items: harnessItems });
 
   // Clean 3-column recessed token telemetry strip on bottom-left
   const trayY = 180;
