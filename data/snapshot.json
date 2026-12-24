@@ -1,19 +1,19 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-23T07:44:29.287Z",
+  "syncedAt": "2026-12-24T02:39:36.158Z",
   "tokens": {
-    "total": "44.48B",
-    "count": 44480466132,
-    "rank": "#221",
-    "cost": "$37,870.36",
-    "meta": "131d active · 5.4K sessions",
-    "activeDays": "131d active",
+    "total": "44.66B",
+    "count": 44660170968,
+    "rank": "#223",
+    "cost": "$37,987.52",
+    "meta": "132d active · 5.4K sessions",
+    "activeDays": "132d active",
     "sessions": "5.4K sessions",
     "breakdown": {
       "input": "1.04B",
-      "output": "77.8M",
-      "cacheRead": "43.31B",
+      "output": "78.3M",
+      "cacheRead": "43.49B",
       "cacheSharePct": "97.4%"
     },
     "clients": [
@@ -24,14 +24,14 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 66,
-        "pctText": "66.0%",
+        "pct": 65.8,
+        "pctText": "65.8%",
         "color": "#70a5fd"
       },
       {
         "name": "gpt-6.3-astra",
-        "pct": 12.4,
-        "pctText": "12.4%",
+        "pct": 12.7,
+        "pctText": "12.7%",
         "color": "#bf91f3"
       },
       {
@@ -47,15 +47,15 @@
         "color": "#f5b83d"
       }
     ],
-    "updated": "Dec 23, 2026"
+    "updated": "Dec 24, 2026"
   },
   "ghfind": {
     "score": "Lv.90",
     "weeklyDelta": "",
     "tier": "Grand Asc.",
-    "rankLine": "@kiritoxdone · Top 2.7% · #1,047 / 38,995",
+    "rankLine": "@kiritoxdone · Top 2.7% · #1,048 / 39,027",
     "topPct": "Top 2.7%",
-    "rankRatio": "#1,047 / 38,995",
+    "rankRatio": "#1,048 / 39,027",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -118,17 +118,17 @@
       "stars": {
         "label": "Total Stars",
         "value": "3.3k",
-        "count": 3277
+        "count": 3300
       },
       "commits": {
         "label": "Total Commits",
-        "value": "7.1k",
-        "count": 7116
+        "value": "7.4k",
+        "count": 7356
       },
       "prs": {
         "label": "Total PRs",
-        "value": "365",
-        "count": 365
+        "value": "369",
+        "count": 369
       },
       "issues": {
         "label": "Total Issues",
@@ -183,12 +183,6 @@
     ]
   },
   "history": [
-    {
-      "date": "2026-12-10",
-      "stars": "3.1k",
-      "commits": "3k",
-      "tokens": "35.06B"
-    },
     {
       "date": "2026-12-11",
       "stars": "3.1k",
@@ -270,6 +264,17 @@
         "stars": 3277,
         "commits": 7116,
         "tokens": 44480466132
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "stars": "3.3k",
+      "commits": "7.4k",
+      "tokens": "44.66B",
+      "counts": {
+        "stars": 3300,
+        "commits": 7356,
+        "tokens": 44660170968
       }
     }
   ]
