@@ -1,19 +1,19 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-24T02:39:36.158Z",
+  "syncedAt": "2026-12-25T02:35:46.353Z",
   "tokens": {
-    "total": "44.66B",
-    "count": 44660170968,
-    "rank": "#223",
-    "cost": "$37,987.52",
-    "meta": "132d active · 5.4K sessions",
-    "activeDays": "132d active",
-    "sessions": "5.4K sessions",
+    "total": "45.41B",
+    "count": 45412199331,
+    "rank": "#221",
+    "cost": "$38,423.01",
+    "meta": "133d active · 5.5K sessions",
+    "activeDays": "133d active",
+    "sessions": "5.5K sessions",
     "breakdown": {
-      "input": "1.04B",
-      "output": "78.3M",
-      "cacheRead": "43.49B",
+      "input": "1.05B",
+      "output": "79.9M",
+      "cacheRead": "44.22B",
       "cacheSharePct": "97.4%"
     },
     "clients": [
@@ -24,20 +24,20 @@
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 65.8,
-        "pctText": "65.8%",
+        "pct": 65.1,
+        "pctText": "65.1%",
         "color": "#70a5fd"
       },
       {
         "name": "gpt-6.3-astra",
-        "pct": 12.7,
-        "pctText": "12.7%",
+        "pct": 13.6,
+        "pctText": "13.6%",
         "color": "#bf91f3"
       },
       {
         "name": "gpt-5.6-sol",
-        "pct": 12.6,
-        "pctText": "12.6%",
+        "pct": 12.4,
+        "pctText": "12.4%",
         "color": "#38bdae"
       },
       {
@@ -47,15 +47,15 @@
         "color": "#f5b83d"
       }
     ],
-    "updated": "Dec 24, 2026"
+    "updated": "Dec 25, 2026"
   },
   "ghfind": {
     "score": "Lv.90",
-    "weeklyDelta": "",
+    "weeklyDelta": "↑1 wk",
     "tier": "Grand Asc.",
-    "rankLine": "@kiritoxdone · Top 2.7% · #1,048 / 39,027",
-    "topPct": "Top 2.7%",
-    "rankRatio": "#1,048 / 39,027",
+    "rankLine": "@kiritoxdone · Top 2.8% · #1,057 / 39,087",
+    "topPct": "Top 2.8%",
+    "rankRatio": "#1,057 / 39,087",
     "dimensions": [
       {
         "key": "account_maturity",
@@ -94,14 +94,14 @@
         "total": 6
       }
     ],
-    "prCount": "159",
-    "prSummary": "137 into popular repos · 62% core code",
-    "popularPrCount": "137",
+    "prCount": "160",
+    "prSummary": "138 into popular repos · 62% core code",
+    "popularPrCount": "138",
     "coreCodePct": 62,
     "prRepos": [
       {
         "name": "pingdotgg/t3code",
-        "stars": "109k"
+        "stars": "110k"
       },
       {
         "name": "getpaseo/paseo",
@@ -109,7 +109,7 @@
       },
       {
         "name": "jlcodes99/cockpit-tools",
-        "stars": "22k"
+        "stars": "23k"
       }
     ]
   },
@@ -118,22 +118,22 @@
       "stars": {
         "label": "Total Stars",
         "value": "3.3k",
-        "count": 3300
+        "count": 3313
       },
       "commits": {
         "label": "Total Commits",
-        "value": "7.4k",
-        "count": 7356
+        "value": "7.7k",
+        "count": 7725
       },
       "prs": {
         "label": "Total PRs",
-        "value": "369",
-        "count": 369
+        "value": "372",
+        "count": 372
       },
       "issues": {
         "label": "Total Issues",
-        "value": "152",
-        "count": 152
+        "value": "155",
+        "count": 155
       },
       "contribs": {
         "label": "Contributed To",
@@ -142,12 +142,12 @@
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9681647940074907,
+    "rankProgress": 0.9686329588014981,
     "languages": [
       {
         "name": "C++",
-        "pctText": "52.6%",
-        "pct": 52.6,
+        "pctText": "52.7%",
+        "pct": 52.7,
         "color": "#f34b7d"
       },
       {
@@ -164,8 +164,8 @@
       },
       {
         "name": "Python",
-        "pctText": "9.7%",
-        "pct": 9.7,
+        "pctText": "9.6%",
+        "pct": 9.6,
         "color": "#3572A5"
       },
       {
@@ -183,12 +183,6 @@
     ]
   },
   "history": [
-    {
-      "date": "2026-12-11",
-      "stars": "3.1k",
-      "commits": "3.1k",
-      "tokens": "35.3B"
-    },
     {
       "date": "2026-12-12",
       "stars": "3.1k",
@@ -275,6 +269,17 @@
         "stars": 3300,
         "commits": 7356,
         "tokens": 44660170968
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "stars": "3.3k",
+      "commits": "7.7k",
+      "tokens": "45.41B",
+      "counts": {
+        "stars": 3313,
+        "commits": 7725,
+        "tokens": 45412199331
       }
     }
   ]
