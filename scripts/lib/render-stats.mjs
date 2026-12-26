@@ -1,8 +1,10 @@
-import { esc } from "./theme.mjs";
-
 // Treat labels supplied by the stats backend as text, including in GFM tables.
 function field(value) {
-  return esc(value || "—")
+  return String(value || "—")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
     .replace(/\s+/g, " ")
     .replace(/[\\|`*_~\[\]()!@]/g, (c) => `&#${c.charCodeAt(0)};`);
 }
@@ -15,18 +17,6 @@ function distribution(label, rows) {
     ...[...rows].sort((a, b) => b.pct - a.pct)
       .map(({ name, pctText }) => `| ${field(name)} | ${field(pctText)} |`),
   ].join("\n");
-}
-
-function chart(label, asset) {
-  return `<details>
-<summary>${label}</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/${asset}-dark.svg">
-  <img width="100%" src="./assets/${asset}-light.svg" alt="${label}">
-</picture>
-
-</details>`;
 }
 
 function readings(history) {
@@ -66,8 +56,6 @@ GitHub totals include personal projects, organization repositories, and collabor
 
 ${distribution("Language", overview.languages)}
 
-${chart("Contribution and language charts", "bento-trio")}
-
 ### Coding agents
 
 [**${field(tokens.total)} tokens**](https://tokens.ci/u/KiritoXDone) · ${field(tokens.sessions)} · ${field(tokens.activeDays)}
@@ -75,7 +63,5 @@ ${chart("Contribution and language charts", "bento-trio")}
 Cache reads account for ${field(tokens.breakdown.cacheRead)} tokens (${field(tokens.breakdown.cacheSharePct)} of the total).
 
 ${distribution("Model", tokens.models)}
-
-${chart("Token usage and model charts", "bento-tokens")}
 `;
 }

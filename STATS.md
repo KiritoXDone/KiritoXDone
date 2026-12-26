@@ -44,16 +44,6 @@ GitHub totals include personal projects, organization repositories, and collabor
 | TypeScript | 3.8% |
 | Rust | 2.8% |
 
-<details>
-<summary>Contribution and language charts</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-trio-dark.svg">
-  <img width="100%" src="./assets/bento-trio-light.svg" alt="Contribution and language charts">
-</picture>
-
-</details>
-
 ### Coding agents
 
 [**45.58B tokens**](https://tokens.ci/u/KiritoXDone) · 5.5K sessions · 134d active
@@ -66,13 +56,3 @@ Cache reads account for 44.38B tokens (97.4% of the total).
 | gpt-6.3-astra | 13.8% |
 | gpt-5.6-sol | 12.4% |
 | gpt-6.2-sol | 2.1% |
-
-<details>
-<summary>Token usage and model charts</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-tokens-dark.svg">
-  <img width="100%" src="./assets/bento-tokens-light.svg" alt="Token usage and model charts">
-</picture>
-
-</details>

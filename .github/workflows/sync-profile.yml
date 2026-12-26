@@ -28,14 +28,14 @@ jobs:
       - name: Record daily totals and render the archive
         run: node scripts/sync.mjs
 
-      - name: Commit updated snapshot and assets
+      - name: Commit updated snapshot and stats
         run: |
-          if [ -z "$(git status --porcelain data/snapshot.json assets STATS.md)" ]; then
-            echo "No telemetry changes detected."
+          git add -- data/snapshot.json STATS.md
+          if git diff --cached --quiet; then
+            echo "No changes to the archive."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/snapshot.json assets/ STATS.md
           git commit -m "chore(profile): archive daily activity totals [skip ci]"
           git push

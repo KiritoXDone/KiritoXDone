@@ -86,7 +86,7 @@ test("model names cannot insert markup or new table rows", () => {
   assert.match(page, /&lt;img&gt; &#124; &#91;link&#93;/);
 });
 
-test("offline rendering reproduces the linked files and an outage keeps the snapshot", (t) => {
+function sandbox(t) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "profile-test-"));
   t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
   for (const dir of ["scripts", "data"]) {
@@ -95,14 +95,28 @@ test("offline rendering reproduces the linked files and an outage keeps the snap
   const run = (...args) => execFileSync(process.execPath, ["scripts/sync.mjs", ...args], {
     cwd: temp, stdio: "pipe",
   });
+  return { temp, run };
+}
+
+test("offline rendering reproduces the tables and only the artwork linked by the README", (t) => {
+  const { temp, run } = sandbox(t);
   run("--render-only");
-  for (const page of ["README.md", "STATS.md"]) {
-    const md = read(root, page);
-    for (const [, name] of md.matchAll(/(?:src|srcset)="\.\/(assets\/[^"#]+)(?:#still)?"/g)) {
-      assert.equal(read(temp, name), read(root, name), name);
-    }
+  const linked = new Set();
+  for (const [, name] of read(root, "README.md").matchAll(/(?:src|srcset)="\.\/assets\/([^"#]+)/g)) {
+    linked.add(name);
+    assert.equal(read(temp, `assets/${name}`), read(root, `assets/${name}`), name);
   }
-  assert.equal(read(temp, "STATS.md"), read(root, "STATS.md"));
+  for (const dir of [temp, root]) {
+    const files = fs.readdirSync(path.join(dir, "assets")).filter((name) => name.endsWith(".svg"));
+    assert.deepEqual(files.sort(), [...linked].sort());
+  }
+  const stats = read(temp, "STATS.md");
+  assert.equal(stats, read(root, "STATS.md"));
+  assert.doesNotMatch(stats, /<picture>|<img/);
+});
+
+test("an outage keeps the snapshot", (t) => {
+  const { temp, run } = sandbox(t);
   const empty = path.join(temp, "empty");
   fs.mkdirSync(empty);
   run("--from-dir", empty);

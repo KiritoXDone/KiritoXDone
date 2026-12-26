@@ -1,4 +1,4 @@
-import { FONT_MONO } from "./theme.mjs";
+const FONT_MONO = "ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace";
 
 // The outline keeps the custom wordmark and kerning identical across platforms.
 const wordmark = `
@@ -37,8 +37,8 @@ function strand(u) {
   return path + "Z";
 }
 
-export function renderWordmark(theme, compact = false) {
-  const dark = theme.name === "dark";
+export function renderWordmark(mode, compact = false) {
+  const dark = mode === "dark";
   const ink = dark ? "#f5f5f6" : "#101012";
   const muted = dark ? "#aaaab0" : "#58585d";
   const [w, h] = compact ? [221, 101] : [351, 158];
@@ -54,8 +54,8 @@ export function renderWordmark(theme, compact = false) {
 `;
 }
 
-export function renderOrbit(theme, compact = false) {
-  const dark = theme.name === "dark";
+export function renderOrbit(mode, compact = false) {
+  const dark = mode === "dark";
   const ink = dark ? "#f5f5f6" : "#101012";
   const muted = dark ? "#aaaab0" : "#58585d";
   const tones = dark ? ["#717177", "#fafafa", "#97979e", "#eeeeef"] : ["#aaaab0", "#161619", "#707076", "#101012"];

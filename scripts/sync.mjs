@@ -1,14 +1,7 @@
 #!/usr/bin/env node
-/**
- * Fetches live telemetry SVGs from https://github-stats-extended-backend-sigma.vercel.app
- * (/api/tokens, /api/ghfind, /api/overview), parses structured metrics into data/snapshot.json,
- * and renders the profile artwork, activity charts and detailed stats.
- *
- * Usage:
- *   node scripts/sync.mjs                 # Fetch live cards and render the profile
- *   node scripts/sync.mjs --render-only   # Render SVGs and STATS.md from data/snapshot.json
- *   node scripts/sync.mjs --from-dir /tmp # Parse SVGs from local directory (for testing)
- */
+// node scripts/sync.mjs                 Refresh the daily snapshot and STATS.md.
+// node scripts/sync.mjs --render-only   Rebuild STATS.md and static README artwork.
+// node scripts/sync.mjs --from-dir DIR  Read tokens.svg, ghfind.svg and overview.svg.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -22,9 +15,6 @@ import {
 import { updateHistory } from "./lib/history.mjs";
 import { renderOrbit, renderWordmark } from "./lib/render-hero.mjs";
 import { renderStats } from "./lib/render-stats.mjs";
-import { renderTokensBento } from "./lib/render-tokens.mjs";
-import { renderTrioBento } from "./lib/render-trio.mjs";
-import { THEMES } from "./lib/theme.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
@@ -169,36 +159,26 @@ async function resolveSnapshot(args) {
   return next;
 }
 
-function renderAllAssets(snapshot) {
+function renderArtwork() {
   fs.mkdirSync(ASSETS_DIR, { recursive: true });
-  const filesWritten = [];
-
-  for (const [mode, theme] of Object.entries(THEMES)) {
+  for (const mode of ["light", "dark"]) {
     const outputs = {
-      [`orbit-${mode}.svg`]: renderOrbit(theme),
-      [`orbit-compact-${mode}.svg`]: renderOrbit(theme, true),
-      [`wordmark-${mode}.svg`]: renderWordmark(theme),
-      [`wordmark-compact-${mode}.svg`]: renderWordmark(theme, true),
-      [`bento-tokens-${mode}.svg`]: renderTokensBento(theme, snapshot.tokens),
-      [`bento-trio-${mode}.svg`]: renderTrioBento(theme, {
-        ghfind: snapshot.ghfind,
-        overview: snapshot.overview,
-      }),
+      [`orbit-${mode}.svg`]: renderOrbit(mode),
+      [`orbit-compact-${mode}.svg`]: renderOrbit(mode, true),
+      [`wordmark-${mode}.svg`]: renderWordmark(mode),
+      [`wordmark-compact-${mode}.svg`]: renderWordmark(mode, true),
     };
-
     for (const [filename, svg] of Object.entries(outputs)) {
-      fs.writeFileSync(path.join(ASSETS_DIR, filename), svg.replace(/[ \t]+$/gm, ""), "utf8");
-      filesWritten.push(filename);
+      fs.writeFileSync(path.join(ASSETS_DIR, filename), svg, "utf8");
     }
   }
-
-  fs.writeFileSync(path.join(ROOT_DIR, "STATS.md"), renderStats(snapshot), "utf8");
-  console.log(`Rendered STATS.md and ${filesWritten.length} profile SVGs`);
 }
 
 async function main() {
-  const snapshot = await resolveSnapshot(process.argv.slice(2));
-  renderAllAssets(snapshot);
+  const args = process.argv.slice(2);
+  const snapshot = await resolveSnapshot(args);
+  if (args.includes("--render-only")) renderArtwork();
+  fs.writeFileSync(path.join(ROOT_DIR, "STATS.md"), renderStats(snapshot), "utf8");
 }
 
 main().catch((err) => {
