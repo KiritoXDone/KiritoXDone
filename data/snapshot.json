@@ -5,180 +5,74 @@
   "tokens": {
     "total": "45.58B",
     "count": 45576601831,
-    "rank": "#230",
-    "cost": "$38,530.59",
-    "meta": "134d active · 5.5K sessions",
     "activeDays": "134d active",
     "sessions": "5.5K sessions",
     "breakdown": {
-      "input": "1.06B",
-      "output": "80.2M",
       "cacheRead": "44.38B",
       "cacheSharePct": "97.4%"
     },
-    "clients": [
-      "codex",
-      "antigravity-cli",
-      "pi"
-    ],
     "models": [
       {
         "name": "gpt-6-astra",
-        "pct": 64.9,
-        "pctText": "64.9%",
-        "color": "#70a5fd"
+        "pctText": "64.9%"
       },
       {
         "name": "gpt-6.3-astra",
-        "pct": 13.8,
-        "pctText": "13.8%",
-        "color": "#bf91f3"
+        "pctText": "13.8%"
       },
       {
         "name": "gpt-5.6-sol",
-        "pct": 12.4,
-        "pctText": "12.4%",
-        "color": "#38bdae"
+        "pctText": "12.4%"
       },
       {
         "name": "gpt-6.2-sol",
-        "pct": 2.1,
-        "pctText": "2.1%",
-        "color": "#f5b83d"
+        "pctText": "2.1%"
       }
-    ],
-    "updated": "Dec 26, 2026"
+    ]
   },
   "ghfind": {
     "score": "Lv.90",
-    "weeklyDelta": "↑1 wk",
-    "tier": "Grand Asc.",
-    "rankLine": "@kiritoxdone · Top 2.8% · #1,063 / 39,111",
-    "topPct": "Top 2.8%",
-    "rankRatio": "#1,063 / 39,111",
-    "dimensions": [
-      {
-        "key": "account_maturity",
-        "label": "Maturity",
-        "filled": 6,
-        "total": 6
-      },
-      {
-        "key": "original_project_quality",
-        "label": "Original",
-        "filled": 5,
-        "total": 6
-      },
-      {
-        "key": "contribution_quality",
-        "label": "Contribs",
-        "filled": 6,
-        "total": 6
-      },
-      {
-        "key": "ecosystem_impact",
-        "label": "Ecosystem",
-        "filled": 5,
-        "total": 6
-      },
-      {
-        "key": "community_influence",
-        "label": "Community",
-        "filled": 4,
-        "total": 6
-      },
-      {
-        "key": "activity_authenticity",
-        "label": "Authentic",
-        "filled": 6,
-        "total": 6
-      }
-    ],
-    "prCount": "160",
-    "prSummary": "138 into popular repos · 62% core code",
-    "popularPrCount": "138",
-    "coreCodePct": 62,
-    "prRepos": [
-      {
-        "name": "pingdotgg/t3code",
-        "stars": "110k"
-      },
-      {
-        "name": "getpaseo/paseo",
-        "stars": "29k"
-      },
-      {
-        "name": "jlcodes99/cockpit-tools",
-        "stars": "23k"
-      }
-    ]
+    "prCount": "160"
   },
   "overview": {
     "stats": {
       "stars": {
-        "label": "Total Stars",
         "value": "3.3k",
         "count": 3341
       },
       "commits": {
-        "label": "Total Commits",
         "value": "8.1k",
         "count": 8102
       },
-      "prs": {
-        "label": "Total PRs",
-        "value": "374",
-        "count": 374
-      },
-      "issues": {
-        "label": "Total Issues",
-        "value": "155",
-        "count": 155
-      },
       "contribs": {
-        "label": "Contributed To",
-        "value": "41",
-        "count": 41
+        "value": "41"
       }
     },
     "rankLevel": "A+",
-    "rankProgress": 0.9691011235955056,
     "languages": [
       {
         "name": "C++",
-        "pctText": "49.7%",
-        "pct": 49.7,
-        "color": "#f34b7d"
+        "pctText": "49.7%"
       },
       {
         "name": "Kotlin",
-        "pctText": "22.8%",
-        "pct": 22.8,
-        "color": "#A97BFF"
+        "pctText": "22.8%"
       },
       {
         "name": "C",
-        "pctText": "11.7%",
-        "pct": 11.7,
-        "color": "#555555"
+        "pctText": "11.7%"
       },
       {
         "name": "Python",
-        "pctText": "9.1%",
-        "pct": 9.1,
-        "color": "#3572A5"
+        "pctText": "9.1%"
       },
       {
         "name": "TypeScript",
-        "pctText": "3.8%",
-        "pct": 3.8,
-        "color": "#3178c6"
+        "pctText": "3.8%"
       },
       {
         "name": "Rust",
-        "pctText": "2.8%",
-        "pct": 2.8,
-        "color": "#dea584"
+        "pctText": "2.8%"
       }
     ]
   },

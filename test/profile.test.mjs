@@ -13,43 +13,51 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (base, name) => fs.readFileSync(path.join(base, name), "utf8");
 const sample = JSON.parse(read(root, "data/snapshot.json"));
 
-test("a refresh replaces today's values, trims the UTC window and never fills gaps", () => {
+const cards = {
+  overview: `<svg><text data-testid="overview-rank">A+</text>
+    <g data-testid="overview-stat-stars" data-total="0"><text class="ov-stat-val">0</text></g>
+    <g data-testid="overview-stat-commits" data-total="7011"><text class="ov-stat-val">7k</text></g>
+    <g data-testid="overview-stat-contribs"><text class="ov-stat-val">41</text></g>
+    <g data-testid="overview-lang-0"><text class="ov-lang-name">C++</text>
+      <text class="ov-lang-pct">52.6%</text></g></svg>`,
+  tokens: `<svg><text data-testid="tokens-total" data-total="44461543193">44.46B</text>
+    <text class="tok-meta">131d active &#183; 5.4K sessions</text>
+    <g data-testid="tokens-breakdown"><text class="tok-stat-val">1B</text>
+      <text class="tok-stat-val">0.15B</text><text class="tok-stat-val">43.31B</text></g>
+    <text class="tok-legend">model 66%</text></svg>`,
+  ghfind: `<svg><text data-testid="ghfind-score">Lv.90</text>
+    <text data-testid="ghfind-pr-count">159</text></svg>`,
+};
+
+test("a refresh replaces today's totals, trims the UTC window and leaves gaps", () => {
   const history = [
     { date: "2026-12-18", tokens: "1B" },
     { date: "2026-12-19", tokens: "2B" },
     { date: "2027-01-01", stars: "3K", commits: "1K", tokens: "4B" },
   ];
-  const today = { syncedAt: "2027-01-01T23:59:59Z", tokens: { total: "5B" } };
+  const today = {
+    syncedAt: "2027-01-01T23:59:59Z",
+    overview: parseOverviewSvg(cards.overview),
+    tokens: parseTokensSvg(cards.tokens),
+  };
   const updated = updateHistory(history, today);
-  assert.deepEqual(updated, [
-    history[1],
-    { date: "2027-01-01", stars: "3K", commits: "1K", tokens: "5B" },
-  ]);
+  assert.deepEqual(updated, [history[1], {
+    date: "2027-01-01", stars: "0", commits: "7k", tokens: "44.46B",
+    counts: { stars: 0, commits: 7011, tokens: 44_461_543_193 },
+  }]);
   assert.deepEqual(updateHistory(updated, today), updated);
   const tomorrow = { ...today, syncedAt: "2027-01-02T00:00:00Z" };
   assert.deepEqual(updateHistory(updated, tomorrow), [
     updated[1],
-    { date: "2027-01-02", tokens: "5B" },
+    { ...updated[1], date: "2027-01-02" },
   ]);
 });
 
-test("the archive keeps Extended labels alongside exact chart data, including zero", () => {
-  const overview = parseOverviewSvg(`<svg><text data-testid="overview-rank">A+</text>
-    <g data-testid="overview-stat-stars" data-total="0"><text class="ov-stat-val">0</text></g>
-    <g data-testid="overview-stat-commits" data-total="7011"><text class="ov-stat-val">7k</text></g></svg>`);
-  const tokens = parseTokensSvg(`<svg><text data-testid="tokens-total" data-total="44461543193">44.46B</text></svg>`);
-  const syncedAt = "2026-12-23T05:00:00Z";
-  const history = updateHistory([], { syncedAt, overview, tokens });
-  assert.deepEqual(history, [{
-    date: "2026-12-23", stars: "0", commits: "7k", tokens: "44.46B",
-    counts: { stars: 0, commits: 7011, tokens: 44_461_543_193 },
-  }]);
-  assert.match(renderStats({ ...sample, history }), /\| 0 \| 7k \| 44\.46B \|/);
-  const oldCard = parseTokensSvg('<svg><text data-testid="tokens-total">45B</text></svg>');
-  const revised = updateHistory(history, { syncedAt, tokens: oldCard });
-  assert.deepEqual(revised[0].counts, { stars: 0, commits: 7011 });
-  assert.equal(history[0].counts.tokens, 44_461_543_193);
-  assert.deepEqual(updateHistory([], { syncedAt }), []);
+test("a rounded label cannot replace an exact count", () => {
+  assert.throws(() => parseTokensSvg(cards.tokens.replace(' data-total="44461543193"', "")),
+    /data-total for tokens-total/);
+  assert.throws(() => parseOverviewSvg(cards.overview.replace(' data-total="0"', "")),
+    /data-total for overview-stat-stars/);
 });
 
 test("rank badges follow the wordmark and both live images cover each layout and theme", () => {
@@ -115,10 +123,29 @@ test("offline rendering reproduces the tables and only the artwork linked by the
   assert.doesNotMatch(stats, /<picture>|<img/);
 });
 
-test("an outage keeps the snapshot", (t) => {
+test("daily sync writes only the current snapshot and tables after all cards succeed", (t) => {
   const { temp, run } = sandbox(t);
-  const empty = path.join(temp, "empty");
-  fs.mkdirSync(empty);
-  run("--from-dir", empty);
-  assert.equal(read(temp, "data/snapshot.json"), read(root, "data/snapshot.json"));
+  for (const [name, svg] of Object.entries(cards)) {
+    fs.writeFileSync(path.join(temp, `${name}.svg`), svg);
+  }
+  run("--from-dir", temp);
+  assert.equal(fs.existsSync(path.join(temp, "assets")), false);
+  const json = read(temp, "data/snapshot.json");
+  const stats = read(temp, "STATS.md");
+  const data = JSON.parse(json);
+  assert.deepEqual(data.ghfind, { score: "Lv.90", prCount: "159" });
+  assert.deepEqual(data.overview.languages, [{ name: "C++", pctText: "52.6%" }]);
+  assert.deepEqual(data.tokens.models, [{ name: "model", pctText: "66.0%" }]);
+  assert.equal(data.overview.rankLevel, "A+");
+  assert.match(stats, /\| 0 \| 7k \| 44\.46B \|/);
+  assert.match(stats, /\| C\+\+ \| 52\.6% \|/);
+  assert.match(stats, /\| model \| 66\.0% \|/);
+  assert.match(stats, /43\.31B tokens \(97\.4% of the total\)/);
+
+  fs.renameSync(path.join(temp, "tokens.svg"), path.join(temp, "tokens_dark.svg"));
+  assert.throws(() => run("--from-dir", temp), /ENOENT.*tokens\.svg/);
+  fs.writeFileSync(path.join(temp, "tokens.svg"), cards.tokens.replace("model 66%", ""));
+  assert.throws(() => run("--from-dir", temp), /Missing token model distribution/);
+  assert.equal(read(temp, "data/snapshot.json"), json);
+  assert.equal(read(temp, "STATS.md"), stats);
 });

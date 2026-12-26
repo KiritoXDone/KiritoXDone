@@ -14,7 +14,7 @@ function distribution(label, rows) {
   return [
     `| ${label} | Share |`,
     "| --- | ---: |",
-    ...[...rows].sort((a, b) => b.pct - a.pct)
+    ...[...rows].sort((a, b) => parseFloat(b.pctText) - parseFloat(a.pctText))
       .map(({ name, pctText }) => `| ${field(name)} | ${field(pctText)} |`),
   ].join("\n");
 }
