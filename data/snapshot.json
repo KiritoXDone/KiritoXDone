@@ -1,24 +1,24 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-26T02:21:15.799Z",
+  "syncedAt": "2026-12-27T01:30:29.763Z",
   "tokens": {
-    "total": "45.58B",
-    "count": 45576601831,
-    "activeDays": "134d active",
+    "total": "45.79B",
+    "count": 45791070930,
+    "activeDays": "135d active",
     "sessions": "5.5K sessions",
     "breakdown": {
-      "cacheRead": "44.38B",
+      "cacheRead": "44.59B",
       "cacheSharePct": "97.4%"
     },
     "models": [
       {
         "name": "gpt-6-astra",
-        "pctText": "64.9%"
+        "pctText": "64.7%"
       },
       {
         "name": "gpt-6.3-astra",
-        "pctText": "13.8%"
+        "pctText": "14.1%"
       },
       {
         "name": "gpt-5.6-sol",
@@ -32,35 +32,35 @@
   },
   "ghfind": {
     "score": "Lv.90",
-    "prCount": "160"
+    "prCount": "163"
   },
   "overview": {
     "stats": {
       "stars": {
-        "value": "3.3k",
-        "count": 3341
+        "value": "3.4k",
+        "count": 3361
       },
       "commits": {
-        "value": "8.1k",
-        "count": 8102
+        "value": "8.5k",
+        "count": 8520
       },
       "contribs": {
-        "value": "41"
+        "value": "43"
       }
     },
     "rankLevel": "A+",
     "languages": [
       {
         "name": "C++",
-        "pctText": "49.7%"
+        "pctText": "49.6%"
       },
       {
         "name": "Kotlin",
-        "pctText": "22.8%"
+        "pctText": "23.0%"
       },
       {
         "name": "C",
-        "pctText": "11.7%"
+        "pctText": "11.6%"
       },
       {
         "name": "Python",
@@ -77,12 +77,6 @@
     ]
   },
   "history": [
-    {
-      "date": "2026-12-13",
-      "stars": "3.1k",
-      "commits": "3.2k",
-      "tokens": "35.7B"
-    },
     {
       "date": "2026-12-14",
       "stars": "3.1k",
@@ -179,6 +173,17 @@
         "stars": 3341,
         "commits": 8102,
         "tokens": 45576601831
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "stars": "3.4k",
+      "commits": "8.5k",
+      "tokens": "45.79B",
+      "counts": {
+        "stars": 3361,
+        "commits": 8520,
+        "tokens": 45791070930
       }
     }
   ]
