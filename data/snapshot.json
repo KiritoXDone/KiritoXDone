@@ -1,14 +1,14 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-27T01:30:29.763Z",
+  "syncedAt": "2026-12-28T02:10:06.165Z",
   "tokens": {
-    "total": "45.79B",
-    "count": 45791070930,
+    "total": "45.84B",
+    "count": 45835799780,
     "activeDays": "135d active",
     "sessions": "5.5K sessions",
     "breakdown": {
-      "cacheRead": "44.59B",
+      "cacheRead": "44.64B",
       "cacheSharePct": "97.4%"
     },
     "models": [
@@ -22,11 +22,11 @@
       },
       {
         "name": "gpt-5.6-sol",
-        "pctText": "12.4%"
+        "pctText": "12.3%"
       },
       {
         "name": "gpt-6.2-sol",
-        "pctText": "2.1%"
+        "pctText": "2.0%"
       }
     ]
   },
@@ -38,11 +38,11 @@
     "stats": {
       "stars": {
         "value": "3.4k",
-        "count": 3361
+        "count": 3382
       },
       "commits": {
-        "value": "8.5k",
-        "count": 8520
+        "value": "8.9k",
+        "count": 8937
       },
       "contribs": {
         "value": "43"
@@ -52,11 +52,11 @@
     "languages": [
       {
         "name": "C++",
-        "pctText": "49.6%"
+        "pctText": "49.7%"
       },
       {
         "name": "Kotlin",
-        "pctText": "23.0%"
+        "pctText": "22.9%"
       },
       {
         "name": "C",
@@ -77,12 +77,6 @@
     ]
   },
   "history": [
-    {
-      "date": "2026-12-14",
-      "stars": "3.1k",
-      "commits": "3.4k",
-      "tokens": "35.7B"
-    },
     {
       "date": "2026-12-15",
       "stars": "3.1k",
@@ -184,6 +178,17 @@
         "stars": 3361,
         "commits": 8520,
         "tokens": 45791070930
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "stars": "3.4k",
+      "commits": "8.9k",
+      "tokens": "45.84B",
+      "counts": {
+        "stars": 3382,
+        "commits": 8937,
+        "tokens": 45835799780
       }
     }
   ]

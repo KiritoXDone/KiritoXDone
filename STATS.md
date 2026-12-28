@@ -3,7 +3,7 @@
 
 [← KiritoXD](./README.md) &nbsp;·&nbsp; [Source data](./data/snapshot.json)
 
-Daily archive · 2026-12-27 01:30 UTC
+Daily archive · 2026-12-28 02:10 UTC
 
 The profile shows the latest totals alongside 14-day trends. This page records one snapshot per UTC day. Counts are rounded for display.
 
@@ -12,7 +12,6 @@ The profile shows the latest totals alongside 14-day trends. This page records o
 
 | Date | Stars | Commits | Tokens |
 | --- | ---: | ---: | ---: |
-| 2026-12-14 | 3.1k | 3.4k | 35.7B |
 | 2026-12-15 | 3.1k | 3.5k | 35.84B |
 | 2026-12-16 | 3.2k | 3.7k | 36.77B |
 | 2026-12-17 | 3.2k | 3.9k | 36.77B |
@@ -26,19 +25,20 @@ The profile shows the latest totals alongside 14-day trends. This page records o
 | 2026-12-25 | 3.3k | 7.7k | 45.41B |
 | 2026-12-26 | 3.3k | 8.1k | 45.58B |
 | 2026-12-27 | 3.4k | 8.5k | 45.79B |
+| 2026-12-28 | 3.4k | 8.9k | 45.84B |
 
 </details>
 
 ### GitHub
 
-**3.4k** stars · **8.5k** commits · **43** repositories contributed to
+**3.4k** stars · **8.9k** commits · **43** repositories contributed to
 
 GitHub totals include personal projects, organization repositories, and collaborations. [ghfind](https://ghfind.com/u/kiritoxdone) reports **163** merged pull requests.
 
 | Language | Share |
 | --- | ---: |
-| C++ | 49.6% |
-| Kotlin | 23.0% |
+| C++ | 49.7% |
+| Kotlin | 22.9% |
 | C | 11.6% |
 | Python | 9.1% |
 | TypeScript | 3.8% |
@@ -46,13 +46,13 @@ GitHub totals include personal projects, organization repositories, and collabor
 
 ### Coding agents
 
-[**45.79B tokens**](https://tokens.ci/u/KiritoXDone) · 5.5K sessions · 135d active
+[**45.84B tokens**](https://tokens.ci/u/KiritoXDone) · 5.5K sessions · 135d active
 
-Cache reads account for 44.59B tokens (97.4% of the total).
+Cache reads account for 44.64B tokens (97.4% of the total).
 
 | Model | Share |
 | --- | ---: |
 | gpt-6-astra | 64.7% |
 | gpt-6.3-astra | 14.1% |
-| gpt-5.6-sol | 12.4% |
-| gpt-6.2-sol | 2.1% |
+| gpt-5.6-sol | 12.3% |
+| gpt-6.2-sol | 2.0% |
