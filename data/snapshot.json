@@ -1,28 +1,28 @@
 {
   "username": "KiritoXDone",
   "source": "https://github-stats-extended-backend-sigma.vercel.app",
-  "syncedAt": "2026-12-28T02:10:06.165Z",
+  "syncedAt": "2026-12-29T04:14:05.004Z",
   "tokens": {
-    "total": "45.84B",
-    "count": 45835799780,
-    "activeDays": "135d active",
+    "total": "47.04B",
+    "count": 47038389698,
+    "activeDays": "137d active",
     "sessions": "5.5K sessions",
     "breakdown": {
-      "cacheRead": "44.64B",
+      "cacheRead": "45.81B",
       "cacheSharePct": "97.4%"
     },
     "models": [
       {
         "name": "gpt-6-astra",
-        "pctText": "64.7%"
+        "pctText": "63.5%"
       },
       {
         "name": "gpt-6.3-astra",
-        "pctText": "14.1%"
+        "pctText": "15.5%"
       },
       {
         "name": "gpt-5.6-sol",
-        "pctText": "12.3%"
+        "pctText": "12.1%"
       },
       {
         "name": "gpt-6.2-sol",
@@ -32,17 +32,17 @@
   },
   "ghfind": {
     "score": "Lv.90",
-    "prCount": "163"
+    "prCount": "174"
   },
   "overview": {
     "stats": {
       "stars": {
         "value": "3.4k",
-        "count": 3382
+        "count": 3402
       },
       "commits": {
-        "value": "8.9k",
-        "count": 8937
+        "value": "9.8k",
+        "count": 9820
       },
       "contribs": {
         "value": "43"
@@ -52,37 +52,31 @@
     "languages": [
       {
         "name": "C++",
-        "pctText": "49.7%"
+        "pctText": "45.6%"
       },
       {
         "name": "Kotlin",
-        "pctText": "22.9%"
+        "pctText": "21.2%"
       },
       {
         "name": "C",
-        "pctText": "11.6%"
-      },
-      {
-        "name": "Python",
-        "pctText": "9.1%"
-      },
-      {
-        "name": "TypeScript",
-        "pctText": "3.8%"
+        "pctText": "10.7%"
       },
       {
         "name": "Rust",
-        "pctText": "2.8%"
+        "pctText": "10.7%"
+      },
+      {
+        "name": "Python",
+        "pctText": "8.4%"
+      },
+      {
+        "name": "TypeScript",
+        "pctText": "3.5%"
       }
     ]
   },
   "history": [
-    {
-      "date": "2026-12-15",
-      "stars": "3.1k",
-      "commits": "3.5k",
-      "tokens": "35.84B"
-    },
     {
       "date": "2026-12-16",
       "stars": "3.2k",
@@ -189,6 +183,17 @@
         "stars": 3382,
         "commits": 8937,
         "tokens": 45835799780
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "stars": "3.4k",
+      "commits": "9.8k",
+      "tokens": "47.04B",
+      "counts": {
+        "stars": 3402,
+        "commits": 9820,
+        "tokens": 47038389698
       }
     }
   ]
