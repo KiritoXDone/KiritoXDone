@@ -3,7 +3,7 @@
 
 [← KiritoXD](./README.md) &nbsp;·&nbsp; [Source data](./data/snapshot.json)
 
-Daily archive · 2026-12-30 02:42 UTC
+Daily archive · 2026-12-31 02:43 UTC
 
 The profile shows the latest totals alongside 14-day trends. This page records one snapshot per UTC day. Counts are rounded for display.
 
@@ -12,7 +12,6 @@ The profile shows the latest totals alongside 14-day trends. This page records o
 
 | Date | Stars | Commits | Tokens |
 | --- | ---: | ---: | ---: |
-| 2026-12-17 | 3.2k | 3.9k | 36.77B |
 | 2026-12-18 | 3.2k | 4.3k | 38.56B |
 | 2026-12-19 | 3.2k | 4.8k | 41.57B |
 | 2026-12-20 | 3.2k | 5.4k | 42.94B |
@@ -26,33 +25,34 @@ The profile shows the latest totals alongside 14-day trends. This page records o
 | 2026-12-28 | 3.4k | 8.9k | 45.84B |
 | 2026-12-29 | 3.4k | 9.8k | 47.04B |
 | 2026-12-30 | 3.4k | 10.7k | 48.82B |
+| 2026-12-31 | 3.5k | 11.3k | 50.32B |
 
 </details>
 
 ### GitHub
 
-**3.4k** stars · **10.7k** commits · **43** repositories contributed to
+**3.5k** stars · **11.3k** commits · **43** repositories contributed to
 
-GitHub totals include personal projects, organization repositories, and collaborations. [ghfind](https://ghfind.com/u/kiritoxdone) reports **174** merged pull requests.
+GitHub totals include personal projects, organization repositories, and collaborations. [ghfind](https://ghfind.com/u/kiritoxdone) reports **188** merged pull requests.
 
 | Language | Share |
 | --- | ---: |
-| C++ | 45.0% |
-| Kotlin | 21.0% |
-| Rust | 11.7% |
-| C | 10.5% |
+| C++ | 44.6% |
+| Kotlin | 20.9% |
+| Rust | 12.3% |
+| C | 10.4% |
 | Python | 8.3% |
-| TypeScript | 3.5% |
+| TypeScript | 3.4% |
 
 ### Coding agents
 
-[**48.82B tokens**](https://tokens.ci/u/KiritoXDone) · 5.5K sessions · 138d active
+[**50.32B tokens**](https://tokens.ci/u/KiritoXDone) · 5.5K sessions · 139d active
 
-Cache reads account for 47.55B tokens (97.4% of the total).
+Cache reads account for 49.01B tokens (97.4% of the total).
 
 | Model | Share |
 | --- | ---: |
-| gpt-6-astra | 61.9% |
-| gpt-6.3-astra | 17.2% |
-| gpt-5.6-sol | 11.8% |
-| gpt-6.2-sol | 2.0% |
+| gpt-6-astra | 60.8% |
+| gpt-6.3-astra | 18.3% |
+| gpt-5.6-sol | 11.6% |
+| gpt-6.2-sol | 1.9% |
